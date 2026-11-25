@@ -239,3 +239,31 @@ class Answer(models.Model):
 
     def can_delete(self, user: "User") -> bool:
         return user.pk == self.author_id or user.is_platform_admin
+
+
+class AnswerVote(models.Model):
+    """+1 or -1 on an answer. One per user per answer; never on your own answer."""
+
+    class Value(models.IntegerChoices):
+        UP = 1, _("Helpful")
+        DOWN = -1, _("Not helpful")
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="answer_votes"
+    )
+    answer = models.ForeignKey(Answer, on_delete=models.CASCADE, related_name="votes")
+    value = models.SmallIntegerField(choices=Value.choices)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("vote")
+        verbose_name_plural = _("votes")
+        constraints: ClassVar = [
+            models.UniqueConstraint(fields=("user", "answer"), name="one_vote_per_answer"),
+            models.CheckConstraint(
+                condition=Q(value__in=(1, -1)), name="vote_is_plus_or_minus_one"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user_id} {self.value:+d} answer {self.answer_id}"

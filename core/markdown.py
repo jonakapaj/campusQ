@@ -16,7 +16,7 @@ ALLOWED_TAGS = {
 }  # fmt: skip
 ALLOWED_ATTRIBUTES = {
     "a": {"href", "title"},
-    # Pygments' code highlighting (added in Milestone 4) uses CSS classes only.
+    # Pygments' code highlighting uses CSS classes only.
     "span": {"class"},
     "div": {"class"},
     "code": {"class"},
@@ -36,7 +36,12 @@ class _NoRawHtml(Extension):
 def render_markdown(text: str) -> str:
     html = markdown.markdown(
         text,
-        extensions=["fenced_code", "sane_lists", "tables", _NoRawHtml()],
+        extensions=["fenced_code", "codehilite", "sane_lists", "tables", _NoRawHtml()],
+        extension_configs={
+            # Only highlight when the author names the language (```python),
+            # so plain text isn't guessed into odd colours.
+            "codehilite": {"css_class": "codehilite", "guess_lang": False},
+        },
         output_format="html",
     )
     return nh3.clean(

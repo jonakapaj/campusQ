@@ -25,7 +25,7 @@
   </div>
   <div class="prose-post mt-3">{{ answer.body_html|safe }}</div>
   <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
-    {% block answer_actions %}{% endblock %}
+    {% include "posts/_vote.html" %}
     {% if post.author_id == user.pk %}
       <form method="post" action="{% url 'answer_accept' answer.pk %}">
         {% csrf_token %}

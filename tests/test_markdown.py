@@ -90,3 +90,23 @@ def test_blockquotes_and_comparisons_work() -> None:
     assert "<blockquote>" in html
     assert "a &lt; b" in html
     assert "c &gt; d" in html
+
+
+def test_code_with_a_language_is_highlighted() -> None:
+    html = render_markdown("```python\ndef hello():\n    return 1\n```")
+
+    assert '<div class="codehilite">' in html
+    assert '<span class="k">def</span>' in html
+
+
+def test_code_without_language_is_not_guessed() -> None:
+    html = render_markdown("```\nsome plain notes\n```")
+
+    assert '<span class="k">' not in html
+    assert "some plain notes" in html
+
+
+def test_highlighted_code_still_escapes_html() -> None:
+    html = render_markdown("```html\n<script>alert(1)</script>\n```")
+
+    assert "<script>" not in html

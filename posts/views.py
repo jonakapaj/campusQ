@@ -1,7 +1,8 @@
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import OuterRef, Q, QuerySet, Subquery, Sum
+from django.db.models.functions import Coalesce
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
@@ -9,7 +10,7 @@ from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
 from posts.forms import AnswerForm, CommentForm, PostForm, QuestionForm
-from posts.models import Answer, Comment, Post, PostReaction
+from posts.models import Answer, AnswerVote, Comment, Post, PostReaction
 from posts.queries import feed_posts
 
 
@@ -77,12 +78,23 @@ def post_detail(request: AuthedRequest, pk: int) -> HttpResponse:
     return render(request, "posts/detail.html", context)
 
 
-def answers_for(request: AuthedRequest, question: Post) -> object:
+def answers_for(request: AuthedRequest, question: Post) -> QuerySet[Answer]:
     return (
         Answer.objects.visible_to(request.user)
         .filter(question=question)
         .select_related("author", "endorsed_by")
-        .order_by("-is_accepted", "-is_endorsed", "created_at")
+        .annotate(
+            score=Coalesce(Sum("votes__value"), 0),
+            my_vote=Coalesce(
+                Subquery(
+                    AnswerVote.objects.filter(answer=OuterRef("pk"), user=request.user).values(
+                        "value"
+                    )[:1]
+                ),
+                0,
+            ),
+        )
+        .order_by("-is_accepted", "-is_endorsed", "-score", "created_at")
     )
 
 
@@ -214,3 +226,24 @@ def answer_delete(request: AuthedRequest, pk: int) -> HttpResponse:
     answer.delete()
     messages.success(request, _("Deleted."))
     return redirect("post_detail", pk=answer.question_id)
+
+
+@require_POST
+@verified_required
+def answer_vote(request: AuthedRequest, pk: int) -> HttpResponse:
+    answer = get_object_or_404(
+        Answer.objects.visible_to(request.user).select_related("question"), pk=pk
+    )
+    if answer.author_id == request.user.pk:
+        raise Http404  # no voting on your own answer
+    value = request.POST.get("value")
+    if value in {"1", "-1"}:
+        AnswerVote.objects.update_or_create(
+            user=request.user, answer=answer, defaults={"value": int(value)}
+        )
+    else:
+        AnswerVote.objects.filter(user=request.user, answer=answer).delete()
+    if request.headers.get("HX-Request") == "true":
+        fresh = answers_for(request, answer.question).get(pk=answer.pk)
+        return render(request, "posts/_vote.html", {"answer": fresh})
+    return redirect(f"{answer.question.get_absolute_url()}#answer-{answer.pk}")

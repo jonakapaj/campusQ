@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:14+0100\n"
+"POT-Creation-Date: 2026-11-25 01:16+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -459,6 +459,18 @@ msgstr "e miratuar nga një pedagog"
 msgid "answers"
 msgstr "përgjigje"
 
+msgid "Helpful"
+msgstr "E dobishme"
+
+msgid "Not helpful"
+msgstr "Jo e dobishme"
+
+msgid "vote"
+msgstr "votë"
+
+msgid "votes"
+msgstr "vota"
+
 msgid "Asker (anonymous)"
 msgstr "Pyetësi (anonim)"
 
@@ -521,6 +533,9 @@ msgstr "Student anonim"
 
 msgid "edited"
 msgstr "ndryshuar"
+
+msgid "Score"
+msgstr "Pikët"
 
 msgid "Edit"
 msgstr "Ndrysho"
