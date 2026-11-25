@@ -107,7 +107,9 @@ def test_anonymous_author_never_appears_for_students(
     assert any("Si zgjidhet ky limit?" in html for html in pages)  # the question is shown
     for html in pages:
         assert "Drita Sekrete" not in html
-        assert "DS" not in html  # initials avatar
+        # The initials avatar. Matched as element text: a bare "DS" also shows up by
+        # chance inside random CSRF tokens.
+        assert ">DS<" not in html
         assert reverse("profile", args=[asker.pk]) not in html
         assert asker.avatar.url not in html
     assert "Student anonim" in pages[0]
