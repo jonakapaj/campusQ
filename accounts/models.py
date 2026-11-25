@@ -62,6 +62,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     avatar = models.ImageField(_("photo"), upload_to="avatars/", blank=True)
     avatar_small = models.ImageField(upload_to="avatars/", blank=True, editable=False)  # 96 px
 
+    # Set when the welcome steps are finished or skipped (new students see them once).
+    onboarded_at = models.DateTimeField(null=True, blank=True, editable=False)
+
     is_active = models.BooleanField(_("active"), default=True)
     is_staff = models.BooleanField(
         _("staff status"),

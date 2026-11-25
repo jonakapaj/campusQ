@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 20:39+0100\n"
+"POT-Creation-Date: 2026-11-25 23:07+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -272,6 +272,9 @@ msgstr "profil pedagogu"
 msgid "professor profiles"
 msgstr "profile pedagogësh"
 
+msgid "You're all set. Welcome to CampusQ!"
+msgstr "Gjithçka gati. Mirë se erdhe në CampusQ!"
+
 msgid "Title and department"
 msgstr "Titulli dhe departamenti"
 
@@ -383,6 +386,63 @@ msgstr "Fshi përgjithmonë"
 
 msgid "Cancel"
 msgstr "Anulo"
+
+msgid "Welcome"
+msgstr "Mirë se erdhe"
+
+msgid "Setup progress"
+msgstr "Përparimi i konfigurimit"
+
+msgid "Courses"
+msgstr "Lëndët"
+
+msgid "People"
+msgstr "Njerëz"
+
+#, python-format
+msgid "Step %(step)s of %(steps)s"
+msgstr "Hapi %(step)s nga %(steps)s"
+
+#, python-format
+msgid "Welcome, %(name)s!"
+msgstr "Mirë se erdhe, %(name)s!"
+
+msgid "Tell us where you study, so we can suggest your courses and classmates."
+msgstr "Na trego ku studion, që të të sugjerojmë lëndët dhe shokët e kursit."
+
+msgid "Which courses do you take?"
+msgstr "Cilat lëndë ndjek?"
+
+msgid "You'll follow them: their posts and questions show up in your feed."
+msgstr ""
+"Do t'i ndjekësh: postimet dhe pyetjet e tyre shfaqen në rrjedhën tënde."
+
+msgid "People you may know"
+msgstr "Njerëz që mund t'i njohësh"
+
+msgid "Professors of your courses and classmates from your faculty."
+msgstr "Pedagogët e lëndëve të tua dhe shokë nga fakulteti yt."
+
+msgid ""
+"No courses at your university yet. An admin adds them, so check back soon."
+msgstr ""
+"Ende nuk ka lëndë në universitetin tënd. I shton një administrator, "
+"kontrollo së shpejti."
+
+msgid "No suggestions yet. You can follow people from their profiles any time."
+msgstr "Ende pa sugjerime. Mund të ndjekësh njerëz nga profilet e tyre kurdo."
+
+msgid "Back"
+msgstr "Mbrapa"
+
+msgid "Finish"
+msgstr "Përfundo"
+
+msgid "Continue"
+msgstr "Vazhdo"
+
+msgid "Skip for now"
+msgstr "Kapërce tani për tani"
 
 msgid "I'm a professor"
 msgstr "Jam pedagog"
@@ -530,6 +590,12 @@ msgstr "Gjej lëndë"
 
 msgid "No posts at your university yet. Be the first!"
 msgstr "Ende pa postime në universitetin tënd. Bëhu i pari!"
+
+msgid "Finish setting up your account"
+msgstr "Përfundo konfigurimin e llogarisë"
+
+msgid "Choose your faculty and courses"
+msgstr "Zgjidh fakultetin dhe lëndët"
 
 #, python-format
 msgid "Hello, %(name)s!"
@@ -705,12 +771,6 @@ msgstr "Kërko"
 
 msgid "Posts, questions, people, courses"
 msgstr "Postime, pyetje, njerëz, lëndë"
-
-msgid "People"
-msgstr "Njerëz"
-
-msgid "Courses"
-msgstr "Lëndët"
 
 msgid "Posts and questions"
 msgstr "Postime dhe pyetje"

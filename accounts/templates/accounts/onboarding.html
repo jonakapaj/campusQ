@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load badges i18n %}
+{% block title %}{% translate "Welcome" %} · CampusQ{% endblock %}
+{% block content %}
+  <div class="mx-auto max-w-xl">
+    <ol class="flex items-center gap-2 text-xs font-medium" aria-label="{% translate 'Setup progress' %}">
+      {% translate "Faculty" as s1 %}{% translate "Courses" as s2 %}{% translate "People" as s3 %}
+      <li class="flex-1"><div class="h-1.5 rounded-full {% if step >= 1 %}bg-brand-600{% else %}bg-surface-muted{% endif %}"></div><p class="mt-1 {% if step == 1 %}text-accent{% else %}muted{% endif %}"{% if step == 1 %} aria-current="step"{% endif %}>1. {{ s1 }}</p></li>
+      <li class="flex-1"><div class="h-1.5 rounded-full {% if step >= 2 %}bg-brand-600{% else %}bg-surface-muted{% endif %}"></div><p class="mt-1 {% if step == 2 %}text-accent{% else %}muted{% endif %}"{% if step == 2 %} aria-current="step"{% endif %}>2. {{ s2 }}</p></li>
+      <li class="flex-1"><div class="h-1.5 rounded-full {% if step >= 3 %}bg-brand-600{% else %}bg-surface-muted{% endif %}"></div><p class="mt-1 {% if step == 3 %}text-accent{% else %}muted{% endif %}"{% if step == 3 %} aria-current="step"{% endif %}>3. {{ s3 }}</p></li>
+    </ol>
+
+    <div class="card mt-6">
+      <p class="text-sm muted">{% blocktranslate %}Step {{ step }} of {{ steps }}{% endblocktranslate %}</p>
+      {% if step == 1 %}
+        <h1 class="mt-1 text-2xl font-bold tracking-tight">{% blocktranslate with name=user.display_name %}Welcome, {{ name }}!{% endblocktranslate %}</h1>
+        <p class="mt-2 text-sm muted">{% translate "Tell us where you study, so we can suggest your courses and classmates." %}</p>
+      {% elif step == 2 %}
+        <h1 class="mt-1 text-2xl font-bold tracking-tight">{% translate "Which courses do you take?" %}</h1>
+        <p class="mt-2 text-sm muted">{% translate "You'll follow them: their posts and questions show up in your feed." %}</p>
+      {% else %}
+        <h1 class="mt-1 text-2xl font-bold tracking-tight">{% translate "People you may know" %}</h1>
+        <p class="mt-2 text-sm muted">{% translate "Professors of your courses and classmates from your faculty." %}</p>
+      {% endif %}
+
+      <form method="post" class="form mt-6 space-y-5" novalidate>
+        {% csrf_token %}
+        {% if step == 1 %}
+          {% include "account/_fields.html" with form=form %}
+        {% elif step == 2 %}
+          <fieldset>
+            <legend class="sr-only">{% translate "Courses" %}</legend>
+            <ul class="grid gap-2 sm:grid-cols-2">
+              {% for course in courses %}
+                <li><label class="flex min-h-11 items-center gap-3 rounded-lg border border-line px-3 py-2 text-sm hover:border-brand-500 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 dark:has-[:checked]:bg-brand-500/15">
+                  <input type="checkbox" name="picked" value="{{ course.pk }}"{% if course.pk|stringformat:"s" in selected %} checked{% endif %}>
+                  <span>{% if course.code %}<span class="font-mono text-xs muted">{{ course.code }}</span> {% endif %}{{ course.name }}</span>
+                </label></li>
+              {% empty %}
+                <li class="sm:col-span-2">{% translate "No courses at your university yet. An admin adds them, so check back soon." as text %}{% include "core/_empty.html" with icon="📚" text=text %}</li>
+              {% endfor %}
+            </ul>
+          </fieldset>
+        {% else %}
+          <fieldset>
+            <legend class="sr-only">{% translate "People" %}</legend>
+            <ul class="space-y-2">
+              {% for person in people %}
+                <li><label class="flex min-h-11 items-center gap-3 rounded-lg border border-line px-3 py-2 text-sm hover:border-brand-500 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 dark:has-[:checked]:bg-brand-500/15">
+                  <input type="checkbox" name="picked" value="{{ person.pk }}"{% if person.is_verified_professor %} checked{% endif %}>
+                  {% include "core/_avatar.html" with person=person size="size-9 text-sm" %}
+                  <span class="min-w-0"><span class="font-medium">{{ person.display_name }}</span> {% user_badge person %}</span>
+                </label></li>
+              {% empty %}
+                <li>{% translate "No suggestions yet. You can follow people from their profiles any time." as text %}{% include "core/_empty.html" with icon="👋" text=text %}</li>
+              {% endfor %}
+            </ul>
+          </fieldset>
+        {% endif %}
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          {% if step > 1 %}<a href="{% url 'onboarding' step|add:'-1' %}" class="btn-ghost">← {% translate "Back" %}</a>{% else %}<span></span>{% endif %}
+          <button type="submit" class="btn-primary">{% if step == steps %}{% translate "Finish" %}{% else %}{% translate "Continue" %}{% endif %}</button>
+        </div>
+      </form>
+    </div>
+    <form method="post" action="{% url 'onboarding_skip' %}" class="mt-4 text-center">
+      {% csrf_token %}
+      <button type="submit" class="btn-ghost">{% translate "Skip for now" %}</button>
+    </form>
+  </div>
+{% endblock %}
