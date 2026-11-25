@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 18:26+0100\n"
+"POT-Creation-Date: 2026-11-25 18:30+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -483,6 +483,9 @@ msgstr "Kthehu te rrjedha"
 msgid "Reports"
 msgstr "Raportimet"
 
+msgid "Load more"
+msgstr "Ngarko më shumë"
+
 msgid "Verified Professor"
 msgstr "Profesor i verifikuar"
 
@@ -513,15 +516,6 @@ msgstr "Gjej lëndë"
 
 msgid "No posts yet. Be the first!"
 msgstr "Ende nuk ka postime. Bëhu i pari!"
-
-msgid "Pages"
-msgstr "Faqet"
-
-msgid "Newer"
-msgstr "Më të rejat"
-
-msgid "Older"
-msgstr "Më të vjetrat"
 
 #, python-format
 msgid "Hello, %(name)s!"
@@ -945,9 +939,6 @@ msgstr "njoftim"
 msgid "notifications"
 msgstr "njoftime"
 
-msgid "Mark all as read"
-msgstr "Shëno të gjitha si të lexuara"
-
 #, python-format
 msgid "<strong>%(name)s</strong> commented on your post"
 msgstr "<strong>%(name)s</strong> komentoi në postimin tënd"
@@ -973,6 +964,9 @@ msgstr "Pyetësi e pranoi përgjigjen tënde"
 
 msgid "No notifications yet."
 msgstr "Ende nuk ka njoftime."
+
+msgid "Mark all as read"
+msgstr "Shëno të gjitha si të lexuara"
 
 msgid "Posts"
 msgstr "Postimet"

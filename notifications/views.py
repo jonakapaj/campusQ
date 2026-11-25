@@ -1,9 +1,9 @@
-from django.core.paginator import Paginator
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
+from core.pagination import keyset_page, more_url
 from notifications.models import Notification
 
 
@@ -12,10 +12,17 @@ def notification_list(request: AuthedRequest) -> HttpResponse:
     notes = Notification.objects.visible_to(request.user).select_related(
         "actor__professor_profile__faculty", "post"
     )
-    page = Paginator(notes, 30).get_page(request.GET.get("page"))
-    # Render first with the unread highlight, then mark this page as read.
-    response = render(request, "notifications/list.html", {"page": page})
-    Notification.objects.filter(pk__in=[n.pk for n in page], is_read=False).update(is_read=True)
+    page = keyset_page(notes, request.GET.get("cursor"), 30)
+    next_url = more_url(page)
+    template = (
+        "notifications/_items.html"
+        if request.headers.get("HX-Request") == "true"
+        else "notifications/list.html"
+    )
+    # Render first with the unread highlight, then mark these as read.
+    response = render(request, template, {"items": page.items, "more_url": next_url})
+    unread = [n.pk for n in page.items if not n.is_read]
+    Notification.objects.filter(pk__in=unread).update(is_read=True)
     return response
 
 

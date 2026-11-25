@@ -1,0 +1,5 @@
+{% load i18n %}{% if more_url %}
+<div class="load-more mt-4 text-center">
+  <a href="{{ more_url }}" hx-get="{{ more_url }}" hx-target="closest .load-more" hx-swap="outerHTML" class="btn-secondary">{% translate "Load more" %}</a>
+</div>
+{% endif %}

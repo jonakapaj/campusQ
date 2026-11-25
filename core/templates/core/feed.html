@@ -17,11 +17,9 @@
         {% endif %}
       </div>
 
-      <div class="mt-4 space-y-4">
-        {% for post in page %}
-          {% include "posts/_card.html" %}
-        {% empty %}
-          <div class="card text-center text-sm muted">
+      <div class="feed">
+        {% for post in items %}<div class="mt-4">{% include "posts/_card.html" %}</div>{% empty %}
+          <div class="card mt-4 text-center text-sm muted">
             {% if tab == "following" %}
               {% translate "Nothing here yet. Follow courses and classmates to fill this feed." %}
               <a href="{% if user.university %}{% url 'university_detail' user.university.pk %}{% else %}{% url 'university_list' %}{% endif %}" class="link">{% translate "Find courses" %}</a>
@@ -30,14 +28,8 @@
             {% endif %}
           </div>
         {% endfor %}
+        {% include "core/_load_more.html" %}
       </div>
-
-      {% if page.has_other_pages %}
-        <nav class="mt-6 flex items-center justify-between text-sm" aria-label="{% translate 'Pages' %}">
-          {% if page.has_previous %}<a href="?tab={{ tab }}&page={{ page.previous_page_number }}" class="link">← {% translate "Newer" %}</a>{% else %}<span></span>{% endif %}
-          {% if page.has_next %}<a href="?tab={{ tab }}&page={{ page.next_page_number }}" class="link">{% translate "Older" %} →</a>{% endif %}
-        </nav>
-      {% endif %}
     </div>
 
     <aside class="space-y-4">

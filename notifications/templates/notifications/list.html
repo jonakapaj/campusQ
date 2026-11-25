@@ -8,32 +8,7 @@
       <form method="post" action="{% url 'notifications_read' %}">{% csrf_token %}<button type="submit" class="link text-sm">{% translate "Mark all as read" %}</button></form>
     </div>
     <ul class="mt-6 space-y-2">
-      {% for n in page %}
-        <li>
-          <a href="{% if n.post %}{% url 'post_detail' n.post.pk %}{% if n.answer_id %}#answer-{{ n.answer_id }}{% elif n.comment_id %}#comment-{{ n.comment_id }}{% endif %}{% elif n.actor %}{% url 'profile' n.actor.pk %}{% else %}#{% endif %}" class="card flex items-start gap-3 py-3 hover:border-brand-500 {% if not n.is_read %}border-brand-500/60 bg-brand-50/40 dark:bg-brand-500/5{% endif %}">
-            {% if n.actor %}{% include "core/_avatar.html" with person=n.actor size="size-9 text-sm" %}{% else %}<span class="grid size-9 shrink-0 place-items-center rounded-full bg-stone-200 text-sm font-semibold dark:bg-stone-800" aria-hidden="true">?</span>{% endif %}
-            <div class="min-w-0 text-sm">
-              <p>
-                {% if n.actor %}{% with name=n.actor.display_name %}
-                  {% if n.kind == "COMMENT" %}{% blocktranslate %}<strong>{{ name }}</strong> commented on your post{% endblocktranslate %}
-                  {% elif n.kind == "ANSWER" %}{% blocktranslate %}<strong>{{ name }}</strong> answered your question{% endblocktranslate %}
-                  {% elif n.kind == "ACCEPTED" %}{% blocktranslate %}<strong>{{ name }}</strong> accepted your answer{% endblocktranslate %}
-                  {% elif n.kind == "ENDORSED" %}{% blocktranslate %}<strong>{{ name }}</strong> (professor) endorsed your answer{% endblocktranslate %}
-                  {% elif n.kind == "FOLLOW" %}{% blocktranslate %}<strong>{{ name }}</strong> started following you{% endblocktranslate %}{% endif %}
-                {% endwith %}{% else %}
-                  {% if n.kind == "ACCEPTED" %}{% translate "The asker accepted your answer" %}{% else %}{{ n.get_kind_display }}{% endif %}
-                {% endif %}
-              </p>
-              {% if n.post %}<p class="mt-0.5 truncate muted">{{ n.post|truncatechars:80 }}</p>{% endif %}
-              {% if n.actor %}<div class="mt-1">{% user_badge n.actor %}</div>{% endif %}
-              <p class="mt-0.5 text-xs muted">{{ n.created_at|timesince }}</p>
-            </div>
-          </a>
-        </li>
-      {% empty %}
-        <li class="card text-sm muted">{% translate "No notifications yet." %}</li>
-      {% endfor %}
+      {% include "notifications/_items.html" %}
     </ul>
-    {% if page.has_next %}<a href="?page={{ page.next_page_number }}" class="link mt-4 inline-block text-sm">{% translate "Older" %} →</a>{% endif %}
   </div>
 {% endblock %}

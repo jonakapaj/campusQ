@@ -13,14 +13,9 @@
       <a href="?show=unanswered" class="rounded-md px-3 py-1.5 font-medium {% if show == 'unanswered' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}">{{ l_unanswered }}</a>
       <a href="?show=unsolved" class="rounded-md px-3 py-1.5 font-medium {% if show == 'unsolved' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}">{{ l_unsolved }}</a>
     </nav>
-    <div class="mt-4 space-y-4">
-      {% for post in page %}{% include "posts/_card.html" %}{% empty %}<p class="card text-center text-sm muted">{% translate "No questions here yet." %}</p>{% endfor %}
+    <div>
+      {% for post in items %}<div class="mt-4">{% include "posts/_card.html" %}</div>{% empty %}<p class="card mt-4 text-center text-sm muted">{% translate "No questions here yet." %}</p>{% endfor %}
+      {% include "core/_load_more.html" %}
     </div>
-    {% if page.has_other_pages %}
-      <nav class="mt-6 flex items-center justify-between text-sm" aria-label="{% translate 'Pages' %}">
-        {% if page.has_previous %}<a href="?show={{ show }}&page={{ page.previous_page_number }}" class="link">← {% translate "Newer" %}</a>{% else %}<span></span>{% endif %}
-        {% if page.has_next %}<a href="?show={{ show }}&page={{ page.next_page_number }}" class="link">{% translate "Older" %} →</a>{% endif %}
-      </nav>
-    {% endif %}
   </div>
 {% endblock %}

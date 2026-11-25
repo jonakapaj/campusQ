@@ -5,7 +5,7 @@ from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
-from posts.models import Answer, Comment, Post
+from posts.models import Answer, Comment, Post, visible_post_q
 
 if TYPE_CHECKING:
     from accounts.models import User
@@ -15,7 +15,7 @@ class NotificationQuerySet(models.QuerySet["Notification"]):
     def visible_to(self, user: "User") -> "NotificationQuerySet":
         """The user's own notifications, minus ones about content they can't see any more."""
         return self.filter(recipient=user).filter(
-            Q(post__isnull=True) | Q(post__in=Post.objects.visible_to(user)),
+            Q(post__isnull=True) | visible_post_q(user, "post__"),
             Q(actor__isnull=True) | Q(actor__is_active=True),
         )
 
@@ -54,7 +54,13 @@ class Notification(models.Model):
         ordering = ("-created_at",)
         verbose_name = _("notification")
         verbose_name_plural = _("notifications")
-        indexes: ClassVar = [models.Index(fields=("recipient", "is_read", "-created_at"))]
+        indexes: ClassVar = [
+            models.Index(fields=("recipient", "-created_at", "-id"), name="notification_list"),
+            # The unread badge runs on every page: a small index of unread rows only.
+            models.Index(
+                fields=("recipient",), condition=Q(is_read=False), name="notification_unread"
+            ),
+        ]
 
     def __str__(self) -> str:
         return f"{self.kind} → {self.recipient_id}"

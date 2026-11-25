@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from django.test import Client
 from django.urls import reverse
@@ -100,7 +102,9 @@ def test_feed_paginates(client: Client, ana: User, uni: University) -> None:
     client.force_login(ana)
 
     first = feed(client, tab="university")
-    second = feed(client, tab="university", page="2")
+    more = re.search(r'href="(\?tab=university&amp;cursor=[^"]+)"', first)
+    assert more, "first page links to the next one"
+    second = client.get(reverse("home") + more.group(1).replace("&amp;", "&")).content.decode()
 
     assert "postimi-24" in first
     assert "postimi-04" not in first
@@ -165,3 +169,25 @@ def test_phones_get_a_bottom_navigation(client: Client, ana: User) -> None:
     for name in ("home", "question_list", "search", "university_list"):
         assert reverse(name) in nav
     assert reverse("profile", args=[ana.pk]) in nav
+
+
+@pytest.mark.django_db
+def test_load_more_via_htmx_returns_only_the_next_items(
+    client: Client, ana: User, uni: University
+) -> None:
+    author = UserFactory.create(university=uni)
+    for i in range(25):
+        PostFactory.create(author=author, body=f"postimi-{i:02d}")
+    client.force_login(ana)
+    first = feed(client, tab="university")
+    url = re.search(r'hx-get="([^"]+)"', first.split('class="load-more')[1]).group(1)  # type: ignore[union-attr]
+
+    response = client.get(
+        reverse("home") + url.replace("&amp;", "&"), headers={"HX-Request": "true"}
+    )
+
+    html = response.content.decode()
+    assert "<html" not in html
+    assert "postimi-04" in html
+    assert "postimi-24" not in html
+    assert 'class="load-more' not in html  # last page: no further button

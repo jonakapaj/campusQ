@@ -27,20 +27,32 @@ def search_vector() -> CombinedExpression:
     )
 
 
+def visible_post_q(user: "User", prefix: str = "") -> Q:
+    """The one rule that decides who can read a post, as a filter.
+
+    Members see their own university's posts; nobody sees another university's.
+    Hidden posts and posts by suspended authors are only visible to admins.
+    `prefix` reaches a post through a relation (e.g. "post__"), so comments, answers
+    and notifications use a plain join instead of a large IN (subquery).
+    """
+    if user.is_platform_admin:
+        # Always true, but not an empty Q(): Django drops empty Q()s from an OR,
+        # which would silently narrow "x OR visible" down to just "x".
+        return Q(**{f"{prefix}pk__isnull": False})
+    if user.university_id is None:
+        return Q(pk__in=[])  # matches nothing
+    return Q(
+        **{
+            f"{prefix}university_id": user.university_id,
+            f"{prefix}is_hidden": False,
+            f"{prefix}author__is_active": True,
+        }
+    )
+
+
 class PostQuerySet(models.QuerySet["Post"]):
     def visible_to(self, user: "User") -> "PostQuerySet":
-        """The one place that decides who can read a post.
-
-        Members see their own university's posts; nobody sees another university's.
-        Hidden posts and posts by suspended authors are only visible to admins.
-        """
-        if user.is_platform_admin:
-            return self
-        if user.university_id is None:
-            return self.none()
-        return self.filter(
-            university_id=user.university_id, is_hidden=False, author__is_active=True
-        )
+        return self.filter(visible_post_q(user))
 
 
 class Post(models.Model):
@@ -77,7 +89,10 @@ class Post(models.Model):
         verbose_name = _("post")
         verbose_name_plural = _("posts")
         indexes: ClassVar = [
-            models.Index(fields=("university", "-created_at")),
+            # Each matches a keyset-paginated list: newest first, id as tiebreaker.
+            models.Index(fields=("university", "-created_at", "-id"), name="post_feed"),
+            models.Index(fields=("university", "kind", "-created_at", "-id"), name="post_by_kind"),
+            models.Index(fields=("course", "-created_at", "-id"), name="post_by_course"),
             GinIndex(fields=("search_vector",), name="post_search_gin"),
         ]
         constraints: ClassVar = [
@@ -147,7 +162,7 @@ COMMENT_MAX_LENGTH = 2000
 
 class CommentQuerySet(models.QuerySet["Comment"]):
     def visible_to(self, user: "User") -> "CommentQuerySet":
-        visible = self.filter(post__in=Post.objects.visible_to(user))
+        visible = self.filter(visible_post_q(user, "post__"))
         if user.is_platform_admin:
             return visible
         return visible.filter(is_hidden=False, author__is_active=True)
@@ -166,6 +181,7 @@ class Comment(models.Model):
 
     class Meta:
         ordering = ("created_at",)
+        indexes: ClassVar = [models.Index(fields=("post", "created_at"), name="comment_by_post")]
         verbose_name = _("comment")
         verbose_name_plural = _("comments")
 
@@ -198,7 +214,7 @@ class PostReaction(models.Model):
 
 class AnswerQuerySet(models.QuerySet["Answer"]):
     def visible_to(self, user: "User") -> "AnswerQuerySet":
-        visible = self.filter(question__in=Post.objects.visible_to(user))
+        visible = self.filter(visible_post_q(user, "question__"))
         if user.is_platform_admin:
             return visible
         return visible.filter(is_hidden=False, author__is_active=True)
@@ -233,6 +249,9 @@ class Answer(models.Model):
 
     class Meta:
         ordering = ("created_at",)
+        indexes: ClassVar = [
+            models.Index(fields=("question", "created_at"), name="answer_by_question")
+        ]
         verbose_name = _("answer")
         verbose_name_plural = _("answers")
         constraints: ClassVar = [

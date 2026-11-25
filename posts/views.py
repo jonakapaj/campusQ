@@ -1,8 +1,7 @@
 from django.contrib import messages
 from django.contrib.postgres.search import TrigramWordSimilarity
-from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import F, Func, OuterRef, Q, QuerySet, Subquery, Sum
+from django.db.models import Exists, F, Func, OuterRef, QuerySet, Subquery, Sum
 from django.db.models.functions import Coalesce
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -10,6 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
+from core.pagination import keyset_page, more_url
 from core.ratelimit import MINUTE, ratelimit
 from core.text import strip_accents
 from notifications import services as notify
@@ -61,14 +61,20 @@ def question_create(request: AuthedRequest) -> HttpResponse:
 def question_list(request: AuthedRequest) -> HttpResponse:
     show = request.GET.get("show", "all")
     questions = feed_posts(request.user).filter(kind=Post.Kind.QUESTION)
+    visible_answers = Answer.objects.visible_to(request.user).filter(question=OuterRef("pk"))
     if show == "unanswered":
-        questions = questions.filter(Q(answer_count=0))  # annotation from feed_posts
+        # NOT EXISTS stops at the first answer; counting them all was 100x slower.
+        questions = questions.filter(~Exists(visible_answers))
     elif show == "unsolved":
-        questions = questions.filter(Q(has_accepted=False))
+        questions = questions.filter(~Exists(visible_answers.filter(is_accepted=True)))
     else:
         show = "all"
-    page = Paginator(questions, 20).get_page(request.GET.get("page"))
-    return render(request, "posts/questions.html", {"page": page, "show": show})
+    page = keyset_page(questions, request.GET.get("cursor"), 20)
+    next_url = more_url(page, show=show)
+    context = {"items": page.items, "more_url": next_url, "show": show}
+    if request.headers.get("HX-Request") == "true":
+        return render(request, "core/_post_items.html", context)
+    return render(request, "posts/questions.html", context)
 
 
 @verified_required

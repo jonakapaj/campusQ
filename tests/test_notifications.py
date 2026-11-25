@@ -168,3 +168,13 @@ def test_badge_endpoint_counts_unread(client: Client, ana: User, ben: User) -> N
 @pytest.mark.django_db
 def test_badge_requires_login(client: Client) -> None:
     assert client.get(reverse("notifications_badge")).status_code == 302
+
+
+@pytest.mark.django_db
+def test_admins_see_notifications_about_posts(client: Client, ben: User) -> None:
+    admin = UserFactory.create(role=User.Role.ADMIN, university=None)
+    post = PostFactory.create(author=ben, body="Postim për adminin")
+    Notification.objects.create(recipient=admin, kind="COMMENT", actor=ben, post=post)
+    Notification.objects.create(recipient=admin, kind="FOLLOW", actor=ben)
+
+    assert Notification.objects.visible_to(admin).count() == 2

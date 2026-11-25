@@ -360,3 +360,15 @@ def test_anonymous_asker_answering_own_question_stays_anonymous(
     assert "Drita Sekrete" not in html
     assert reverse("profile", args=[asker.pk]) not in html
     assert "Pyetësi (anonim)" in html
+
+
+@pytest.mark.django_db
+def test_hidden_answers_do_not_count_as_answered(
+    client: Client, anon_question: Post, classmate: User
+) -> None:
+    Answer.objects.create(question=anon_question, author=classmate, body="x", is_hidden=True)
+    client.force_login(classmate)
+
+    html = client.get(reverse("question_list"), {"show": "unanswered"}).content.decode()
+
+    assert "Si zgjidhet ky limit?" in html
