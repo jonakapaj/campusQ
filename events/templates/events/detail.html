@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load badges i18n %}
 {% block title %}{{ event.title }} · CampusQ{% endblock %}
 {% block content %}
   <div class="mx-auto max-w-2xl">
@@ -11,7 +11,7 @@
         <div><dt class="muted">{% translate "Where" %}</dt><dd class="font-medium">{{ event.location }}</dd></div>
       </dl>
       {% if event.description %}<p class="mt-4 text-sm leading-6 whitespace-pre-line">{{ event.description }}</p>{% endif %}
-      <p class="mt-4 text-sm muted">{% translate "Organized by" %} <a href="{% url 'profile' event.organizer.pk %}" class="link">{{ event.organizer.display_name }}</a></p>
+      <p class="mt-4 text-sm muted">{% translate "Organized by" %} <a href="{% url 'profile' event.organizer.pk %}" class="link">{{ event.organizer.display_name }}</a> {% user_badge event.organizer %}</p>
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
         {% include "events/_going.html" %}
         {% if event.organizer_id == user.pk or user.is_platform_admin %}

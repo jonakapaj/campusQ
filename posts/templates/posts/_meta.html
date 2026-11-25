@@ -1,4 +1,4 @@
-{% load i18n posts_tags %}
+{% load badges i18n posts_tags %}
 {% shown_author post as author %}
 <div class="flex items-center gap-3">
   {% if author %}
@@ -9,7 +9,7 @@
   <div class="min-w-0 text-sm">
     {% if author %}
       <a href="{% url 'profile' author.pk %}" class="font-medium hover:underline">{{ author.display_name }}</a>
-      {% include "core/_professor_badge.html" with person=author %}
+      {% user_badge author %}
       {% if post.is_anonymous %}<span class="badge bg-stone-100 text-stone-700 ring-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:ring-stone-700">{% if author.pk == user.pk %}{% translate "Anonymous to other students" %}{% else %}{% translate "Anonymous to students" %}{% endif %}</span>{% endif %}
     {% else %}
       <span class="font-medium">{% translate "Anonymous student" %}</span>

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load badges i18n %}
 {% block title %}{{ course.name }} · CampusQ{% endblock %}
 {% block content %}
   <div class="mx-auto max-w-2xl">
@@ -33,7 +33,7 @@
           <li class="flex items-center gap-3">
             {% include "core/_avatar.html" with person=person size="size-8 text-xs" %}
             <a href="{% url 'profile' person.pk %}" class="link">{{ person.display_name }}</a>
-            {% include "core/_professor_badge.html" %}
+            {% user_badge person %}
           </li>
         {% empty %}
           <li class="text-sm muted">{% translate "No professors listed yet." %}</li>

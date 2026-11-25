@@ -71,6 +71,14 @@
   .prose-post td {
     @apply border border-stone-200 px-2 py-1 dark:border-stone-800;
   }
+  /* The one Verified Professor badge ({% user_badge %}). */
+  .badge-professor {
+    @apply inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 align-middle text-xs font-medium text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-500/30;
+  }
+  /* Answers by verified professors: a subtle accent, weaker than "accepted". */
+  .answer-professor {
+    @apply border-l-4 border-l-brand-500;
+  }
   .link {
     @apply font-medium text-brand-600 hover:text-brand-700 hover:underline dark:text-brand-100;
   }

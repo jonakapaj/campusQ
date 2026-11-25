@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load badges i18n %}
 {% block title %}{% translate "Search" %} · CampusQ{% endblock %}
 {% block content %}
   <div class="mx-auto max-w-2xl">
@@ -13,7 +13,7 @@
         <h2 class="mt-8 text-lg font-semibold">{% translate "People" %}</h2>
         <ul class="mt-3 space-y-2">
           {% for p in people %}
-            <li class="flex items-center gap-3">{% include "core/_avatar.html" with person=p size="size-8 text-xs" %}<a href="{% url 'profile' p.pk %}" class="link">{{ p.display_name }}</a> {% include "core/_professor_badge.html" with person=p %}<span class="text-sm muted">{{ p.university.name }}</span></li>
+            <li class="flex items-center gap-3">{% include "core/_avatar.html" with person=p size="size-8 text-xs" %}<a href="{% url 'profile' p.pk %}" class="link">{{ p.display_name }}</a> {% user_badge p %}<span class="text-sm muted">{{ p.university.name }}</span></li>
           {% endfor %}
         </ul>
       {% endif %}

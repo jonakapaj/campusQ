@@ -1,6 +1,7 @@
-{% load i18n posts_tags %}
+{% load badges i18n posts_tags %}
 {% shown_answer_author answer post as author %}
-<li id="answer-{{ answer.pk }}" class="card {% if answer.is_accepted %}ring-2 ring-emerald-500{% endif %}">
+<li id="answer-{{ answer.pk }}" class="card {% if answer.is_accepted %}ring-2 ring-emerald-500{% elif author.is_verified_professor %}answer-professor{% endif %}">
+  {% if author.is_verified_professor %}<p class="mb-2 text-xs font-semibold tracking-wide text-brand-700 uppercase dark:text-brand-100">🎓 {% translate "Answered by a professor" %}</p>{% endif %}
   <div class="flex items-start justify-between gap-3">
     <div class="flex items-center gap-3">
       {% if author %}
@@ -11,7 +12,7 @@
       <div class="text-sm">
         {% if author %}
           <a href="{% url 'profile' author.pk %}" class="font-medium hover:underline">{{ author.display_name }}</a>
-          {% include "core/_professor_badge.html" with person=author %}
+          {% user_badge author %}
         {% else %}
           <span class="font-medium">{% translate "Asker (anonymous)" %}</span>
         {% endif %}

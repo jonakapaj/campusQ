@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load badges i18n %}
 {% block title %}{{ person.display_name }} · CampusQ{% endblock %}
 {% block content %}
   <div class="mx-auto max-w-2xl">
@@ -8,7 +8,7 @@
         {% include "core/_avatar.html" with person=person size="size-16 text-xl" %}
         <div class="min-w-0 flex-1">
           <h1 class="text-2xl font-bold tracking-tight">{{ person.display_name }}</h1>
-          <div class="mt-1">{% include "core/_professor_badge.html" %}</div>
+          <div class="mt-1">{% user_badge person %}</div>
           <p class="mt-1 text-sm muted">
             {% if person.university.is_active %}<a href="{% url 'university_detail' person.university.pk %}" class="link">{{ person.university.name }}</a>{% elif person.university %}{{ person.university.name }}{% endif %}
           </p>

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 18:24+0100\n"
+"POT-Creation-Date: 2026-11-25 18:26+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -482,9 +482,6 @@ msgstr "Kthehu te rrjedha"
 
 msgid "Reports"
 msgstr "Raportimet"
-
-msgid "An admin verified this professor."
-msgstr "Një administrator e ka verifikuar këtë pedagog."
 
 msgid "Verified Professor"
 msgstr "Profesor i verifikuar"
@@ -1097,6 +1094,9 @@ msgstr "votë"
 
 msgid "votes"
 msgstr "vota"
+
+msgid "Answered by a professor"
+msgstr "Përgjigjur nga një pedagog"
 
 msgid "Asker (anonymous)"
 msgstr "Pyetësi (anonim)"

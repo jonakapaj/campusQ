@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load badges i18n %}
 {% block title %}{% translate "Notifications" %} · CampusQ{% endblock %}
 {% block content %}
   <div class="mx-auto max-w-2xl">
@@ -25,6 +25,7 @@
                 {% endif %}
               </p>
               {% if n.post %}<p class="mt-0.5 truncate muted">{{ n.post|truncatechars:80 }}</p>{% endif %}
+              {% if n.actor %}<div class="mt-1">{% user_badge n.actor %}</div>{% endif %}
               <p class="mt-0.5 text-xs muted">{{ n.created_at|timesince }}</p>
             </div>
           </a>
