@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 20:31+0100\n"
+"POT-Creation-Date: 2026-11-25 20:39+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -136,6 +136,9 @@ msgstr "Fjalëkalimi aktual"
 
 msgid "Confirmation code"
 msgstr "Kodi i konfirmimit"
+
+msgid "Your password"
+msgstr "Fjalëkalimi yt"
 
 msgid "Student"
 msgstr "Student"
@@ -362,9 +365,6 @@ msgstr "Orari i pritjes"
 msgid "e.g. Tuesday 10:00-12:00"
 msgstr "p.sh. e martë 10:00-12:00"
 
-msgid "Your password"
-msgstr "Fjalëkalimi yt"
-
 msgid "I understand that this deletes everything and can't be undone."
 msgstr "E kuptoj që kjo fshin gjithçka dhe nuk mund të kthehet mbrapsht."
 
@@ -467,6 +467,20 @@ msgstr "Ky imazh është shumë i madh."
 
 msgid "This file is not a valid image."
 msgstr "Ky skedar nuk është imazh i vlefshëm."
+
+#, python-format
+msgid ""
+"This password is too short. It must contain at least %(min_length)d "
+"character."
+msgid_plural ""
+"This password is too short. It must contain at least %(min_length)d "
+"characters."
+msgstr[0] ""
+"Ky fjalëkalim është shumë i shkurtër. Duhet të ketë të paktën %(min_length)d "
+"shenjë."
+msgstr[1] ""
+"Ky fjalëkalim është shumë i shkurtër. Duhet të ketë të paktën %(min_length)d "
+"shenja."
 
 msgid "Slow down"
 msgstr "Ngadalëso"
@@ -1436,6 +1450,21 @@ msgstr "Fjalëkalimi u ndryshua"
 
 msgid "Your password has been changed. You can sign in with it now."
 msgstr "Fjalëkalimi yt u ndryshua. Tani mund të hysh me të."
+
+msgid "Confirm it's you"
+msgstr "Konfirmo që je ti"
+
+msgid "For your safety, enter your password again before continuing."
+msgstr "Për sigurinë tënde, shkruaj përsëri fjalëkalimin para se të vazhdosh."
+
+msgid "We'll email you a code to confirm it's really you."
+msgstr "Do të të dërgojmë me email një kod për të konfirmuar që je vërtet ti."
+
+msgid "Send me a code"
+msgstr "Më dërgo një kod"
+
+msgid "Use my password instead"
+msgstr "Përdor fjalëkalimin"
 
 msgid "Sign up"
 msgstr "Regjistrohu"

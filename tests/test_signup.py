@@ -379,3 +379,11 @@ def test_cancel_on_the_code_page_drops_the_pending_signup(client: Client) -> Non
 
     assert not EmailAddress.objects.get().verified
     assert "_auth_user_id" not in client.session
+
+
+@pytest.mark.django_db
+def test_password_rules_are_explained_in_albanian(client: Client) -> None:
+    html = signup(client, "ana@unitir.edu.al", password1="ab1", password2="ab1")
+
+    assert "Ky fjalëkalim është shumë i shkurtër" in html
+    assert "This password is too short" not in html
