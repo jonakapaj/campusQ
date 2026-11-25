@@ -1,8 +1,11 @@
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.conf import settings
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.db import models
 from django.db.models import Q
+from django.db.models.expressions import CombinedExpression
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
@@ -13,6 +16,15 @@ if TYPE_CHECKING:
     from accounts.models import User
 
 BODY_MAX_LENGTH = 10_000
+# A Postgres text search config: "simple" (no stemming; there is no Albanian
+# dictionary) after unaccent, so "endrra" matches "ëndrra" and "cfare" "çfarë".
+SEARCH_CONFIG = "albanian_unaccent"
+
+
+def search_vector() -> CombinedExpression:
+    return SearchVector("title", weight="A", config=SEARCH_CONFIG) + SearchVector(
+        "body", weight="B", config=SEARCH_CONFIG
+    )
 
 
 class PostQuerySet(models.QuerySet["Post"]):
@@ -56,6 +68,7 @@ class Post(models.Model):
     is_hidden = models.BooleanField(_("hidden by a moderator"), default=False)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField(auto_now=True)
+    search_vector = SearchVectorField(null=True, editable=False)
 
     objects = PostQuerySet.as_manager()
 
@@ -63,7 +76,10 @@ class Post(models.Model):
         ordering = ("-created_at",)
         verbose_name = _("post")
         verbose_name_plural = _("posts")
-        indexes: ClassVar = [models.Index(fields=("university", "-created_at"))]
+        indexes: ClassVar = [
+            models.Index(fields=("university", "-created_at")),
+            GinIndex(fields=("search_vector",), name="post_search_gin"),
+        ]
         constraints: ClassVar = [
             models.CheckConstraint(
                 condition=Q(is_anonymous=False) | Q(kind="QUESTION"),
@@ -77,6 +93,7 @@ class Post(models.Model):
     def save(self, *args: Any, **kwargs: Any) -> None:
         self.body_html = render_markdown(self.body)
         super().save(*args, **kwargs)
+        Post.objects.filter(pk=self.pk).update(search_vector=search_vector())
 
     def get_absolute_url(self) -> str:
         return reverse("post_detail", args=[self.pk])

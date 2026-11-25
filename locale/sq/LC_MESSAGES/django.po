@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:49+0100\n"
+"POT-Creation-Date: 2026-11-25 01:51+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -494,6 +494,25 @@ msgstr ""
 "Pedagogët verifikohen nga një administrator dhe përgjigjet e tyre kanë një "
 "shenjë dalluese."
 
+msgid "Search"
+msgstr "Kërko"
+
+msgid "Posts, questions, people, courses"
+msgstr "Postime, pyetje, njerëz, lëndë"
+
+msgid "People"
+msgstr "Njerëz"
+
+msgid "Courses"
+msgstr "Lëndët"
+
+msgid "Posts and questions"
+msgstr "Postime dhe pyetje"
+
+#, python-format
+msgid "Nothing found for \"%(q)s\"."
+msgstr "Nuk u gjet asgjë për \"%(q)s\"."
+
 msgid "Moderation"
 msgstr "Moderimi"
 
@@ -953,9 +972,6 @@ msgstr "Ndjekësit"
 
 msgid "Nobody yet."
 msgstr "Askush ende."
-
-msgid "Courses"
-msgstr "Lëndët"
 
 msgid "No courses yet."
 msgstr "Ende nuk ka lëndë."

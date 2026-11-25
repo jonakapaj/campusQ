@@ -23,6 +23,10 @@
           <a href="{% url 'home' %}" class="hover:text-brand-600">{% translate "Home" %}</a>
           <a href="{% url 'question_list' %}" class="hover:text-brand-600">{% translate "Questions" %}</a>
           <a href="{% url 'university_list' %}" class="hover:text-brand-600">{% translate "Universities" %}</a>
+          <form method="get" action="{% url 'search' %}" role="search" class="ml-auto">
+            <label for="header-q" class="sr-only">{% translate "Search" %}</label>
+            <input id="header-q" type="search" name="q" maxlength="100" placeholder="{% translate 'Search' %}…" class="w-40 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none lg:w-56 dark:border-stone-700 dark:bg-stone-900">
+          </form>
           {% if user.is_platform_admin %}<a href="{% url 'moderation_queue' %}" class="hover:text-brand-600">{% translate "Admin" %}</a>{% endif %}
         </nav>
       {% endif %}
