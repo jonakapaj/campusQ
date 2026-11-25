@@ -19,3 +19,8 @@ document.addEventListener("submit", (event) => {
 if ("serviceWorker" in navigator && document.body.dataset.serviceWorker !== undefined) {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
 }
+
+// Poll the notification badge only while the tab is visible (no eval: CSP-safe).
+document.addEventListener("htmx:beforeRequest", (event) => {
+  if (document.hidden && event.detail.elt.id === "unread-badge") event.preventDefault();
+});
