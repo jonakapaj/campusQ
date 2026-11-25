@@ -176,3 +176,40 @@ def test_course_page_lists_only_verified_professors(
     assert "I Verifikuari" in html
     assert "I Paverifikuari" not in html
     assert "I Revokuari" not in html
+
+
+@pytest.mark.django_db
+def test_course_list_is_cached_and_refreshed_on_change(
+    client: Client, student: User, uni: University
+) -> None:
+    fac = FacultyFactory.create(university=uni)
+    CourseFactory.create(university=uni, faculty=fac, name="Lënda e parë")
+    client.force_login(student)
+    url = reverse("university_detail", args=[uni.pk])
+    client.get(url)
+
+    with CaptureQueriesContext(connection) as cached:
+        html = client.get(url).content.decode()
+    assert "Lënda e parë" in html
+    assert not any("universities_course" in q["sql"] for q in cached.captured_queries)
+
+    CourseFactory.create(university=uni, faculty=fac, name="Lënda e dytë")
+    assert "Lënda e dytë" in client.get(url).content.decode()
+
+
+@pytest.mark.django_db
+def test_cached_course_list_is_the_same_for_everyone_and_has_nothing_personal(
+    client: Client, uni: University
+) -> None:
+    CourseFactory.create(university=uni, faculty=FacultyFactory.create(university=uni))
+    ana = UserFactory.create(university=uni, display_name="Ana Unike")
+    ben = UserFactory.create(university=uni, display_name="Ben Unik")
+    client.force_login(ana)
+    client.get(reverse("university_detail", args=[uni.pk]))  # Ana fills the cache
+    client.force_login(ben)
+
+    html = client.get(reverse("university_detail", args=[uni.pk])).content.decode()
+    section = html.split("Fakultetet dhe lëndët")[1]
+
+    assert "Ana Unike" not in section
+    assert "csrfmiddlewaretoken" not in section

@@ -6,6 +6,7 @@ from accounts.models import User
 from core.auth import AuthedRequest, verified_required
 from posts.queries import feed_posts
 from social.services import course_follow_context
+from universities.caching import courses_version
 from universities.models import Course, Faculty, University
 
 
@@ -38,6 +39,7 @@ def university_detail(request: AuthedRequest, pk: int) -> HttpResponse:
             "faculties": faculties,
             "unassigned_courses": unassigned,
             "member_count": university.members.filter(is_active=True).count(),
+            "courses_version": courses_version(university.pk),
         },
     )
 
