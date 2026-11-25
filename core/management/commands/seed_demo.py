@@ -99,6 +99,13 @@ def _email(name: str, domain: str) -> str:
     return f"{local}@{domain}"
 
 
+FOLLOW_UPS = [
+    "Kujdes me kushtin e ndalimit: `while lo <= hi`, përndryshe humbet elementin e fundit.",
+    "Bëj një vizatim me dy rrethe (diagramë Venn), ndihmon shumë për ta kuptuar.",
+    "Pyet edhe në orët e konsultimit, pedagogu e shpjegon shumë mirë.",
+]
+
+
 class Command(BaseCommand):
     help = "Create demo universities, people, posts and questions (local only)."
 
@@ -200,8 +207,8 @@ class Command(BaseCommand):
                 )  # fmt: skip
                 answerers = [s for s in students if s != asker][:2]
                 answers = [
-                    Answer.objects.create(question=question, author=a, body=ANSWERS[i])
-                    for a in answerers
+                    Answer.objects.create(question=question, author=a, body=body)
+                    for a, body in zip(answerers, (ANSWERS[i], FOLLOW_UPS[i]), strict=False)
                 ]
                 if i == 0:
                     answers[0].is_accepted = True

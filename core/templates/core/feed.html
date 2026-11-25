@@ -4,13 +4,13 @@
 {% block content %}
   <div class="grid gap-6 lg:grid-cols-[1fr_16rem]">
     <div class="min-w-0">
-      <div class="flex items-center justify-between gap-4">
-        <nav class="flex gap-1 rounded-lg bg-stone-100 p-1 text-sm dark:bg-stone-800" aria-label="{% translate 'Feed' %}">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <nav class="flex gap-1 whitespace-nowrap rounded-lg bg-stone-100 p-1 text-sm dark:bg-stone-800" aria-label="{% translate 'Feed' %}">
           <a href="?tab=following" class="rounded-md px-3 py-1.5 font-medium {% if tab == 'following' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}" {% if tab == 'following' %}aria-current="page"{% endif %}>{% translate "For you" %}</a>
           <a href="?tab=university" class="rounded-md px-3 py-1.5 font-medium {% if tab == 'university' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}" {% if tab == 'university' %}aria-current="page"{% endif %}>{% translate "University" %}</a>
         </nav>
         {% if user.university %}
-          <div class="flex gap-2">
+          <div class="flex gap-2 whitespace-nowrap">
             <a href="{% url 'question_create' %}" class="btn-secondary">{% translate "Ask a question" %}</a>
             <a href="{% url 'post_create' %}" class="btn-primary">{% translate "New post" %}</a>
           </div>

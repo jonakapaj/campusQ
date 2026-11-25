@@ -36,7 +36,7 @@
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
         <label for="language-select" class="sr-only">{% translate "Language" %}</label>
         <select id="language-select" name="language" data-autosubmit
-                class="rounded-lg border border-stone-300 bg-white py-1.5 pr-8 pl-3 text-sm shadow-xs focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none dark:border-stone-700 dark:bg-stone-900">
+                class="rounded-lg border border-stone-300 bg-white py-1.5 pr-7 pl-2 text-sm sm:pr-8 sm:pl-3 shadow-xs focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none dark:border-stone-700 dark:bg-stone-900">
           {% get_available_languages as LANGUAGES %}
           {% get_language_info_list for LANGUAGES as languages %}
           {% for language in languages %}
@@ -69,7 +69,7 @@
     </div>
   </header>
 
-  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:py-20">
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-8 pb-24 sm:py-12">
     {% if messages %}
       <ul class="mx-auto mb-8 max-w-md space-y-2" role="status">
         {% for message in messages %}
@@ -79,6 +79,17 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
+
+  {% if user.is_authenticated %}
+    {# Phones: the header nav is hidden, so the main places live in a bottom bar. #}
+    <nav class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] text-center text-[11px] font-medium backdrop-blur sm:hidden dark:border-stone-800 dark:bg-stone-900/95" aria-label="{% translate 'Main' %}">
+      <a href="{% url 'home' %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">🏠</span>{% translate "Home" %}</a>
+      <a href="{% url 'question_list' %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">💬</span>{% translate "Questions" %}</a>
+      <a href="{% url 'search' %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">🔍</span>{% translate "Search" %}</a>
+      <a href="{% url 'university_list' %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">🏛️</span>{% translate "Universities" %}</a>
+      <a href="{% url 'profile' user.pk %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">👤</span>{% translate "Profile" %}</a>
+    </nav>
+  {% endif %}
 
   <footer class="border-t border-stone-200 dark:border-stone-800">
     <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-stone-500">
