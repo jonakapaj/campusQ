@@ -1,6 +1,7 @@
 from typing import Any, ClassVar
 
 from django import forms
+from django.urls import reverse
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
 
@@ -106,6 +107,20 @@ class QuestionForm(PostForm):
                 "CampusQ admins still can."
             ),
         }
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        if self.instance.pk is None:
+            # While typing, HTMX shows similar existing questions under the title.
+            self.fields["title"].widget.attrs.update(
+                {
+                    "hx-get": reverse("similar_questions"),
+                    "hx-trigger": "input changed delay:400ms",
+                    "hx-target": "#similar-questions",
+                    "hx-sync": "this:replace",
+                    "name": "title",
+                }
+            )
 
     def clean_title(self) -> str:
         title: str = " ".join(self.cleaned_data["title"].split())

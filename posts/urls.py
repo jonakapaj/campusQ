@@ -6,6 +6,7 @@ urlpatterns = [
     path("posts/new/", views.post_create, name="post_create"),
     path("questions/", views.question_list, name="question_list"),
     path("questions/new/", views.question_create, name="question_create"),
+    path("questions/similar/", views.similar_questions, name="similar_questions"),
     path("posts/<int:pk>/", views.post_detail, name="post_detail"),
     path("posts/<int:pk>/edit/", views.post_edit, name="post_edit"),
     path("posts/<int:pk>/delete/", views.post_delete, name="post_delete"),

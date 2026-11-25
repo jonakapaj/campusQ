@@ -1,7 +1,8 @@
 from django.contrib import messages
+from django.contrib.postgres.search import TrigramWordSimilarity
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import OuterRef, Q, QuerySet, Subquery, Sum
+from django.db.models import F, Func, OuterRef, Q, QuerySet, Subquery, Sum
 from django.db.models.functions import Coalesce
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -10,6 +11,7 @@ from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
 from core.ratelimit import MINUTE, ratelimit
+from core.text import strip_accents
 from notifications import services as notify
 from posts.forms import AnswerForm, CommentForm, PostForm, QuestionForm
 from posts.models import Answer, AnswerVote, Comment, Post, PostReaction
@@ -281,3 +283,23 @@ def answer_endorse(request: AuthedRequest, pk: int) -> HttpResponse:
         answer.is_endorsed, answer.endorsed_by = False, None
     answer.save(update_fields=["is_endorsed", "endorsed_by", "updated_at"])
     return redirect(f"{answer.question.get_absolute_url()}#answer-{answer.pk}")
+
+
+@verified_required
+def similar_questions(request: AuthedRequest) -> HttpResponse:
+    """Shown under the title while asking, so people find existing answers first."""
+    title = " ".join(request.GET.get("title", "").split())[:200]
+    similar: list[Post] = []
+    if len(title) >= 8:
+        similar = list(
+            Post.objects.visible_to(request.user)
+            .filter(kind=Post.Kind.QUESTION)
+            .annotate(
+                similarity=TrigramWordSimilarity(
+                    strip_accents(title), Func(F("title"), function="unaccent")
+                )
+            )
+            .filter(similarity__gte=0.35)
+            .order_by("-similarity", "-created_at")[:5]
+        )
+    return render(request, "posts/_similar.html", {"similar": similar})
