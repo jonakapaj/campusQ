@@ -11,7 +11,7 @@
         {% include "account/_fields.html" with form=form %}
         <div class="flex items-center justify-between gap-4">
           <button type="submit" class="btn-danger">{% translate "Delete forever" %}</button>
-          <a href="{% url 'profile_edit' %}" class="link text-sm">{% translate "Cancel" %}</a>
+          <a href="{% url 'profile_edit' %}" class="btn-ghost">{% translate "Cancel" %}</a>
         </div>
       </form>
     </div>

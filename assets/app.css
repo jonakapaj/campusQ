@@ -148,6 +148,10 @@
     @apply text-white;
   }
 
+  /* A 44px tap area around a short standalone link, without moving the layout. */
+  .hit {
+    @apply -my-3 inline-block py-3 sm:my-0 sm:py-0;
+  }
   .link {
     @apply font-medium text-accent underline-offset-2 hover:underline;
   }
@@ -214,7 +218,7 @@
     @apply inline-flex gap-1 rounded-lg bg-surface-muted p-1 text-sm whitespace-nowrap;
   }
   .tab {
-    @apply inline-flex min-h-10 items-center rounded-md px-3 font-medium text-ink-muted hover:text-ink sm:min-h-8;
+    @apply inline-flex min-h-11 items-center rounded-md px-3 font-medium text-ink-muted hover:text-ink sm:min-h-8;
   }
   .tab[aria-current="page"] {
     @apply bg-surface text-ink shadow-xs;
@@ -258,7 +262,7 @@
     @apply border-red-600 focus:ring-red-500/30;
   }
   .form input[type="file"] {
-    @apply block w-full text-sm file:mr-3 file:min-h-10 file:rounded-lg file:border-0 file:bg-surface-muted file:px-3 file:font-medium file:text-ink;
+    @apply block min-h-11 w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-surface-muted file:px-3 file:font-medium file:text-ink;
   }
   .form input[type="radio"],
   .form input[type="checkbox"] {

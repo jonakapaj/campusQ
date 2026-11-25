@@ -11,7 +11,7 @@
       {% endif %}
       <div class="text-sm">
         {% if author %}
-          <a href="{% url 'profile' author.pk %}" class="font-medium hover:underline">{{ author.display_name }}</a>
+          <a href="{% url 'profile' author.pk %}" class="hit font-medium hover:underline">{{ author.display_name }}</a>
           {% user_badge author %}
         {% else %}
           <span class="font-medium">{% translate "Asker (anonymous)" %}</span>

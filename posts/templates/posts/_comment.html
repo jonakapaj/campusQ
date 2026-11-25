@@ -4,7 +4,7 @@
   <div class="min-w-0 flex-1 rounded-xl bg-surface-muted px-3 py-2">
     <div class="flex items-center justify-between gap-2 text-xs">
       <p>
-        <a href="{% url 'profile' comment.author.pk %}" class="font-medium hover:underline">{{ comment.author.display_name }}</a>
+        <a href="{% url 'profile' comment.author.pk %}" class="hit font-medium hover:underline">{{ comment.author.display_name }}</a>
         {% user_badge comment.author %}
         <span class="muted">· {{ comment.created_at|timesince }}</span>
       </p>

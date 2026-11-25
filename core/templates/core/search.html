@@ -20,7 +20,7 @@
       {% if courses %}
         <h2 class="mt-8 text-lg font-semibold">{% translate "Courses" %}</h2>
         <ul class="mt-3 space-y-1 text-sm">
-          {% for course in courses %}<li><a href="{% url 'course_detail' course.pk %}" class="link">{% if course.code %}<span class="font-mono text-xs">{{ course.code }}</span> {% endif %}{{ course.name }}</a> <span class="muted">· {{ course.university.name }}</span></li>{% endfor %}
+          {% for course in courses %}<li><a href="{% url 'course_detail' course.pk %}" class="link hit">{% if course.code %}<span class="font-mono text-xs">{{ course.code }}</span> {% endif %}{{ course.name }}</a> <span class="muted">· {{ course.university.name }}</span></li>{% endfor %}
         </ul>
       {% endif %}
       <h2 class="mt-8 text-lg font-semibold">{% translate "Posts and questions" %}</h2>

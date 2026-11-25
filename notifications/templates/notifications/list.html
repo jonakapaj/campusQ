@@ -5,7 +5,7 @@
   <div class="mx-auto max-w-2xl">
     <div class="flex items-center justify-between gap-4">
       <h1 class="text-2xl font-bold tracking-tight">{% translate "Notifications" %}</h1>
-      <form method="post" action="{% url 'notifications_read' %}">{% csrf_token %}<button type="submit" class="link text-sm">{% translate "Mark all as read" %}</button></form>
+      <form method="post" action="{% url 'notifications_read' %}">{% csrf_token %}<button type="submit" class="btn-ghost">{% translate "Mark all as read" %}</button></form>
     </div>
     <ul class="mt-6 space-y-2">
       {% include "notifications/_items.html" %}

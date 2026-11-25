@@ -8,7 +8,7 @@
   {% endif %}
   <div class="min-w-0 text-sm">
     {% if author %}
-      <a href="{% url 'profile' author.pk %}" class="font-medium hover:underline">{{ author.display_name }}</a>
+      <a href="{% url 'profile' author.pk %}" class="hit font-medium hover:underline">{{ author.display_name }}</a>
       {% user_badge author %}
       {% if post.is_anonymous %}<span class="badge-neutral">{% if author.pk == user.pk %}{% translate "Anonymous to other students" %}{% else %}{% translate "Anonymous to students" %}{% endif %}</span>{% endif %}
     {% else %}

@@ -110,3 +110,32 @@ def test_no_multiline_hash_comments_in_templates() -> None:
         if "{#" in line and "#}" not in line
     ]
     assert offenders == []
+
+
+@pytest.mark.django_db
+def test_pages_have_a_skip_link_and_main_landmark(client: Client) -> None:
+    client.force_login(UserFactory.create(university=UniversityFactory.create()))
+
+    html = client.get(reverse("home")).content.decode()
+
+    assert 'href="#main"' in html
+    assert "Kalo te përmbajtja" in html
+    assert '<main id="main"' in html
+
+
+@pytest.mark.django_db
+def test_viewport_lets_the_keyboard_resize_the_page(client: Client) -> None:
+    html = client.get(reverse("home")).content.decode()
+
+    assert "interactive-widget=resizes-content" in html
+
+
+@pytest.mark.django_db
+def test_form_errors_have_an_alert_slot_linked_to_the_field(client: Client) -> None:
+    client.force_login(UserFactory.create(university=UniversityFactory.create()))
+
+    html = client.post(reverse("question_create"), {"title": "", "body": ""}).content.decode()
+
+    assert 'id="id_title_error" class="field-error" role="alert">' in html
+    assert 'aria-invalid="true"' in html
+    assert "Kjo fushë është e detyrueshme" in html or "Shkruaj pyetjen" in html
