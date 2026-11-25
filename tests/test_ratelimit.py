@@ -10,6 +10,16 @@ from tests.factories import PostFactory, UniversityFactory, UserFactory
 from universities.models import University
 
 
+@pytest.fixture(autouse=True)
+def _frozen_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Keep every hit in one window, so a test can't straddle a window boundary.
+    import types
+
+    import core.ratelimit
+
+    monkeypatch.setattr(core.ratelimit, "time", types.SimpleNamespace(time=lambda: 1.8e9))
+
+
 def test_hit_counts_within_a_window() -> None:
     results = [hit("t", "u1", 3, 60) for _ in range(5)]
 
