@@ -195,14 +195,14 @@ class Command(BaseCommand):
             ]  # fmt: skip
             prof = self._professor(
                 f"prof.leka@{spec['domain']}", "Arben Leka", uni,
-                title=ProfessorProfile.Title.PROF_DR, faculty=faculties[0],
+                title=ProfessorProfile.Title.PROF_DR, faculty=courses[0].faculty or faculties[0],
                 department="Departamenti i Informatikës", courses=courses[:2],
                 office_hours="E martë 10:00-12:00",
             )  # fmt: skip
             if len(courses) > 2:
                 self._professor(
                     f"msc.dervishi@{spec['domain']}", "Elona Dervishi", uni,
-                    title=ProfessorProfile.Title.MSC, faculty=faculties[-1],
+                    title=ProfessorProfile.Title.MSC, faculty=courses[2].faculty or faculties[-1],
                     department="Departamenti i Matematikës", courses=courses[2:4],
                     office_hours="E enjte 14:00-15:30",
                 )  # fmt: skip

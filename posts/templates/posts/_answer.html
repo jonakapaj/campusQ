@@ -2,7 +2,7 @@
 {% shown_answer_author answer post as author %}
 <li id="answer-{{ answer.pk }}" class="card {% if answer.is_accepted %}ring-2 ring-emerald-500{% elif author.is_verified_professor %}answer-professor{% endif %}">
   {% if author.is_verified_professor %}<p class="mb-2 text-xs font-semibold tracking-wide text-accent uppercase">🎓 {% translate "Answered by a professor" %}</p>{% endif %}
-  <div class="flex items-start justify-between gap-3">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
     <div class="flex items-center gap-3">
       {% if author %}
         {% include "core/_avatar.html" with person=author size="size-8 text-xs" %}
