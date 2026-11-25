@@ -5,6 +5,7 @@ from django.views.decorators.http import require_POST
 from accounts.models import User
 from core.auth import AuthedRequest, verified_required
 from core.ratelimit import MINUTE, ratelimit
+from notifications import services as notify
 from social import services
 from universities.models import Course, University
 
@@ -26,6 +27,8 @@ def follow_user(request: AuthedRequest, pk: int) -> HttpResponse:
     if person == request.user:
         raise Http404
     services.set_user_follow(request.user, person, follow=_wants_follow(request))
+    if _wants_follow(request):
+        notify.followed(request.user, person)
     if _is_htmx(request):
         context = services.user_follow_context(request.user, person)
         return render(request, "social/_follow_user.html", context)

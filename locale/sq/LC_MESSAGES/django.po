@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:31+0100\n"
+"POT-Creation-Date: 2026-11-25 01:49+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -615,6 +615,59 @@ msgstr "Autori u pezullua dhe përmbajtja u fsheh."
 
 msgid "Report dismissed."
 msgstr "Raportimi u hodh poshtë."
+
+msgid "Notifications"
+msgstr "Njoftimet"
+
+msgid "New comment on your post"
+msgstr "Koment i ri në postimin tënd"
+
+msgid "New answer to your question"
+msgstr "Përgjigje e re në pyetjen tënde"
+
+msgid "Your answer was accepted"
+msgstr "Përgjigjja jote u pranua"
+
+msgid "A professor endorsed your answer"
+msgstr "Një pedagog e miratoi përgjigjen tënde"
+
+msgid "New follower"
+msgstr "Ndjekës i ri"
+
+msgid "notification"
+msgstr "njoftim"
+
+msgid "notifications"
+msgstr "njoftime"
+
+msgid "Mark all as read"
+msgstr "Shëno të gjitha si të lexuara"
+
+#, python-format
+msgid "<strong>%(name)s</strong> commented on your post"
+msgstr "<strong>%(name)s</strong> komentoi në postimin tënd"
+
+#, python-format
+msgid "<strong>%(name)s</strong> answered your question"
+msgstr "<strong>%(name)s</strong> iu përgjigj pyetjes tënde"
+
+#, python-format
+msgid "<strong>%(name)s</strong> accepted your answer"
+msgstr "<strong>%(name)s</strong> e pranoi përgjigjen tënde"
+
+#, python-format
+msgid "<strong>%(name)s</strong> (professor) endorsed your answer"
+msgstr "<strong>%(name)s</strong> (pedagog) e miratoi përgjigjen tënde"
+
+#, python-format
+msgid "<strong>%(name)s</strong> started following you"
+msgstr "<strong>%(name)s</strong> filloi të të ndjekë"
+
+msgid "The asker accepted your answer"
+msgstr "Pyetësi e pranoi përgjigjen tënde"
+
+msgid "No notifications yet."
+msgstr "Ende nuk ka njoftime."
 
 msgid "Posts"
 msgstr "Postimet"

@@ -1,0 +1,24 @@
+from django.core.paginator import Paginator
+from django.http import HttpResponse
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
+
+from core.auth import AuthedRequest, verified_required
+from notifications.models import Notification
+
+
+@verified_required
+def notification_list(request: AuthedRequest) -> HttpResponse:
+    notes = Notification.objects.visible_to(request.user).select_related("actor", "post")
+    page = Paginator(notes, 30).get_page(request.GET.get("page"))
+    # Render first with the unread highlight, then mark this page as read.
+    response = render(request, "notifications/list.html", {"page": page})
+    Notification.objects.filter(pk__in=[n.pk for n in page], is_read=False).update(is_read=True)
+    return response
+
+
+@require_POST
+@verified_required
+def mark_all_read(request: AuthedRequest) -> HttpResponse:
+    Notification.objects.filter(recipient=request.user, is_read=False).update(is_read=True)
+    return redirect("notification_list")
