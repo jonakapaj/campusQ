@@ -8,9 +8,11 @@ from accounts import professors
 from accounts.models import ProfessorRequest
 from accounts.professor_forms import ProfessorRequestForm, ReviewForm
 from core.auth import AuthedRequest, admin_required, verified_required
+from core.ratelimit import DAY, ratelimit
 
 
 @verified_required
+@ratelimit("professor_request", 3, DAY)
 def professor_request(request: AuthedRequest) -> HttpResponse:
     user = request.user
     form = ProfessorRequestForm(request.POST or None)

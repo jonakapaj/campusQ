@@ -6,6 +6,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, admin_required, verified_required
+from core.ratelimit import HOUR, ratelimit
 from moderation import services
 from moderation.forms import ReportForm
 from moderation.models import Report
@@ -34,6 +35,7 @@ def _find_target(
 
 
 @verified_required
+@ratelimit("report", 10, HOUR)
 def report(request: AuthedRequest, kind: str, pk: int) -> HttpResponse:
     # You can only report what you can see, and not your own content.
     target, post = _find_target(request, kind, pk)

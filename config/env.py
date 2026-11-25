@@ -97,3 +97,15 @@ def parse_database_url(url: str) -> DatabaseConfig:
         host=parts.hostname or "",
         port=str(parts.port or ""),
     )
+
+
+def cache_config(name: str) -> dict[str, str]:
+    """`locmem` for one process (dev, tests) or `db`, a table every worker shares."""
+    if name == "db":
+        return {
+            "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+            "LOCATION": "django_cache",
+        }
+    if name == "locmem":
+        return {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}
+    raise ImproperlyConfigured("DJANGO_CACHE must be 'locmem' or 'db'")

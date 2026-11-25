@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:23+0100\n"
+"POT-Creation-Date: 2026-11-25 01:24+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -358,6 +358,18 @@ msgstr "Ky imazh është shumë i madh."
 
 msgid "This file is not a valid image."
 msgstr "Ky skedar nuk është imazh i vlefshëm."
+
+msgid "Slow down"
+msgstr "Ngadalëso"
+
+msgid "Slow down a little"
+msgstr "Ngadalëso pak"
+
+msgid "You're doing that too often. Please wait a few minutes and try again."
+msgstr "Po e bën këtë shumë shpesh. Prit pak minuta dhe provo përsëri."
+
+msgid "Back to the feed"
+msgstr "Kthehu te rrjedha"
 
 msgid "Reports"
 msgstr "Raportimet"

@@ -3,7 +3,15 @@ from pathlib import Path
 import pytest
 from django.core.exceptions import ImproperlyConfigured
 
-from config.env import env_bool, env_int, env_list, env_str, load_dotenv, parse_database_url
+from config.env import (
+    cache_config,
+    env_bool,
+    env_int,
+    env_list,
+    env_str,
+    load_dotenv,
+    parse_database_url,
+)
 
 
 class TestEnvStr:
@@ -101,3 +109,10 @@ class TestEnvInt:
         monkeypatch.setenv("CQ_PORT", "58x")
         with pytest.raises(ImproperlyConfigured, match="CQ_PORT"):
             env_int("CQ_PORT", default=587)
+
+
+def test_cache_config() -> None:
+    assert "DatabaseCache" in cache_config("db")["BACKEND"]
+    assert "LocMemCache" in cache_config("locmem")["BACKEND"]
+    with pytest.raises(ImproperlyConfigured):
+        cache_config("redis")

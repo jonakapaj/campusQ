@@ -5,7 +5,15 @@ from pathlib import Path
 import django_stubs_ext
 from django.utils.translation import gettext_lazy as _
 
-from config.env import env_bool, env_int, env_list, env_str, load_dotenv, parse_database_url
+from config.env import (
+    cache_config,
+    env_bool,
+    env_int,
+    env_list,
+    env_str,
+    load_dotenv,
+    parse_database_url,
+)
 
 # Lets django-stubs' generic classes (ModelAdmin[Model], ...) be subscripted at runtime.
 django_stubs_ext.monkeypatch()
@@ -74,6 +82,12 @@ DATABASES = {
     "default": parse_database_url(env_str("DATABASE_URL")).as_django(),
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# --- Cache ------------------------------------------------------------------
+# Rate-limit counters (ours and allauth's) live here, so production needs a cache
+# shared by all workers: "db" uses a table (run `createcachetable` on deploy).
+
+CACHES = {"default": cache_config(env_str("DJANGO_CACHE", default="locmem"))}
 
 # --- Auth -------------------------------------------------------------------
 

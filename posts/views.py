@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
+from core.ratelimit import MINUTE, ratelimit
 from posts.forms import AnswerForm, CommentForm, PostForm, QuestionForm
 from posts.models import Answer, AnswerVote, Comment, Post, PostReaction
 from posts.queries import feed_posts
@@ -40,11 +41,13 @@ def _create(request: AuthedRequest, form_class: type[PostForm], is_question: boo
 
 
 @verified_required
+@ratelimit("post", 10, 10 * MINUTE)
 def post_create(request: AuthedRequest) -> HttpResponse:
     return _create(request, PostForm, is_question=False)
 
 
 @verified_required
+@ratelimit("post", 10, 10 * MINUTE)
 def question_create(request: AuthedRequest) -> HttpResponse:
     return _create(request, QuestionForm, is_question=True)
 
@@ -134,6 +137,7 @@ def post_delete(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("comment", 30, 10 * MINUTE)
 def comment_create(request: AuthedRequest, pk: int) -> HttpResponse:
     post = _visible_post(request, pk)
     if post.is_question:
@@ -172,6 +176,7 @@ def comment_delete(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("interact", 120, 10 * MINUTE)
 def post_react(request: AuthedRequest, pk: int) -> HttpResponse:
     post = _visible_post(request, pk)
     if post.author_id == request.user.pk:
@@ -188,6 +193,7 @@ def post_react(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("answer", 20, 10 * MINUTE)
 def answer_create(request: AuthedRequest, pk: int) -> HttpResponse:
     question = _visible_post(request, pk)
     if not question.is_question:
@@ -235,6 +241,7 @@ def answer_delete(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("interact", 120, 10 * MINUTE)
 def answer_vote(request: AuthedRequest, pk: int) -> HttpResponse:
     answer = get_object_or_404(
         Answer.objects.visible_to(request.user).select_related("question"), pk=pk
