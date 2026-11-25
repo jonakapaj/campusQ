@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:09+0100\n"
+"POT-Creation-Date: 2026-11-25 01:14+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -264,6 +264,9 @@ msgstr "Për ty"
 msgid "University"
 msgstr "Universiteti"
 
+msgid "Ask a question"
+msgstr "Bëj një pyetje"
+
 msgid "New post"
 msgstr "Postim i ri"
 
@@ -371,6 +374,34 @@ msgstr "Mund të shtosh deri në 4 foto."
 msgid "Write a comment"
 msgstr "Shkruaj një koment"
 
+msgid "Your question"
+msgstr "Pyetja jote"
+
+msgid "Details"
+msgstr "Detaje"
+
+msgid "Ask anonymously"
+msgstr "Pyet në mënyrë anonime"
+
+msgid "One clear sentence, e.g. \"How do I prove this limit?\""
+msgstr "Një fjali e qartë, p.sh. \"Si e vërtetoj këtë limit?\""
+
+msgid "Markdown works, including ```code blocks```."
+msgstr "Funksionon Markdown, edhe ```blloqe kodi```."
+
+msgid ""
+"Other students won't see your name. Professors of the course and CampusQ "
+"admins still can."
+msgstr ""
+"Studentët e tjerë nuk do ta shohin emrin tënd. Pedagogët e lëndës dhe "
+"administratorët e CampusQ e shohin."
+
+msgid "Write your question."
+msgstr "Shkruaj pyetjen."
+
+msgid "Your answer"
+msgstr "Përgjigjja jote"
+
 msgid "Post"
 msgstr "Postim"
 
@@ -416,8 +447,44 @@ msgstr "reagim"
 msgid "reactions"
 msgstr "reagime"
 
-msgid "Answers"
-msgstr "Përgjigjet"
+msgid "answer"
+msgstr "përgjigje"
+
+msgid "accepted"
+msgstr "e pranuar"
+
+msgid "endorsed by a professor"
+msgstr "e miratuar nga një pedagog"
+
+msgid "answers"
+msgstr "përgjigje"
+
+msgid "Asker (anonymous)"
+msgstr "Pyetësi (anonim)"
+
+msgid "Accepted"
+msgstr "E pranuar"
+
+msgid "Endorsed by a professor"
+msgstr "Miratuar nga pedagogu"
+
+msgid "Unaccept"
+msgstr "Hiq pranimin"
+
+msgid "Accept answer"
+msgstr "Prano përgjigjen"
+
+msgid "Delete this answer?"
+msgstr "Ta fshish këtë përgjigje?"
+
+msgid "Delete"
+msgstr "Fshi"
+
+#, python-format
+msgid "%(counter)s answer"
+msgid_plural "%(counter)s answers"
+msgstr[0] "%(counter)s përgjigje"
+msgstr[1] "%(counter)s përgjigje"
 
 #, python-format
 msgid "%(counter)s comment"
@@ -425,11 +492,11 @@ msgid_plural "%(counter)s comments"
 msgstr[0] "%(counter)s koment"
 msgstr[1] "%(counter)s komente"
 
+msgid "Solved"
+msgstr "Zgjidhur"
+
 msgid "Delete this comment?"
 msgstr "Ta fshish këtë koment?"
-
-msgid "Delete"
-msgstr "Fshi"
 
 msgid "Comment"
 msgstr "Komento"
@@ -443,6 +510,15 @@ msgstr "Hiq pëlqimin"
 msgid "Like"
 msgstr "Pëlqe"
 
+msgid "Anonymous to other students"
+msgstr "Anonim për studentët e tjerë"
+
+msgid "Anonymous to students"
+msgstr "Anonim për studentët"
+
+msgid "Anonymous student"
+msgstr "Student anonim"
+
 msgid "edited"
 msgstr "ndryshuar"
 
@@ -455,6 +531,12 @@ msgstr "Ta fshish këtë postim?"
 msgid "Comments"
 msgstr "Komentet"
 
+msgid "Post your answer"
+msgstr "Publiko përgjigjen"
+
+msgid "Edit question"
+msgstr "Ndrysho pyetjen"
+
 msgid "Edit post"
 msgstr "Ndrysho postimin"
 
@@ -464,6 +546,24 @@ msgstr "E shohin vetëm anëtarët e %(university)s."
 
 msgid "Publish"
 msgstr "Publiko"
+
+msgid "Questions"
+msgstr "Pyetjet"
+
+msgid "Filter"
+msgstr "Filtro"
+
+msgid "All"
+msgstr "Të gjitha"
+
+msgid "Unanswered"
+msgstr "Pa përgjigje"
+
+msgid "Not solved"
+msgstr "Pa zgjidhje"
+
+msgid "No questions here yet."
+msgstr "Ende nuk ka pyetje këtu."
 
 msgid "Only members of a university can post."
 msgstr "Vetëm anëtarët e një universiteti mund të postojnë."

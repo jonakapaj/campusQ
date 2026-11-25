@@ -92,6 +92,20 @@ class Post(models.Model):
     def can_edit(self, user: "User") -> bool:
         return user.pk == self.author_id
 
+    def author_visible_to(self, viewer: "User") -> bool:
+        """Who may know who wrote an anonymous question.
+
+        The author, platform admins, and verified professors who teach the
+        question's course. Never other students.
+        """
+        if not self.is_anonymous or viewer.pk == self.author_id or viewer.is_platform_admin:
+            return True
+        return (
+            viewer.is_verified_professor
+            and self.course_id is not None
+            and viewer.taught_courses.filter(pk=self.course_id).exists()
+        )
+
     def can_delete(self, user: "User") -> bool:
         return user.pk == self.author_id or user.is_platform_admin
 
@@ -167,3 +181,61 @@ class PostReaction(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user_id} ♥ {self.post_id}"
+
+
+class AnswerQuerySet(models.QuerySet["Answer"]):
+    def visible_to(self, user: "User") -> "AnswerQuerySet":
+        visible = self.filter(question__in=Post.objects.visible_to(user))
+        if user.is_platform_admin:
+            return visible
+        return visible.filter(is_hidden=False, author__is_active=True)
+
+
+class Answer(models.Model):
+    question = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name="answers",
+        limit_choices_to={"kind": "QUESTION"},
+    )
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="answers"
+    )
+    body = models.TextField(_("answer"), max_length=BODY_MAX_LENGTH)
+    body_html = models.TextField(editable=False)
+    is_accepted = models.BooleanField(_("accepted"), default=False)
+    is_endorsed = models.BooleanField(_("endorsed by a professor"), default=False)
+    endorsed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="endorsements",
+    )
+    is_hidden = models.BooleanField(_("hidden by a moderator"), default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = AnswerQuerySet.as_manager()
+
+    class Meta:
+        ordering = ("created_at",)
+        verbose_name = _("answer")
+        verbose_name_plural = _("answers")
+        constraints: ClassVar = [
+            models.UniqueConstraint(
+                fields=("question",),
+                condition=Q(is_accepted=True),
+                name="one_accepted_answer_per_question",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.body[:60]
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.body_html = render_markdown(self.body)
+        super().save(*args, **kwargs)
+
+    def can_delete(self, user: "User") -> bool:
+        return user.pk == self.author_id or user.is_platform_admin

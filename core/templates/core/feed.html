@@ -9,7 +9,12 @@
           <a href="?tab=following" class="rounded-md px-3 py-1.5 font-medium {% if tab == 'following' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}" {% if tab == 'following' %}aria-current="page"{% endif %}>{% translate "For you" %}</a>
           <a href="?tab=university" class="rounded-md px-3 py-1.5 font-medium {% if tab == 'university' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}" {% if tab == 'university' %}aria-current="page"{% endif %}>{% translate "University" %}</a>
         </nav>
-        {% if user.university %}<a href="{% url 'post_create' %}" class="btn-primary">{% translate "New post" %}</a>{% endif %}
+        {% if user.university %}
+          <div class="flex gap-2">
+            <a href="{% url 'question_create' %}" class="btn-secondary">{% translate "Ask a question" %}</a>
+            <a href="{% url 'post_create' %}" class="btn-primary">{% translate "New post" %}</a>
+          </div>
+        {% endif %}
       </div>
 
       <div class="mt-4 space-y-4">

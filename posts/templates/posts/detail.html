@@ -32,6 +32,18 @@
           </ul>
           {% include "posts/_comment_form.html" %}
         </section>
+      {% else %}
+        <section class="mt-6" aria-labelledby="answers-title">
+          <h2 id="answers-title" class="text-lg font-semibold">{% blocktranslate count counter=answers|length %}{{ counter }} answer{% plural %}{{ counter }} answers{% endblocktranslate %}</h2>
+          <ol class="mt-3 space-y-3">
+            {% for answer in answers %}{% include "posts/_answer.html" %}{% endfor %}
+          </ol>
+          <form method="post" action="{% url 'answer_create' post.pk %}" class="card form mt-4 space-y-3" novalidate>
+            {% csrf_token %}
+            {% include "account/_fields.html" with form=answer_form %}
+            <button type="submit" class="btn-primary">{% translate "Post your answer" %}</button>
+          </form>
+        </section>
       {% endif %}
     {% endblock %}
   </div>

@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from accounts.models import User
 from core.forms import MultipleFileField
 from core.images import process_image
-from posts.models import MAX_IMAGES_PER_POST, Comment, Post, PostImage
+from posts.models import MAX_IMAGES_PER_POST, Answer, Comment, Post, PostImage
 from universities.models import Course
 
 
@@ -20,7 +20,7 @@ class PostForm(forms.ModelForm[Post]):
 
     class Meta:
         model = Post
-        fields = ("course", "body")
+        fields: tuple[str, ...] = ("course", "body")
         labels: ClassVar[dict[str, Promise]] = {
             "course": _("Course (optional)"),
             "body": _("What's on your mind?"),
@@ -80,6 +80,54 @@ class CommentForm(forms.ModelForm[Comment]):
         labels: ClassVar[dict[str, Promise]] = {"body": _("Write a comment")}
         widgets: ClassVar[dict[str, forms.Widget]] = {
             "body": forms.Textarea(attrs={"rows": 2}),
+        }
+
+    def clean_body(self) -> str:
+        body: str = self.cleaned_data["body"].strip()
+        if not body:
+            raise forms.ValidationError(_("Write something first."))
+        return body
+
+
+class QuestionForm(PostForm):
+    class Meta(PostForm.Meta):
+        fields = ("title", "course", "body", "is_anonymous")
+        labels: ClassVar[dict[str, Promise]] = {
+            "title": _("Your question"),
+            "course": _("Course (optional)"),
+            "body": _("Details"),
+            "is_anonymous": _("Ask anonymously"),
+        }
+        help_texts: ClassVar[dict[str, Promise]] = {
+            "title": _('One clear sentence, e.g. "How do I prove this limit?"'),
+            "body": _("Markdown works, including ```code blocks```."),
+            "is_anonymous": _(
+                "Other students won't see your name. Professors of the course and "
+                "CampusQ admins still can."
+            ),
+        }
+
+    def clean_title(self) -> str:
+        title: str = " ".join(self.cleaned_data["title"].split())
+        if not title:
+            raise forms.ValidationError(_("Write your question."))
+        return title
+
+    def save(self, commit: bool = True) -> Post:
+        self.instance.kind = Post.Kind.QUESTION
+        return super().save(commit=commit)
+
+
+class AnswerForm(forms.ModelForm[Answer]):
+    class Meta:
+        model = Answer
+        fields = ("body",)
+        labels: ClassVar[dict[str, Promise]] = {"body": _("Your answer")}
+        help_texts: ClassVar[dict[str, Promise]] = {
+            "body": _("Markdown works, including ```code blocks```."),
+        }
+        widgets: ClassVar[dict[str, forms.Widget]] = {
+            "body": forms.Textarea(attrs={"rows": 5}),
         }
 
     def clean_body(self) -> str:

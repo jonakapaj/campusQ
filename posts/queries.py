@@ -6,16 +6,16 @@ from django.db.models import Count, Exists, IntegerField, OuterRef, Prefetch, Qu
 from django.db.models.functions import Coalesce
 
 from accounts.models import User
-from posts.models import Comment, Post, PostQuerySet, PostReaction
+from posts.models import Answer, Comment, Post, PostQuerySet, PostReaction
 
 
-def _count(queryset: QuerySet[Any]) -> Coalesce:
+def _count(queryset: QuerySet[Any], field: str = "post") -> Coalesce:
     # A correlated COUNT subquery per row: unlike Count() over two joins it can't
     # multiply rows, and it stays one query for the whole page.
     sub = (
-        queryset.filter(post=OuterRef("pk"))
+        queryset.filter(**{field: OuterRef("pk")})
         .order_by()
-        .values("post")
+        .values(field)
         .annotate(n=Count("pk"))
         .values("n")
     )
@@ -31,5 +31,9 @@ def feed_posts(viewer: User) -> PostQuerySet:
             like_count=_count(PostReaction.objects.all()),
             comment_count=_count(Comment.objects.visible_to(viewer)),
             liked=Exists(PostReaction.objects.filter(post=OuterRef("pk"), user=viewer)),
+            answer_count=_count(Answer.objects.visible_to(viewer), "question"),
+            has_accepted=Exists(
+                Answer.objects.visible_to(viewer).filter(question=OuterRef("pk"), is_accepted=True)
+            ),
         )
     )
