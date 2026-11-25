@@ -111,8 +111,14 @@ def test_profile(client: Client, ana: User, uni: University) -> None:
     def grow() -> None:
         for _ in range(8):
             UserFollow.objects.create(follower=UserFactory.create(university=uni), followed=person)
-            PostFactory.create(author=person)
+            post = PostFactory.create(author=person)
+            question = PostFactory.create(author=person, kind=Post.Kind.QUESTION, title="?")
+            Answer.objects.create(question=question, author=person, body="a")
+            PostImage.objects.create(post=post, image=process_image(png()))
+            teach(person, CourseFactory.create(university=uni))
+            Comment.objects.create(post=post, author=ana, body="c")
 
+    grow()  # like the other pages: measure with some data, then with much more
     assert_flat(client, lambda: reverse("profile", args=[person.pk]), grow)
 
 

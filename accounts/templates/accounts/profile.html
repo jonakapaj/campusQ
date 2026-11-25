@@ -41,5 +41,43 @@
         <p class="mt-5 text-sm leading-6 whitespace-pre-line">{{ person.bio }}</p>
       {% endif %}
     </section>
+
+    <section class="mt-6" aria-labelledby="courses-title">
+      <h2 id="courses-title" class="text-lg font-semibold">{% if person.is_verified_professor %}{% translate "Courses taught" %}{% else %}{% translate "Courses" %}{% endif %}</h2>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {% for course in courses %}
+          <li><a href="{% url 'course_detail' course.pk %}" class="badge-neutral min-h-9 px-3 text-sm hover:text-accent">{% if course.code %}<span class="font-mono text-xs">{{ course.code }}</span> {% endif %}{{ course.name }}</a></li>
+        {% empty %}
+          <li class="text-sm muted">{% if person == user %}{% translate "You haven't added courses yet." %} <a href="{% url 'onboarding' 2 %}?again=1" class="link">{% translate "Add courses" %}</a>{% else %}{% translate "No courses yet." %}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% if same_university %}
+      <section class="mt-8" aria-labelledby="posts-title">
+        <h2 id="posts-title" class="text-lg font-semibold">{% translate "Posts" %}</h2>
+        {% for post in posts %}<div class="mt-3">{% include "posts/_card.html" %}</div>{% empty %}<p class="mt-2 text-sm muted">{% translate "No posts yet." %}</p>{% endfor %}
+      </section>
+      <section class="mt-8" aria-labelledby="questions-title">
+        <h2 id="questions-title" class="text-lg font-semibold">{% translate "Questions" %}</h2>
+        {% for post in questions %}<div class="mt-3">{% include "posts/_card.html" %}</div>{% empty %}<p class="mt-2 text-sm muted">{% translate "No questions yet." %}</p>{% endfor %}
+      </section>
+      <section class="mt-8" aria-labelledby="answers-title">
+        <h2 id="answers-title" class="text-lg font-semibold">{% translate "Answers" %}</h2>
+        <ul class="mt-3 space-y-2">
+          {% for answer in answers %}
+            <li class="card py-3 text-sm">
+              <a href="{% url 'post_detail' answer.question_id %}#answer-{{ answer.pk }}" class="link hit">{{ answer.question.title }}</a>
+              {% if answer.is_accepted %}<span class="badge-success">✓ {% translate "Accepted" %}</span>{% endif %}
+              <p class="mt-1 muted">{{ answer.body|truncatechars:160 }}</p>
+            </li>
+          {% empty %}
+            <li class="text-sm muted">{% translate "No answers yet." %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% else %}
+      <p class="mt-8 text-sm muted">{% blocktranslate with university=person.university.name|default:"" %}Posts and answers are visible only to members of {{ university }}.{% endblocktranslate %}</p>
+    {% endif %}
   </div>
 {% endblock %}

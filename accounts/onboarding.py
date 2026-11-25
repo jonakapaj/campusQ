@@ -104,6 +104,9 @@ def onboarding(request: AuthedRequest, step: int) -> HttpResponse:
             profile.enrolled_courses.set(chosen)
             for course in chosen:
                 CourseFollow.objects.get_or_create(user=user, course=course)
+            if request.GET.get("again"):  # editing courses later, from the profile
+                messages.success(request, _("Saved."))
+                return redirect("profile", pk=user.pk)
             return redirect("onboarding", step=3)
         context.update(
             courses=courses,

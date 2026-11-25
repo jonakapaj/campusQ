@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 23:07+0100\n"
+"POT-Creation-Date: 2026-11-25 23:09+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -272,6 +272,9 @@ msgstr "profil pedagogu"
 msgid "professor profiles"
 msgstr "profile pedagogësh"
 
+msgid "Saved."
+msgstr "U ruajt."
+
 msgid "You're all set. Welcome to CampusQ!"
 msgstr "Gjithçka gati. Mirë se erdhe në CampusQ!"
 
@@ -482,6 +485,43 @@ msgstr "Viti %(year)s"
 
 msgid "Edit profile"
 msgstr "Ndrysho profilin"
+
+msgid "Courses taught"
+msgstr "Lëndët që jep"
+
+msgid "You haven't added courses yet."
+msgstr "Ende nuk ke shtuar lëndë."
+
+msgid "Add courses"
+msgstr "Shto lëndë"
+
+msgid "No courses yet."
+msgstr "Ende nuk ka lëndë."
+
+msgid "Posts"
+msgstr "Postimet"
+
+msgid "No posts yet."
+msgstr "Ende pa postime."
+
+msgid "Questions"
+msgstr "Pyetjet"
+
+msgid "No questions yet."
+msgstr "Ende pa pyetje."
+
+msgid "Answers"
+msgstr "Përgjigjet"
+
+msgid "Accepted"
+msgstr "E pranuar"
+
+msgid "No answers yet."
+msgstr "Ende pa përgjigje."
+
+#, python-format
+msgid "Posts and answers are visible only to members of %(university)s."
+msgstr "Postimet dhe përgjigjet i shohin vetëm anëtarët e %(university)s."
 
 msgid "Save"
 msgstr "Ruaj"
@@ -709,9 +749,6 @@ msgstr ""
 
 msgid "You can delete your account and everything you posted at any time."
 msgstr "Mund ta fshish llogarinë dhe gjithçka që ke postuar në çdo kohë."
-
-msgid "Questions"
-msgstr "Pyetjet"
 
 msgid "Is CampusQ free?"
 msgstr "A është CampusQ falas?"
@@ -1047,9 +1084,6 @@ msgstr ""
 msgid "Mark all as read"
 msgstr "Shëno të gjitha si të lexuara"
 
-msgid "Posts"
-msgstr "Postimet"
-
 msgid "Pictures (optional)"
 msgstr "Foto (opsionale)"
 
@@ -1174,9 +1208,6 @@ msgstr "Përgjigjur nga një pedagog"
 msgid "Asker (anonymous)"
 msgstr "Pyetësi (anonim)"
 
-msgid "Accepted"
-msgstr "E pranuar"
-
 msgid "Endorsed by a professor"
 msgstr "Miratuar nga pedagogu"
 
@@ -1287,9 +1318,6 @@ msgstr ""
 msgid "Only members of a university can post."
 msgstr "Vetëm anëtarët e një universiteti mund të postojnë."
 
-msgid "Saved."
-msgstr "U ruajt."
-
 msgid "Social"
 msgstr "Rrjeti"
 
@@ -1329,9 +1357,6 @@ msgstr "Ndjekësit"
 
 msgid "Nobody yet."
 msgstr "Askush ende."
-
-msgid "No courses yet."
-msgstr "Ende nuk ka lëndë."
 
 msgid "Account inactive"
 msgstr "Llogari joaktive"

@@ -205,3 +205,92 @@ def test_platform_admin_requires_admin_role_or_superuser() -> None:
     assert UserFactory.create(role=User.Role.ADMIN).is_platform_admin
     assert not UserFactory.create(role=User.Role.ADMIN, is_active=False).is_platform_admin
     assert User.objects.create_superuser("r@x.edu.al", "pw", display_name="R").is_platform_admin
+
+
+# --- Richer profiles -------------------------------------------------------------
+
+from posts.models import Answer, Post  # noqa: E402
+from tests.factories import CourseFactory, PostFactory, professor, teach  # noqa: E402
+
+
+@pytest.mark.django_db
+def test_profile_lists_courses_posts_questions_and_answers(client: Client, ana: User) -> None:
+    uni = ana.university
+    course = CourseFactory.create(university=uni, name="Statistikë")
+    ana.student_profile.enrolled_courses.add(course)
+    PostFactory.create(author=ana, body="Postimi publik i Anës")
+    PostFactory.create(author=ana, kind=Post.Kind.QUESTION, title="Pyetja publike e Anës?")
+    q = PostFactory.create(
+        author=UserFactory.create(university=uni),
+        kind=Post.Kind.QUESTION,
+        title="Pyetja e dikujt tjetër?",
+    )
+    Answer.objects.create(question=q, author=ana, body="Përgjigjja e Anës", is_accepted=True)
+    client.force_login(UserFactory.create(university=uni))
+
+    html = client.get(reverse("profile", args=[ana.pk])).content.decode()
+
+    for text in [
+        "Statistikë",
+        "Postimi publik i Anës",
+        "Pyetja publike e Anës?",
+        "Pyetja e dikujt tjetër?",
+        "E pranuar",
+    ]:
+        assert text in html, text
+
+
+@pytest.mark.django_db
+def test_profile_never_links_a_person_to_their_anonymous_questions(
+    client: Client, ana: User
+) -> None:
+    uni = ana.university
+    secret = PostFactory.create(
+        author=ana, kind=Post.Kind.QUESTION, title="Pyetje sekrete?", is_anonymous=True
+    )
+    Answer.objects.create(question=secret, author=ana, body="Vetë-përgjigje sekrete")
+    viewer = UserFactory.create(university=uni)
+
+    for who in (viewer, professor(university=uni)):
+        client.force_login(who)
+        html = client.get(reverse("profile", args=[ana.pk])).content.decode()
+        assert "Pyetje sekrete?" not in html
+        assert "Vetë-përgjigje sekrete" not in html
+        assert reverse("post_detail", args=[secret.pk]) not in html
+
+
+@pytest.mark.django_db
+def test_other_universities_see_the_profile_but_not_the_activity(client: Client, ana: User) -> None:
+    PostFactory.create(author=ana, body="Vetëm për universitetin tim")
+    client.force_login(UserFactory.create(university=UniversityFactory.create()))
+
+    html = client.get(reverse("profile", args=[ana.pk])).content.decode()
+
+    assert "Vetëm për universitetin tim" not in html
+    assert "i shohin vetëm anëtarët e" in html
+
+
+@pytest.mark.django_db
+def test_professor_profile_shows_courses_taught(client: Client, ana: User) -> None:
+    prof = professor(university=ana.university)
+    teach(prof, CourseFactory.create(university=ana.university, name="Fizikë Kuantike"))
+    client.force_login(ana)
+
+    html = client.get(reverse("profile", args=[prof.pk])).content.decode()
+
+    assert "Lëndët që jep" in html
+    assert "Fizikë Kuantike" in html
+
+
+@pytest.mark.django_db
+def test_editing_courses_from_the_profile_returns_to_it(client: Client, ana: User) -> None:
+    from django.utils import timezone
+
+    User.objects.filter(pk=ana.pk).update(onboarded_at=timezone.now())
+    course = CourseFactory.create(university=ana.university)
+    client.force_login(ana)
+
+    response = client.post(reverse("onboarding", args=[2]) + "?again=1", {"picked": [course.pk]})
+
+    assert response["Location"] == reverse("profile", args=[ana.pk])
+    assert list(ana.student_profile.enrolled_courses.all()) == [course]
