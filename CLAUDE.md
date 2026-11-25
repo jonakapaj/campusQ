@@ -262,6 +262,27 @@ Milestone 7 (2026-11-25):
 - Events can't be reported yet (only posts, comments, answers); admins can
   delete them. Extend `Report` if events get abused.
 
+Quality pass (2026-11-26), approved plan from the audit:
+- Security: strict CSP via `core.security` (HTMX configured with
+  `allowEval: false`, no injected styles), `no-store` for signed-in pages,
+  25 MB request cap, allauth's email-change page switched off (email = identity
+  = university). `pip-audit` in CI.
+- Roles: `StudentProfile` / `ProfessorProfile`, one per user, matching the
+  role; enforced by a deferred composite FK `(user_id, role) -> user(id, role)`.
+  `university` stays on `User` (derived from the verified email). No student ID
+  collected (data minimisation). Badge = verified and not revoked profile;
+  revoking keeps the record. `{% user_badge %}` is the only badge.
+- Visibility: `visible_post_q(user, prefix)` is the single rule, used through
+  joins by comments, answers, notifications and media.
+- Lists use keyset pagination (`core/pagination.py`) with HTMX "load more".
+- Images get thumbnails (640 px posts, 96 px avatars), backfilled by migration.
+- Design system: semantic colour tokens in `assets/app.css`, dark mode by
+  system setting only; templates must not use raw stone/red colours (tested).
+- Forms: busy state, inline validation in Albanian, optimistic like/vote/follow
+  with rollback, `{# #}` comments single-line only (tested).
+- New students get skippable welcome steps (`onboarded_at`); existing users
+  were marked as onboarded by the migration.
+
 Known email domains (researched 2026-11-24; verify before seeding):
 - University of Tirana: students get `name_surname.<faculty>student@unitir.edu.al`
   (faculty code is in the local part, not a subdomain). Confirmed on unitir.edu.al.
@@ -319,4 +340,7 @@ Known email domains (researched 2026-11-24; verify before seeding):
        - [x] 7c events for student associations
        - [x] 7d live notification badge (polling)
        - [ ] 7e background tasks: deliberately deferred (see decisions)
+8. [x] **Quality pass**: security hardening, student/professor profiles, badge
+       everywhere, performance, design system + dark mode, forms and
+       accessibility, onboarding, richer profiles
 </roadmap>
