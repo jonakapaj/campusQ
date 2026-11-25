@@ -72,3 +72,41 @@ def test_own_profile_is_marked_but_others_are_not(client: Client) -> None:
 
     assert own.count('aria-current="page"') == 1
     assert 'aria-current="page"' not in theirs
+
+
+@pytest.mark.django_db
+def test_no_template_syntax_leaks_onto_pages(client: Client) -> None:
+    # Django's {# #} comments are single-line only; a multi-line one renders as text.
+    from core.images import post_image_variants
+    from posts.models import PostImage
+    from tests.factories import PostFactory
+    from tests.images import png
+
+    uni = UniversityFactory.create()
+    ana = UserFactory.create(university=uni)
+    post = PostFactory.create(author=ana)
+    full, thumb = post_image_variants(png())
+    PostImage.objects.create(post=post, image=full, thumbnail=thumb)
+    client.force_login(ana)
+
+    for url in [
+        reverse("home") + "?tab=university",
+        reverse("post_detail", args=[post.pk]),
+        reverse("question_list"),
+        reverse("profile", args=[ana.pk]),
+        reverse("university_detail", args=[uni.pk]),
+        reverse("notification_list"),
+    ]:
+        html = client.get(url).content.decode()
+        for token in ("{#", "#}", "{%", "{{"):
+            assert token not in html, (url, token)
+
+
+def test_no_multiline_hash_comments_in_templates() -> None:
+    offenders = [
+        f"{p.name}:{n}"
+        for p in all_templates()
+        for n, line in enumerate(p.read_text().splitlines(), 1)
+        if "{#" in line and "#}" not in line
+    ]
+    assert offenders == []
