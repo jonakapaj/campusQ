@@ -73,3 +73,11 @@ jobs:
 
       - name: Tests
         run: uv run pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the production image
+        run: docker build -t campusq:ci .

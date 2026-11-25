@@ -208,7 +208,7 @@ Milestone 4 (2026-11-25):
 - Answer votes are +1/-1 (check constraint), one per user, never your own.
   Order: accepted, endorsed, score, oldest.
 - Code highlighting: Pygments via Markdown `codehilite`, only when the author
-  names the language. CSS in `static/src/pygments.css` (github-dark).
+  names the language. CSS in `assets/pygments.css` (github-dark).
 
 Known email domains (researched 2026-11-24; verify before seeding):
 - University of Tirana: students get `name_surname.<faculty>student@unitir.edu.al`

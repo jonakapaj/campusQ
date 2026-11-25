@@ -1,7 +1,7 @@
 /* Tailwind entry point. Built to static/css/app.css by ./scripts/tailwind.sh.
-   source("../..") scans the whole project for class names, respecting .gitignore
+   source("..") scans the whole project for class names, respecting .gitignore
    (so .venv is skipped). */
-@import "tailwindcss" source("../..");
+@import "tailwindcss" source("..");
 /* Code highlighting (generated: uv run pygmentize -S github-dark -f html -a .codehilite) */
 @import "./pygments.css";
 
