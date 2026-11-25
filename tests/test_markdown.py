@@ -110,3 +110,36 @@ def test_highlighted_code_still_escapes_html() -> None:
     html = render_markdown("```html\n<script>alert(1)</script>\n```")
 
     assert "<script>" not in html
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "<svg onload=alert(1)>",
+        "<svg><script>alert(1)</script></svg>",
+        "<math><mtext><script>alert(1)</script></mtext></math>",
+        "[x](javascript&#58;alert(1))",
+        "[x](&#106;avascript:alert(1))",
+        "[x]( javascript:alert(1))",
+        "[x](java\nscript:alert(1))",
+        "[x][1]\n\n[1]: javascript:alert(1)",
+        "<javascript:alert(1)>",
+        '<a href="javascript:alert(1)">x</a>',
+        "[x](data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoMSk+)",
+        '![x](x "onerror=alert(1)")',
+        "`<img src=x onerror=alert(1)>`",
+        "<details open ontoggle=alert(1)>",
+    ],
+)
+def test_more_xss_payloads_are_neutralized(source: str) -> None:
+    html = render_markdown(source)
+    lowered = html.lower()
+
+    assert "<svg" not in lowered
+    assert "<math" not in lowered
+    assert "<script" not in lowered
+    assert "<details" not in lowered
+    assert "<img" not in lowered
+    # Only real tags matter: escaped text like "&lt;a href=..." is harmless.
+    assert not re.search(r"<a\b[^>]*href=\"\s*(javascript|data|vbscript):", lowered)
+    assert not re.search(r"<[a-z]+[^>]*\son[a-z]+=", lowered)
