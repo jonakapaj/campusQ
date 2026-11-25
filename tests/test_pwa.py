@@ -68,3 +68,11 @@ def test_pages_link_the_manifest(client: Client) -> None:
 
     assert 'rel="manifest"' in html
     assert 'name="theme-color"' in html
+
+
+@pytest.mark.django_db
+def test_favicon_redirects_to_the_app_icon(client: Client) -> None:
+    response = client.get("/favicon.ico")
+
+    assert response.status_code == 302
+    assert response["Location"].endswith("icons/icon-192.png")

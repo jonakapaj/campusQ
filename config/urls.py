@@ -20,6 +20,8 @@ urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     path("healthz", core_views.healthz, name="healthz"),
     path("sw.js", core_views.service_worker, name="service_worker"),
+    # Browsers ask for /favicon.ico on their own, even on pages that name an icon.
+    path("favicon.ico", core_views.favicon),
     path("offline/", core_views.offline, name="offline"),
     path("media/<path:path>", media.media, name="media"),
 ]
