@@ -1,4 +1,5 @@
-"""The professor verification flow. Roles only ever change here or in the Django admin."""
+"""The professor verification flow: the only code (besides the Django admin) that
+changes a user's role or professor verification."""
 
 from collections.abc import Iterable
 
@@ -8,23 +9,26 @@ from django.db import transaction
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 
-from accounts.models import ProfessorRequest, User
+from accounts.models import ProfessorProfile, ProfessorRequest, StudentProfile, User
 from universities.models import Course
 
 
+def latest_request(user: User) -> ProfessorRequest | None:
+    return ProfessorRequest.objects.filter(user=user).order_by("-created_at").first()
+
+
 def can_request(user: User) -> bool:
-    return user.role == User.Role.STUDENT and user.professor_status in {
-        User.ProfessorStatus.NONE,
-        User.ProfessorStatus.REJECTED,
-    }
+    """Students without a pending request. (Professors and admins never.)"""
+    return (
+        user.role == User.Role.STUDENT
+        and not ProfessorRequest.objects.filter(
+            user=user, status=ProfessorRequest.Status.PENDING
+        ).exists()
+    )
 
 
-@transaction.atomic
 def submit_request(user: User, *, title: str, message: str) -> ProfessorRequest:
-    request = ProfessorRequest.objects.create(user=user, title=title, message=message)
-    user.professor_status = User.ProfessorStatus.PENDING
-    user.save(update_fields=["professor_status"])
-    return request
+    return ProfessorRequest.objects.create(user=user, title=title, message=message)
 
 
 def _lock_pending(request: ProfessorRequest) -> ProfessorRequest:
@@ -40,12 +44,26 @@ def _lock_pending(request: ProfessorRequest) -> ProfessorRequest:
 def approve(request: ProfessorRequest, *, admin: User, courses: Iterable[Course] = ()) -> None:
     request = _lock_pending(request)
     user = request.user
+    student = StudentProfile.objects.filter(user=user).first()
+    # The database allows one profile, matching the role: swap them in one transaction.
+    StudentProfile.objects.filter(user=user).delete()
     user.role = User.Role.PROFESSOR
-    user.professor_status = User.ProfessorStatus.VERIFIED
-    user.save(update_fields=["role", "professor_status"])
-    for course in courses:
-        if course.university_id == user.university_id:  # never another university's course
-            course.professors.add(user)
+    user.save(update_fields=["role"])
+    profile, _created = ProfessorProfile.objects.update_or_create(
+        user=user,
+        defaults={
+            "verified_at": timezone.now(),
+            "verified_by": admin,
+            "revoked_at": None,
+            "revoked_by": None,
+        },
+    )
+    if profile.faculty_id is None and student is not None:
+        profile.faculty_id = student.faculty_id
+        profile.save(update_fields=["faculty"])
+    profile.courses_taught.add(
+        *[c for c in courses if c.university_id == user.university_id]  # own university only
+    )
     _close(request, admin, ProfessorRequest.Status.APPROVED, note="")
     transaction.on_commit(lambda: _email(user, approved=True, note=""))
 
@@ -53,12 +71,22 @@ def approve(request: ProfessorRequest, *, admin: User, courses: Iterable[Course]
 @transaction.atomic
 def reject(request: ProfessorRequest, *, admin: User, note: str = "") -> None:
     request = _lock_pending(request)
-    user = request.user
-    user.role = User.Role.STUDENT
-    user.professor_status = User.ProfessorStatus.REJECTED
-    user.save(update_fields=["role", "professor_status"])
     _close(request, admin, ProfessorRequest.Status.REJECTED, note=note)
+    user = request.user
     transaction.on_commit(lambda: _email(user, approved=False, note=note))
+
+
+def revoke(profile: ProfessorProfile, *, admin: User) -> None:
+    """Removes the badge and endorsement rights; the record stays for the audit trail."""
+    ProfessorProfile.objects.filter(pk=profile.pk, revoked_at__isnull=True).update(
+        revoked_at=timezone.now(), revoked_by=admin
+    )
+
+
+def restore(profile: ProfessorProfile, *, admin: User) -> None:
+    ProfessorProfile.objects.filter(pk=profile.pk).update(
+        revoked_at=None, revoked_by=None, verified_at=timezone.now(), verified_by=admin
+    )
 
 
 def _close(request: ProfessorRequest, admin: User, status: str, *, note: str) -> None:

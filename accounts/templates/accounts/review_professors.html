@@ -12,7 +12,7 @@
             {% include "core/_avatar.html" with person=req.user size="size-10" %}
             <div class="min-w-0 text-sm">
               <p class="font-semibold">{{ req.user.display_name }} <span class="font-normal muted">· {{ req.user.email }}</span></p>
-              <p class="muted">{{ req.user.university.name|default:"-" }}{% if req.user.faculty %} · {{ req.user.faculty.name }}{% endif %}</p>
+              <p class="muted">{{ req.user.university.name|default:"-" }}{% if req.user.student_profile.faculty %} · {{ req.user.student_profile.faculty.name }}{% endif %}</p>
               <p class="mt-2 font-medium">{{ req.title }}</p>
               <p class="mt-1 whitespace-pre-line">{{ req.message }}</p>
               <p class="mt-1 text-xs muted">{{ req.created_at|date:"j M Y, H:i" }}</p>

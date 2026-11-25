@@ -2,6 +2,7 @@ from django.db.models import Count, Prefetch
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 
+from accounts.models import User
 from core.auth import AuthedRequest, verified_required
 from posts.queries import feed_posts
 from social.services import course_follow_context
@@ -49,7 +50,17 @@ def course_detail(request: AuthedRequest, pk: int) -> HttpResponse:
         ).select_related("university", "faculty"),
         pk=pk,
     )
-    professors = course.professors.filter(is_active=True).order_by("display_name")
+    professors = (
+        User.objects.filter(
+            is_active=True,
+            role=User.Role.PROFESSOR,
+            professor_profile__courses_taught=course,
+            professor_profile__verified_at__isnull=False,
+            professor_profile__revoked_at__isnull=True,
+        )
+        .select_related("professor_profile__faculty")
+        .order_by("display_name")
+    )
     # Other universities' members see the course but none of its posts.
     posts = feed_posts(request.user).filter(course=course)[:30]
     context = {

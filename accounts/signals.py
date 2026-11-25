@@ -2,11 +2,11 @@ from typing import Any
 
 from allauth.account.models import EmailAddress
 from allauth.account.signals import email_confirmed
-from django.db.models.signals import post_delete
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 from django.http import HttpRequest
 
-from accounts.models import User
+from accounts.models import StudentProfile, User
 from universities.domains import university_for_email
 
 
@@ -30,3 +30,12 @@ def link_university(
 def delete_avatar_file(sender: type[User], instance: User, **kwargs: Any) -> None:
     if instance.avatar:
         instance.avatar.delete(save=False)
+
+
+@receiver(post_save, sender=User)
+def create_student_profile(
+    sender: type[User], instance: User, created: bool, **kwargs: Any
+) -> None:
+    # Everyone signs up as a student; professors get their profile on approval.
+    if created and instance.role == User.Role.STUDENT:
+        StudentProfile.objects.get_or_create(user=instance)

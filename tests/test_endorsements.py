@@ -4,7 +4,15 @@ from django.urls import reverse
 
 from accounts.models import User
 from posts.models import Answer, Post
-from tests.factories import CourseFactory, PostFactory, UniversityFactory, UserFactory, professor
+from tests.factories import (
+    CourseFactory,
+    PostFactory,
+    UniversityFactory,
+    UserFactory,
+    professor,
+    teach,
+    unverified_professor,
+)
 from universities.models import Course, University
 
 
@@ -34,7 +42,7 @@ def answer(uni: University, course: Course) -> Answer:
 @pytest.fixture
 def prof(uni: University, course: Course) -> User:
     p = professor(university=uni, display_name="Prof. Leka")
-    course.professors.add(p)
+    teach(p, course)
     return p
 
 
@@ -89,7 +97,7 @@ def test_professor_of_another_course_cannot_endorse(
     client: Client, answer: Answer, uni: University
 ) -> None:
     other = professor(university=uni)
-    CourseFactory.create(university=uni).professors.add(other)
+    teach(other, CourseFactory.create(university=uni))
     client.force_login(other)
 
     assert endorse(client, answer) == 404
@@ -99,10 +107,8 @@ def test_professor_of_another_course_cannot_endorse(
 def test_pending_professor_cannot_endorse(
     client: Client, answer: Answer, course: Course, uni: University
 ) -> None:
-    pending = UserFactory.create(
-        university=uni, role=User.Role.PROFESSOR, professor_status=User.ProfessorStatus.PENDING
-    )
-    Course.professors.through.objects.create(course=course, user=pending)
+    pending = unverified_professor(university=uni)
+    teach(pending, course)  # even if someone wrongly attached them to the course
     client.force_login(pending)
 
     assert endorse(client, answer) == 404

@@ -254,7 +254,8 @@ def test_signup_cannot_grant_roles_or_staff(client: Client) -> None:
 
     user = User.objects.get()
     assert user.role == User.Role.STUDENT
-    assert user.professor_status == User.ProfessorStatus.NONE
+    assert not hasattr(user, "professor_profile")
+    assert hasattr(user, "student_profile")
     assert not user.is_staff
     assert not user.is_superuser
 

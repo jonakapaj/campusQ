@@ -28,7 +28,7 @@ def search(request: AuthedRequest) -> HttpResponse:
         # People and courses: by name, ignoring accents (e, ë and c, ç).
         context["people"] = (
             User.objects.filter(is_active=True, display_name__unaccent__icontains=q)
-            .select_related("university")
+            .select_related("university", "professor_profile__faculty")
             .order_by("display_name")[:10]
         )
         context["courses"] = (

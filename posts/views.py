@@ -21,7 +21,9 @@ from posts.queries import feed_posts
 def _visible_post(request: AuthedRequest, pk: int) -> Post:
     return get_object_or_404(
         Post.objects.visible_to(request.user)
-        .select_related("author", "author__university", "course", "university")
+        .select_related(
+            "author__university", "author__professor_profile__faculty", "course", "university"
+        )
         .prefetch_related("images"),
         pk=pk,
     )
@@ -74,16 +76,14 @@ def post_detail(request: AuthedRequest, pk: int) -> HttpResponse:
     post = get_object_or_404(feed_posts(request.user), pk=pk)
     context: dict[str, object] = {"post": post}
     if post.is_question:
-        context["can_endorse"] = (
-            request.user.is_verified_professor
-            and post.course_id is not None
-            and request.user.taught_courses.filter(pk=post.course_id).exists()
-        )
+        context["can_endorse"] = request.user.teaches(post.course_id)
         context["answers"] = answers_for(request, post)
         context["answer_form"] = AnswerForm()
     else:
         context["comments"] = (
-            Comment.objects.visible_to(request.user).filter(post=post).select_related("author")
+            Comment.objects.visible_to(request.user)
+            .filter(post=post)
+            .select_related("author__professor_profile__faculty")
         )
         context["comment_form"] = CommentForm()
     return render(request, "posts/detail.html", context)
@@ -93,7 +93,7 @@ def answers_for(request: AuthedRequest, question: Post) -> QuerySet[Answer]:
     return (
         Answer.objects.visible_to(request.user)
         .filter(question=question)
-        .select_related("author", "endorsed_by")
+        .select_related("author__professor_profile__faculty", "endorsed_by")
         .annotate(
             score=Coalesce(Sum("votes__value"), 0),
             my_vote=Coalesce(

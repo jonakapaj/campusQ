@@ -5,7 +5,14 @@ from django.urls import reverse
 from accounts.models import User
 from notifications.models import Notification
 from posts.models import Answer, Post
-from tests.factories import CourseFactory, PostFactory, UniversityFactory, UserFactory, professor
+from tests.factories import (
+    CourseFactory,
+    PostFactory,
+    UniversityFactory,
+    UserFactory,
+    professor,
+    teach,
+)
 from universities.models import University
 
 
@@ -53,7 +60,7 @@ def test_answer_accept_endorse_and_follow_notifications(
 ) -> None:
     course = CourseFactory.create(university=uni)
     prof = professor(university=uni, display_name="Prof. Leka")
-    course.professors.add(prof)
+    teach(prof, course)
     question = PostFactory.create(author=ana, kind=Post.Kind.QUESTION, title="?", course=course)
 
     client.force_login(ben)

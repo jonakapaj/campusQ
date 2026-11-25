@@ -8,6 +8,7 @@
       <form method="post" enctype="multipart/form-data" class="form mt-6 space-y-5" novalidate>
         {% csrf_token %}
         {% include "account/_fields.html" with form=form %}
+        {% if role_form %}{% include "account/_fields.html" with form=role_form %}{% endif %}
         <div class="flex items-center justify-between gap-4">
           <button type="submit" class="btn-primary">{% translate "Save" %}</button>
           <a href="{% url 'profile' user.pk %}" class="link text-sm">{% translate "Cancel" %}</a>

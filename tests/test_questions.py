@@ -7,7 +7,15 @@ from accounts.models import User
 from core.images import process_image
 from posts.models import Answer, Post
 from social.models import CourseFollow, UserFollow
-from tests.factories import CourseFactory, PostFactory, UniversityFactory, UserFactory, professor
+from tests.factories import (
+    CourseFactory,
+    PostFactory,
+    UniversityFactory,
+    UserFactory,
+    professor,
+    teach,
+    unverified_professor,
+)
 from tests.images import png
 from universities.models import Course, University
 
@@ -144,7 +152,7 @@ def test_professor_of_the_course_sees_the_author(
     client: Client, anon_question: Post, course: Course, uni: University
 ) -> None:
     prof = professor(university=uni)
-    course.professors.add(prof)
+    teach(prof, course)
     client.force_login(prof)
 
     html = client.get(reverse("post_detail", args=[anon_question.pk])).content.decode()
@@ -157,7 +165,7 @@ def test_professor_of_another_course_does_not_see_the_author(
     client: Client, anon_question: Post, uni: University
 ) -> None:
     prof = professor(university=uni)
-    CourseFactory.create(university=uni).professors.add(prof)
+    teach(prof, CourseFactory.create(university=uni))
     client.force_login(prof)
 
     html = client.get(reverse("post_detail", args=[anon_question.pk])).content.decode()
@@ -169,11 +177,8 @@ def test_professor_of_another_course_does_not_see_the_author(
 def test_unverified_professor_does_not_see_the_author(
     client: Client, anon_question: Post, course: Course, uni: University
 ) -> None:
-    pending = UserFactory.create(
-        university=uni, role=User.Role.PROFESSOR, professor_status=User.ProfessorStatus.PENDING
-    )
-    # Even if someone wrongly attached them to the course.
-    Course.professors.through.objects.create(course=course, user=pending)
+    pending = unverified_professor(university=uni)
+    teach(pending, course)  # even if someone wrongly attached them to the course
     client.force_login(pending)
 
     html = client.get(reverse("post_detail", args=[anon_question.pk])).content.decode()

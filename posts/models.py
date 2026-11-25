@@ -117,11 +117,7 @@ class Post(models.Model):
         """
         if not self.is_anonymous or viewer.pk == self.author_id or viewer.is_platform_admin:
             return True
-        return (
-            viewer.is_verified_professor
-            and self.course_id is not None
-            and viewer.taught_courses.filter(pk=self.course_id).exists()
-        )
+        return viewer.teaches(self.course_id)
 
     def can_delete(self, user: "User") -> bool:
         return user.pk == self.author_id or user.is_platform_admin
@@ -259,12 +255,7 @@ class Answer(models.Model):
 
     def can_endorse(self, user: "User") -> bool:
         """Only a verified professor who teaches the question's course."""
-        course_id = self.question.course_id
-        return (
-            user.is_verified_professor
-            and course_id is not None
-            and user.taught_courses.filter(pk=course_id).exists()
-        )
+        return user.teaches(self.question.course_id)
 
 
 class AnswerVote(models.Model):

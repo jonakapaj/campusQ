@@ -10,12 +10,23 @@
           <h1 class="text-2xl font-bold tracking-tight">{{ person.display_name }}</h1>
           <div class="mt-1">{% include "core/_professor_badge.html" %}</div>
           <p class="mt-1 text-sm muted">
-            {% if person.university.is_active %}<a href="{% url 'university_detail' person.university.pk %}" class="link">{{ person.university.name }}</a>{% elif person.university %}{{ person.university.name }}{% endif %}{% if person.faculty %} · {{ person.faculty.name }}{% endif %}
+            {% if person.university.is_active %}<a href="{% url 'university_detail' person.university.pk %}" class="link">{{ person.university.name }}</a>{% elif person.university %}{{ person.university.name }}{% endif %}
           </p>
-          {% if person.field_of_study or person.year %}
-            <p class="mt-1 text-sm muted">
-              {{ person.field_of_study }}{% if person.field_of_study and person.year %} · {% endif %}{% if person.year %}{% blocktranslate with year=person.year %}Year {{ year }}{% endblocktranslate %}{% endif %}
-            </p>
+          {% if person.is_verified_professor %}
+            {% with p=person.professor_profile %}
+              <p class="mt-1 text-sm muted">
+                {% if p.academic_title %}{{ p.get_academic_title_display }} · {% endif %}{% if p.faculty %}{{ p.faculty.name }}{% endif %}{% if p.department %} · {{ p.department }}{% endif %}
+              </p>
+              {% if p.office or p.office_hours %}<p class="mt-1 text-sm muted">{% if p.office %}{% translate "Office" %}: {{ p.office }}{% endif %}{% if p.office and p.office_hours %} · {% endif %}{% if p.office_hours %}{% translate "Office hours" %}: {{ p.office_hours }}{% endif %}</p>{% endif %}
+            {% endwith %}
+          {% elif person.role == "STUDENT" %}
+            {% with p=person.student_profile %}
+              {% if p.faculty or p.study_program or p.year %}
+                <p class="mt-1 text-sm muted">
+                  {% if p.faculty %}{{ p.faculty.name }}{% endif %}{% if p.faculty and p.study_program %} · {% endif %}{{ p.study_program }}{% if p.year %}{% if p.faculty or p.study_program %} · {% endif %}{% blocktranslate with year=p.year %}Year {{ year }}{% endblocktranslate %}{% endif %}
+                </p>
+              {% endif %}
+            {% endwith %}
           {% endif %}
         </div>
         {% if person == user %}

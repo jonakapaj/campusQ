@@ -14,8 +14,9 @@ from allauth.account.models import EmailAddress
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import transaction
+from django.utils import timezone
 
-from accounts.models import User
+from accounts.models import ProfessorProfile, StudentProfile, User
 from posts.models import Answer, AnswerVote, Comment, Post, PostReaction
 from social.models import CourseFollow, UserFollow
 from universities.models import Course, Faculty, University, UniversityDomain
@@ -145,6 +146,28 @@ class Command(BaseCommand):
         EmailAddress.objects.create(user=user, email=user.email, primary=True, verified=True)
         return user
 
+    def _student(
+        self, email: str, name: str, uni: University, *, faculty: Faculty, program: str,
+        year: int, bio: str,
+    ) -> User:  # fmt: skip
+        user = self._user(email, name, uni, bio=bio)  # the signal creates the StudentProfile
+        StudentProfile.objects.filter(user=user).update(
+            faculty=faculty, study_program=program, year=year
+        )
+        return user
+
+    def _professor(
+        self, email: str, name: str, uni: University, *, title: str, faculty: Faculty,
+        department: str, courses: list[Course], office_hours: str,
+    ) -> User:  # fmt: skip
+        user = self._user(email, name, uni, role=User.Role.PROFESSOR, bio=f"Pedagog, {department}.")
+        profile = ProfessorProfile.objects.create(
+            user=user, academic_title=title, faculty=faculty, department=department,
+            office="Godina A, kati 2", office_hours=office_hours, verified_at=timezone.now(),
+        )  # fmt: skip
+        profile.courses_taught.set(courses)
+        return user
+
     def _create(self, rnd: random.Random) -> None:
         for spec in UNIVERSITIES:
             uni = University.objects.create(
@@ -161,24 +184,28 @@ class Command(BaseCommand):
                     )
             prefix = spec["short"].lower()
             people = STUDENTS if prefix == "ut" else rnd.sample(STUDENTS, 3)
+            faculties = list(Faculty.objects.filter(university=uni))
             students = [
-                self._user(
-                    _email(name, spec["domain"]),
-                    name,
-                    uni,
-                    field_of_study=field,
-                    year=year,
+                self._student(
+                    _email(name, spec["domain"]), name, uni,
+                    faculty=rnd.choice(faculties), program=field, year=year,
                     bio="Student në " + spec["name"].replace(" (demo)", "") + ".",
                 )
                 for name, field, year in people
-            ]
-            prof = self._user(
-                f"prof.leka@{spec['domain']}", "Prof. Dr. Arben Leka", uni,
-                role=User.Role.PROFESSOR, professor_status=User.ProfessorStatus.VERIFIED,
-                bio="Pedagog i informatikës.",
+            ]  # fmt: skip
+            prof = self._professor(
+                f"prof.leka@{spec['domain']}", "Arben Leka", uni,
+                title=ProfessorProfile.Title.PROF_DR, faculty=faculties[0],
+                department="Departamenti i Informatikës", courses=courses[:2],
+                office_hours="E martë 10:00-12:00",
             )  # fmt: skip
-            for course in courses[:2]:
-                course.professors.add(prof)
+            if len(courses) > 2:
+                self._professor(
+                    f"msc.dervishi@{spec['domain']}", "Elona Dervishi", uni,
+                    title=ProfessorProfile.Title.MSC, faculty=faculties[-1],
+                    department="Departamenti i Matematikës", courses=courses[2:4],
+                    office_hours="E enjte 14:00-15:30",
+                )  # fmt: skip
             for s in students:
                 for c in rnd.sample(courses, min(2, len(courses))):
                     CourseFollow.objects.create(user=s, course=c)
@@ -212,7 +239,7 @@ class Command(BaseCommand):
                 ]
                 if i == 0:
                     answers[0].is_accepted = True
-                    if question.course in courses[:2]:  # taught by the demo professor
+                    if prof.teaches(question.course_id):
                         answers[0].is_endorsed, answers[0].endorsed_by = True, prof
                     answers[0].save()
                 for voter in students:

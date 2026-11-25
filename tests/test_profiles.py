@@ -15,7 +15,7 @@ def ana() -> User:
         display_name="Ëngjëll Çela",
         university=uni,
         faculty=FacultyFactory.create(university=uni, name="Fakulteti i Shkencave"),
-        field_of_study="Informatikë",
+        study_program="Informatikë",
         year=2,
         bio="Më pëlqen matematika.",
     )
@@ -93,7 +93,7 @@ def test_user_can_edit_own_profile(client: Client, ana: User) -> None:
         {
             "display_name": "  Ëngjëll   Çela ",
             "faculty": other_faculty.pk,
-            "field_of_study": "Drejtësi",
+            "study_program": "Drejtësi",
             "year": 3,
             "bio": "Përshëndetje!",
         },
@@ -102,9 +102,9 @@ def test_user_can_edit_own_profile(client: Client, ana: User) -> None:
     assert response.status_code == 302
     ana.refresh_from_db()
     assert ana.display_name == "Ëngjëll Çela"
-    assert ana.faculty == other_faculty
-    assert ana.field_of_study == "Drejtësi"
-    assert ana.year == 3
+    assert ana.student_profile.faculty == other_faculty
+    assert ana.student_profile.study_program == "Drejtësi"
+    assert ana.student_profile.year == 3
 
 
 @pytest.mark.django_db
@@ -116,7 +116,7 @@ def test_cannot_pick_a_faculty_of_another_university(client: Client, ana: User) 
 
     assert response.status_code == 200  # form re-rendered with an error
     ana.refresh_from_db()
-    assert ana.faculty != foreign
+    assert ana.student_profile.faculty != foreign
 
 
 @pytest.mark.django_db
@@ -130,6 +130,8 @@ def test_edit_cannot_change_role_email_university_or_staff(client: Client, ana: 
             "display_name": "Ana",
             "role": "ADMIN",
             "professor_status": "VERIFIED",
+            "verified_at": "2026-01-01 10:00",
+            "academic_title": "PROF_DR",
             "email": "evil@gmail.com",
             "university": UniversityFactory.create().pk,
             "is_staff": "on",
@@ -139,7 +141,7 @@ def test_edit_cannot_change_role_email_university_or_staff(client: Client, ana: 
 
     ana.refresh_from_db()
     assert ana.role == User.Role.STUDENT
-    assert ana.professor_status == User.ProfessorStatus.NONE
+    assert not hasattr(ana, "professor_profile")
     assert ana.email.endswith("@unitir.edu.al")
     assert ana.university == uni
     assert not ana.is_staff
@@ -156,7 +158,7 @@ def test_year_out_of_range_is_rejected(client: Client, ana: User, year: int) -> 
 
     assert response.status_code == 200
     ana.refresh_from_db()
-    assert ana.year == 2
+    assert ana.student_profile.year == 2
 
 
 @pytest.mark.django_db

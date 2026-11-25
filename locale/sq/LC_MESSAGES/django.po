@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 15:24+0100\n"
+"POT-Creation-Date: 2026-11-25 18:20+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -71,6 +71,30 @@ msgstr "Lejet"
 msgid "Important dates"
 msgstr "Data të rëndësishme"
 
+msgid "verification"
+msgstr "verifikimi"
+
+msgid "Verified"
+msgstr "I verifikuar"
+
+msgid "Revoked"
+msgstr "I revokuar"
+
+msgid "Not verified"
+msgstr "I paverifikuar"
+
+msgid "Revoke verification (removes the badge)"
+msgstr "Revoko verifikimin (heq shenjën)"
+
+msgid "Revoked."
+msgstr "U revokua."
+
+msgid "Restore verification"
+msgstr "Rikthe verifikimin"
+
+msgid "Restored."
+msgstr "U rikthye."
+
 msgid "Accounts"
 msgstr "Llogaritë"
 
@@ -127,9 +151,6 @@ msgstr "Asnjë"
 
 msgid "Pending"
 msgstr "Në pritje"
-
-msgid "Verified"
-msgstr "I verifikuar"
 
 msgid "Rejected"
 msgstr "I refuzuar"
@@ -200,6 +221,63 @@ msgstr "kërkesë pedagogu"
 msgid "professor requests"
 msgstr "kërkesa pedagogësh"
 
+msgid "study program"
+msgstr "programi i studimit"
+
+msgid "my courses"
+msgstr "lëndët e mia"
+
+msgid "student profile"
+msgstr "profil studenti"
+
+msgid "student profiles"
+msgstr "profile studentësh"
+
+msgid "Prof. Dr."
+msgstr "Prof. Dr."
+
+msgid "Prof. Asoc. Dr."
+msgstr "Prof. Asoc. Dr."
+
+msgid "Dr."
+msgstr "Dr."
+
+msgid "Doc."
+msgstr "Doc."
+
+msgid "MSc."
+msgstr "MSc."
+
+msgid "Lecturer"
+msgstr "Lektor"
+
+msgid "academic title"
+msgstr "titulli akademik"
+
+msgid "department"
+msgstr "departamenti"
+
+msgid "office"
+msgstr "zyra"
+
+msgid "office hours"
+msgstr "orari i pritjes"
+
+msgid "courses taught"
+msgstr "lëndët që jep"
+
+msgid "verified at"
+msgstr "verifikuar më"
+
+msgid "revoked at"
+msgstr "revokuar më"
+
+msgid "professor profile"
+msgstr "profil pedagogu"
+
+msgid "professor profiles"
+msgstr "profile pedagogësh"
+
 msgid "Title and department"
 msgstr "Titulli dhe departamenti"
 
@@ -248,6 +326,9 @@ msgstr "Kërkesa jote si pedagog në CampusQ"
 msgid "An admin could not verify your professor account."
 msgstr "Një administrator nuk mundi ta verifikojë llogarinë tënde si pedagog."
 
+msgid "Not set"
+msgstr "Pa zgjedhur"
+
 msgid "Photo"
 msgstr "Foto"
 
@@ -257,26 +338,38 @@ msgstr "JPEG, PNG ose WebP, deri në 5 MB. Pritet në formë katrore."
 msgid "Remove my photo"
 msgstr "Hiq foton time"
 
-msgid "Faculty"
-msgstr "Fakulteti"
-
-msgid "Field of study"
-msgstr "Fusha e studimit"
-
-msgid "Year of study"
-msgstr "Viti i studimeve"
-
 msgid "About you"
 msgstr "Rreth teje"
-
-msgid "For example: Computer Science, Law, Medicine."
-msgstr "Për shembull: Informatikë, Drejtësi, Mjekësi."
 
 msgid "Up to 500 characters. Everyone signed in to CampusQ can see it."
 msgstr "Deri në 500 karaktere. E sheh kushdo që ka hyrë në CampusQ."
 
-msgid "Not set"
-msgstr "Pa zgjedhur"
+msgid "Faculty"
+msgstr "Fakulteti"
+
+msgid "Study program"
+msgstr "Programi i studimit"
+
+msgid "Year of study"
+msgstr "Viti i studimeve"
+
+msgid "For example: Computer Science, Law, Medicine."
+msgstr "Për shembull: Informatikë, Drejtësi, Mjekësi."
+
+msgid "Academic title"
+msgstr "Titulli akademik"
+
+msgid "Department"
+msgstr "Departamenti"
+
+msgid "Office"
+msgstr "Zyra"
+
+msgid "Office hours"
+msgstr "Orari i pritjes"
+
+msgid "e.g. Tuesday 10:00-12:00"
+msgstr "p.sh. e martë 10:00-12:00"
 
 msgid "Your password"
 msgstr "Fjalëkalimi yt"

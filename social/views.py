@@ -53,7 +53,7 @@ def follow_course(request: AuthedRequest, pk: int) -> HttpResponse:
 def followers(request: AuthedRequest, pk: int) -> HttpResponse:
     person = get_object_or_404(User.objects.filter(is_active=True), pk=pk)
     people = User.objects.filter(is_active=True, following_links__followed=person).select_related(
-        "university"
+        "university", "professor_profile__faculty"
     )
     return render(
         request, "social/people.html", {"person": person, "people": people, "kind": "followers"}
@@ -64,7 +64,7 @@ def followers(request: AuthedRequest, pk: int) -> HttpResponse:
 def following(request: AuthedRequest, pk: int) -> HttpResponse:
     person = get_object_or_404(User.objects.filter(is_active=True), pk=pk)
     people = User.objects.filter(is_active=True, follower_links__follower=person).select_related(
-        "university"
+        "university", "professor_profile__faculty"
     )
     courses = (
         Course.objects.filter(follows__user=person)

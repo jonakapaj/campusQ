@@ -9,7 +9,9 @@ from notifications.models import Notification
 
 @verified_required
 def notification_list(request: AuthedRequest) -> HttpResponse:
-    notes = Notification.objects.visible_to(request.user).select_related("actor", "post")
+    notes = Notification.objects.visible_to(request.user).select_related(
+        "actor__professor_profile__faculty", "post"
+    )
     page = Paginator(notes, 30).get_page(request.GET.get("page"))
     # Render first with the unread highlight, then mark this page as read.
     response = render(request, "notifications/list.html", {"page": page})

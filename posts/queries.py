@@ -25,7 +25,9 @@ def _count(queryset: QuerySet[Any], field: str = "post") -> Coalesce:
 def feed_posts(viewer: User) -> PostQuerySet:
     return (
         Post.objects.visible_to(viewer)
-        .select_related("author", "author__university", "course", "university")
+        .select_related(
+            "author__university", "author__professor_profile__faculty", "course", "university"
+        )
         .prefetch_related(Prefetch("images"))
         .annotate(
             like_count=_count(PostReaction.objects.all()),
