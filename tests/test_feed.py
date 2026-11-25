@@ -143,3 +143,13 @@ def test_feed_query_count_is_flat(
         feed(client, tab="university")
 
     assert len(large) == len(small)
+
+
+@pytest.mark.django_db
+def test_landing_page_explains_privacy_and_has_faq(client: Client) -> None:
+    html = feed(client)
+
+    assert "Si funksionon" in html
+    assert "Ndërtuar për sigurinë e studentëve" in html
+    assert "<details" in html
+    assert html.count(reverse("account_signup")) >= 2

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:51+0100\n"
+"POT-Creation-Date: 2026-11-25 15:12+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -494,6 +494,104 @@ msgstr ""
 "Pedagogët verifikohen nga një administrator dhe përgjigjet e tyre kanë një "
 "shenjë dalluese."
 
+msgid "How it works"
+msgstr "Si funksionon"
+
+msgid "Sign up with your university email"
+msgstr "Regjistrohu me emailin universitar"
+
+msgid ""
+"Any address ending in .edu.al. We send you a code to confirm it's really "
+"yours."
+msgstr ""
+"Çdo adresë që mbaron me .edu.al. Të dërgojmë një kod për të konfirmuar që "
+"është vërtet e jotja."
+
+msgid "Follow your courses"
+msgstr "Ndiq lëndët e tua"
+
+msgid ""
+"Your feed fills with posts and questions from your courses and classmates."
+msgstr ""
+"Rrjedha jote mbushet me postime dhe pyetje nga lëndët dhe shokët e kursit."
+
+msgid "Ask, answer, share"
+msgstr "Pyet, përgjigju, ndaj"
+
+msgid "The best answers rise to the top, and professors can endorse them."
+msgstr "Përgjigjet më të mira dalin në krye dhe pedagogët mund t'i miratojnë."
+
+msgid "Built to keep students safe"
+msgstr "Ndërtuar për sigurinë e studentëve"
+
+msgid ""
+"Only verified university members can see profiles and posts. Nothing is "
+"public on the internet."
+msgstr ""
+"Profilet dhe postimet i shohin vetëm anëtarët e verifikuar të "
+"universiteteve. Asgjë nuk është publike në internet."
+
+msgid "Posts stay inside your university. Other universities can't read them."
+msgstr ""
+"Postimet mbeten brenda universitetit tënd. Universitetet e tjera nuk i "
+"lexojnë dot."
+
+msgid "Anonymous questions hide your name from other students."
+msgstr "Pyetjet anonime e fshehin emrin tënd nga studentët e tjerë."
+
+msgid "Location data is removed from every photo you upload."
+msgstr "Të dhënat e vendndodhjes hiqen nga çdo foto që ngarkon."
+
+msgid "Anything can be reported, and admins review every report."
+msgstr ""
+"Çdo gjë mund të raportohet dhe administratorët shqyrtojnë çdo raportim."
+
+msgid "You can delete your account and everything you posted at any time."
+msgstr "Mund ta fshish llogarinë dhe gjithçka që ke postuar në çdo kohë."
+
+msgid "Questions"
+msgstr "Pyetjet"
+
+msgid "Is CampusQ free?"
+msgstr "A është CampusQ falas?"
+
+msgid "Yes. It's free for every student and professor."
+msgstr "Po. Është falas për çdo student dhe pedagog."
+
+msgid "My university isn't listed. Can I join?"
+msgstr "Universiteti im nuk është në listë. A mund të bashkohem?"
+
+msgid ""
+"Yes, if your email ends in .edu.al. Sign up and an admin will add your "
+"university."
+msgstr ""
+"Po, nëse emaili yt mbaron me .edu.al. Regjistrohu dhe një administrator do "
+"ta shtojë universitetin tënd."
+
+msgid "Who can see my anonymous questions?"
+msgstr "Kush i sheh pyetjet e mia anonime?"
+
+msgid ""
+"Other students never see your name. Professors of that course and CampusQ "
+"admins can, so that nobody abuses anonymity."
+msgstr ""
+"Studentët e tjerë nuk e shohin kurrë emrin tënd. E shohin pedagogët e asaj "
+"lënde dhe administratorët e CampusQ, që askush të mos e keqpërdorë "
+"anonimitetin."
+
+msgid "I'm a professor. How do I get the badge?"
+msgstr "Jam pedagog. Si ta marr shenjën?"
+
+msgid ""
+"Sign up with your university email, then choose “I'm a professor” on your "
+"profile. An admin verifies you by hand."
+msgstr ""
+"Regjistrohu me emailin universitar, pastaj zgjidh “Jam pedagog” te profili. "
+"Një administrator të verifikon me dorë."
+
+msgid "Your classmates are already asking."
+msgstr "Shokët e kursit po pyesin tashmë."
+
 msgid "Search"
 msgstr "Kërko"
 
@@ -905,9 +1003,6 @@ msgstr "E shohin vetëm anëtarët e %(university)s."
 
 msgid "Publish"
 msgstr "Publiko"
-
-msgid "Questions"
-msgstr "Pyetjet"
 
 msgid "Filter"
 msgstr "Filtro"
