@@ -7,6 +7,7 @@ from django.http.response import HttpResponseBase
 from django.shortcuts import render
 
 from core.auth import AuthedRequest, verified_required
+from events.views import upcoming as upcoming_events
 from posts.queries import feed_posts
 from social.models import CourseFollow, UserFollow
 
@@ -46,7 +47,12 @@ def feed(request: AuthedRequest) -> HttpResponse:
     return render(
         request,
         "core/feed.html",
-        {"page": page, "tab": tab, "follows_anything": follows_anything},
+        {
+            "page": page,
+            "tab": tab,
+            "follows_anything": follows_anything,
+            "events": upcoming_events(request)[:3],
+        },
     )
 
 

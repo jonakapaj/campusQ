@@ -15,6 +15,7 @@ urlpatterns = [
     path("", include("posts.urls")),
     path("", include("moderation.urls")),
     path("", include("notifications.urls")),
+    path("", include("events.urls")),
     path("i18n/", include("django.conf.urls.i18n")),
     path(settings.ADMIN_URL, admin.site.urls),
     path("healthz", core_views.healthz, name="healthz"),

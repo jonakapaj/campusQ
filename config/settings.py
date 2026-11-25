@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "posts",
     "moderation",
     "notifications",
+    "events",
 ]
 
 MIDDLEWARE = [

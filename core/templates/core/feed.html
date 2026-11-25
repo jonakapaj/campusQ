@@ -51,6 +51,12 @@
           <a href="{% url 'university_detail' user.university.pk %}" class="link mt-3 inline-block text-sm">{% translate "Faculties and courses" %} →</a>
         {% endif %}
       </div>
+      {% if events %}
+        <div class="space-y-2">
+          <div class="flex items-center justify-between"><h2 class="font-semibold">{% translate "Upcoming events" %}</h2><a href="{% url 'event_list' %}" class="link text-sm">{% translate "All" %}</a></div>
+          {% for event in events %}{% include "events/_card.html" %}{% endfor %}
+        </div>
+      {% endif %}
     </aside>
   </div>
 {% endblock %}

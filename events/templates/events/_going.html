@@ -1,0 +1,9 @@
+{% load i18n %}
+<div id="going-{{ event.pk }}" class="flex items-center gap-3 text-sm">
+  <span>{% blocktranslate count counter=event.going_count %}{{ counter }} going{% plural %}{{ counter }} going{% endblocktranslate %}</span>
+  <form method="post" action="{% url 'event_attend' event.pk %}" hx-post="{% url 'event_attend' event.pk %}" hx-target="#going-{{ event.pk }}" hx-swap="outerHTML">
+    {% csrf_token %}
+    <input type="hidden" name="going" value="{% if event.going %}0{% else %}1{% endif %}">
+    <button type="submit" class="{% if event.going %}btn-secondary{% else %}btn-primary py-1.5{% endif %}">{% if event.going %}✓ {% translate "I'm going" %}{% else %}{% translate "I'll go" %}{% endif %}</button>
+  </form>
+</div>
