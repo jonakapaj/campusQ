@@ -9,6 +9,11 @@ from universities.models import Course
 
 
 class ProfessorRequestForm(forms.ModelForm[ProfessorRequest]):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        if not self.is_bound:
+            self.fields["title"].widget.attrs["autofocus"] = True
+
     class Meta:
         model = ProfessorRequest
         fields = ("title", "message")

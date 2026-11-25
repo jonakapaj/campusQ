@@ -92,7 +92,7 @@ def test_htmx_follow_returns_just_the_button(client: Client, ana: User, ben: Use
     assert response.status_code == 200
     assert "<html" not in html
     assert "Po ndjek" in html  # "Following"
-    assert "<strong>1</strong> ndjekës" in html
+    assert "<strong data-count>1</strong> ndjekës" in html
 
 
 @pytest.mark.django_db
@@ -102,7 +102,7 @@ def test_profile_shows_counts_and_follow_state(client: Client, ana: User, ben: U
 
     html = client.get(reverse("profile", args=[ben.pk])).content.decode()
 
-    assert "<strong>1</strong> ndjekës" in html
+    assert "<strong data-count>1</strong> ndjekës" in html
     assert 'name="follow" value="0"' in html  # unfollow form
 
 

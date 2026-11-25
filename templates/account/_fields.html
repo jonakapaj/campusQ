@@ -16,8 +16,7 @@
     {% if field.help_text %}
       <div id="{{ field.auto_id }}_helptext" class="helptext mt-1.5 text-xs leading-5 text-ink-muted">{{ field.help_text|safe }}</div>
     {% endif %}
-    {% for error in field.errors %}
-      <p class="field-error">{{ error }}</p>
-    {% endfor %}
+    {# Server errors, and the slot app.js fills while you type. #}
+    <div id="{{ field.auto_id }}_error" class="field-error" role="alert"{% if not field.errors %} hidden{% endif %}>{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}</div>
   </div>
 {% endfor %}

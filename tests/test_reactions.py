@@ -89,7 +89,7 @@ def test_htmx_like_returns_updated_button(client: Client, post: Post, ben: User)
 
     html = response.content.decode()
     assert 'aria-pressed="true"' in html
-    assert "<span>1</span>" in html
+    assert "<span data-count>1</span>" in html
 
 
 @pytest.mark.django_db

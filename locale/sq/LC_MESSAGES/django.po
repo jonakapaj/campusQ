@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 18:32+0100\n"
+"POT-Creation-Date: 2026-11-25 19:19+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -1217,10 +1217,10 @@ msgid "course follows"
 msgstr "ndjekje lëndësh"
 
 #, python-format
-msgid "<strong>%(counter)s</strong> follower"
-msgid_plural "<strong>%(counter)s</strong> followers"
-msgstr[0] "<strong>%(counter)s</strong> ndjekës"
-msgstr[1] "<strong>%(counter)s</strong> ndjekës"
+msgid "<strong data-count>%(counter)s</strong> follower"
+msgid_plural "<strong data-count>%(counter)s</strong> followers"
+msgstr[0] "<strong data-count>%(counter)s</strong> ndjekës"
+msgstr[1] "<strong data-count>%(counter)s</strong> ndjekës"
 
 msgid "Following"
 msgstr "Po ndjek"
@@ -1449,6 +1449,18 @@ msgid "No email after a few minutes? Sign in again and we'll send a new link."
 msgstr ""
 "Nuk të erdhi emaili pas disa minutash? Hyr përsëri dhe do të të dërgojmë një "
 "lidhje të re."
+
+msgid "This field is required."
+msgstr "Kjo fushë është e detyrueshme."
+
+msgid "This is too long."
+msgstr "Ky tekst është shumë i gjatë."
+
+msgid "That did not save. Check your connection and try again."
+msgstr "Nuk u ruajt. Kontrollo lidhjen dhe provo përsëri."
+
+msgid "Skip to content"
+msgstr "Kalo te përmbajtja"
 
 msgid "Main"
 msgstr "Kryesore"

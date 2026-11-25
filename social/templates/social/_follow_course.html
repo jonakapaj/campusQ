@@ -1,14 +1,14 @@
 {% load i18n %}
-<div id="follow-course-{{ course.pk }}" class="mt-4 flex items-center gap-4 text-sm">
-  <span>{% blocktranslate count counter=follower_count %}<strong>{{ counter }}</strong> follower{% plural %}<strong>{{ counter }}</strong> followers{% endblocktranslate %}</span>
-  <form method="post" action="{% url 'follow_course' course.pk %}" hx-post="{% url 'follow_course' course.pk %}" hx-target="#follow-course-{{ course.pk }}" hx-swap="outerHTML">
+<div data-optimistic-root id="follow-course-{{ course.pk }}" class="mt-4 flex items-center gap-4 text-sm">
+  <span>{% blocktranslate count counter=follower_count %}<strong data-count>{{ counter }}</strong> follower{% plural %}<strong data-count>{{ counter }}</strong> followers{% endblocktranslate %}</span>
+  <form method="post" action="{% url 'follow_course' course.pk %}" hx-post="{% url 'follow_course' course.pk %}" hx-target="#follow-course-{{ course.pk }}" hx-swap="outerHTML" data-optimistic="1">
     {% csrf_token %}
     {% if is_following %}
       <input type="hidden" name="follow" value="0">
-      <button type="submit" class="btn-secondary">{% translate "Following" %}</button>
+      <button type="submit" class="btn-secondary" aria-pressed="true"><span data-label-on="{% translate 'Following' %}" data-label-off="{% translate 'Follow course' %}">{% translate "Following" %}</span></button>
     {% else %}
       <input type="hidden" name="follow" value="1">
-      <button type="submit" class="btn-primary py-1.5">{% translate "Follow course" %}</button>
+      <button type="submit" class="btn-primary" aria-pressed="false"><span data-label-on="{% translate 'Following' %}" data-label-off="{% translate 'Follow course' %}">{% translate "Follow course" %}</span></button>
     {% endif %}
   </form>
 </div>

@@ -13,6 +13,7 @@ from universities.models import Course
 
 
 class PostForm(forms.ModelForm[Post]):
+    autofocus_field = "body"
     images = MultipleFileField(
         label=_("Pictures (optional)"),
         required=False,
@@ -39,6 +40,8 @@ class PostForm(forms.ModelForm[Post]):
         self.processed_images: list[Any] = []
         if self.instance.pk is not None:
             del self.fields["images"]  # pictures are added when posting, not on edit
+        elif not self.is_bound:
+            self.fields[self.autofocus_field].widget.attrs["autofocus"] = True
         course = self.fields["course"]
         if isinstance(course, forms.ModelChoiceField):
             # Only courses of the author's university; anything else is an invalid choice.
@@ -91,6 +94,8 @@ class CommentForm(forms.ModelForm[Comment]):
 
 
 class QuestionForm(PostForm):
+    autofocus_field = "title"
+
     class Meta(PostForm.Meta):
         fields = ("title", "course", "body", "is_anonymous")
         labels: ClassVar[dict[str, Promise]] = {
@@ -110,6 +115,7 @@ class QuestionForm(PostForm):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
+        self.fields["title"].required = True  # blank on the model (posts have none)
         if self.instance.pk is None:
             # While typing, HTMX shows similar existing questions under the title.
             self.fields["title"].widget.attrs.update(
