@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:24+0100\n"
+"POT-Creation-Date: 2026-11-25 01:31+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -278,6 +278,28 @@ msgstr "Deri në 500 karaktere. E sheh kushdo që ka hyrë në CampusQ."
 msgid "Not set"
 msgstr "Pa zgjedhur"
 
+msgid "Your password"
+msgstr "Fjalëkalimi yt"
+
+msgid "I understand that this deletes everything and can't be undone."
+msgstr "E kuptoj që kjo fshin gjithçka dhe nuk mund të kthehet mbrapsht."
+
+msgid "Delete my account"
+msgstr "Fshi llogarinë time"
+
+msgid ""
+"This permanently deletes your profile, photo, posts, pictures, questions "
+"(anonymous ones too), answers, comments, likes, votes and follows."
+msgstr ""
+"Kjo fshin përgjithmonë profilin, foton, postimet, imazhet, pyetjet (edhe ato "
+"anonime), përgjigjet, komentet, pëlqimet, votat dhe ndjekjet e tua."
+
+msgid "Delete forever"
+msgstr "Fshi përgjithmonë"
+
+msgid "Cancel"
+msgstr "Anulo"
+
 msgid "I'm a professor"
 msgstr "Jam pedagog"
 
@@ -320,8 +342,8 @@ msgstr "Ndrysho profilin"
 msgid "Save"
 msgstr "Ruaj"
 
-msgid "Cancel"
-msgstr "Anulo"
+msgid "Change password"
+msgstr "Ndrysho fjalëkalimin"
 
 msgid "Professor requests"
 msgstr "Kërkesat e pedagogëve"
@@ -340,6 +362,9 @@ msgstr "Shqyrtuar së fundi"
 
 msgid "Your profile was saved."
 msgstr "Profili yt u ruajt."
+
+msgid "Your account and everything you posted were deleted."
+msgstr "Llogaria jote dhe gjithçka që ke postuar u fshinë."
 
 msgid "Albanian"
 msgstr "Shqip"
@@ -1020,9 +1045,6 @@ msgstr "Fjalëkalimi u ndryshua."
 
 msgid "Password set."
 msgstr "Fjalëkalimi u vendos."
-
-msgid "Change password"
-msgstr "Ndrysho fjalëkalimin"
 
 msgid "Enter your email and we'll send you a link to choose a new password."
 msgstr ""

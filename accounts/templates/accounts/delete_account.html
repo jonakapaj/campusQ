@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete my account" %} · CampusQ{% endblock %}
+{% block content %}
+  <div class="mx-auto max-w-md">
+    <div class="card">
+      <h1 class="text-2xl font-bold tracking-tight">{% translate "Delete my account" %}</h1>
+      <p class="mt-3 text-sm leading-6">{% translate "This permanently deletes your profile, photo, posts, pictures, questions (anonymous ones too), answers, comments, likes, votes and follows." %}</p>
+      <form method="post" class="form mt-6 space-y-5" novalidate>
+        {% csrf_token %}
+        {% include "account/_fields.html" with form=form %}
+        <div class="flex items-center justify-between gap-4">
+          <button type="submit" class="inline-flex items-center rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700">{% translate "Delete forever" %}</button>
+          <a href="{% url 'profile_edit' %}" class="link text-sm">{% translate "Cancel" %}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
