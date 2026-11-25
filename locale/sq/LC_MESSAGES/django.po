@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 15:12+0100\n"
+"POT-Creation-Date: 2026-11-25 15:19+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -591,6 +591,19 @@ msgstr ""
 
 msgid "Your classmates are already asking."
 msgstr "Shokët e kursit po pyesin tashmë."
+
+msgid "Offline"
+msgstr "Jashtë linje"
+
+msgid "You're offline"
+msgstr "Je jashtë linje"
+
+msgid ""
+"CampusQ needs an internet connection. Check your connection and try again."
+msgstr "CampusQ ka nevojë për internet. Kontrollo lidhjen dhe provo përsëri."
+
+msgid "Try again"
+msgstr "Provo përsëri"
 
 msgid "Search"
 msgstr "Kërko"

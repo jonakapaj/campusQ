@@ -1,3 +1,4 @@
+from django.contrib.staticfiles import finders
 from django.core.paginator import Paginator
 from django.db import connection
 from django.db.models import Q
@@ -54,3 +55,16 @@ def healthz(request: HttpRequest) -> HttpResponse:
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
     return HttpResponse("ok", content_type="text/plain")
+
+
+def service_worker(request: HttpRequest) -> HttpResponse:
+    """The service worker must be served from / to control the whole site."""
+    path = finders.find("js/sw.js")
+    with open(str(path), encoding="utf-8") as f:
+        response = HttpResponse(f.read(), content_type="text/javascript")
+    response["Cache-Control"] = "no-cache"  # browsers must pick up new versions
+    return response
+
+
+def offline(request: HttpRequest) -> HttpResponse:
+    return render(request, "core/offline.html")
