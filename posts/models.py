@@ -144,6 +144,7 @@ MAX_IMAGES_PER_POST = 4
 class PostImage(models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(upload_to="posts/", width_field="width", height_field="height")
+    thumbnail = models.ImageField(upload_to="posts/", blank=True)  # 640 px, for feeds
     width = models.PositiveIntegerField(default=0)
     height = models.PositiveIntegerField(default=0)
     position = models.PositiveSmallIntegerField(default=0)

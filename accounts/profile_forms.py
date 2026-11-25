@@ -5,7 +5,7 @@ from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
 
 from accounts.models import ProfessorProfile, StudentProfile, User
-from core.images import process_image
+from core.images import avatar_variants
 from universities.models import Faculty
 
 
@@ -50,7 +50,7 @@ class ProfileForm(forms.ModelForm[User]):
 
     def clean_photo(self) -> Any:
         upload = self.cleaned_data.get("photo")
-        self.processed_photo = process_image(upload, square=256) if upload else None
+        self.processed_photo = avatar_variants(upload) if upload else None
         return upload
 
     def clean_display_name(self) -> str:
@@ -62,9 +62,11 @@ class ProfileForm(forms.ModelForm[User]):
     def save(self, commit: bool = True) -> User:
         user = super().save(commit=False)
         if self.processed_photo is not None or self.cleaned_data.get("remove_photo"):
-            if user.avatar:
-                user.avatar.delete(save=False)
-            user.avatar = self.processed_photo or ""
+            for old in (user.avatar, user.avatar_small):
+                if old:
+                    old.delete(save=False)
+            full, small = self.processed_photo or ("", "")
+            user.avatar, user.avatar_small = full, small
         if commit:
             user.save()
         return user

@@ -19,9 +19,7 @@ MAX_PIXELS = 40_000_000  # a 40 MP photo is fine; a decompression bomb is not
 ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
 
 
-def process_image(
-    upload: UploadedFile, *, max_side: int = 1600, square: int | None = None
-) -> ContentFile[bytes]:
+def _decode(upload: UploadedFile) -> Image.Image:
     if upload.size is None or upload.size > MAX_UPLOAD_BYTES:
         raise ValidationError(_("Images can be at most 5 MB."), code="too_large")
     try:
@@ -44,15 +42,36 @@ def process_image(
         rgba = image.convert("RGBA")
         background = Image.new("RGB", rgba.size, (255, 255, 255))
         background.paste(rgba, mask=rgba.getchannel("A"))
-        image = background
-    else:
-        image = image.convert("RGB")
+        return background
+    return image.convert("RGB")
 
+
+def _encode(
+    image: Image.Image, *, max_side: int | None = None, square: int | None = None
+) -> ContentFile[bytes]:
     if square is not None:
         image = ImageOps.fit(image, (square, square), Image.Resampling.LANCZOS)
     else:
-        image.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
-
+        image = image.copy()
+        image.thumbnail((max_side or 1600, max_side or 1600), Image.Resampling.LANCZOS)
     out = io.BytesIO()
     image.save(out, format="WEBP", quality=82, method=4)  # no exif= argument: metadata dropped
     return ContentFile(out.getvalue(), name=f"{uuid.uuid4().hex}.webp")
+
+
+def process_image(
+    upload: UploadedFile, *, max_side: int = 1600, square: int | None = None
+) -> ContentFile[bytes]:
+    return _encode(_decode(upload), max_side=max_side, square=square)
+
+
+def post_image_variants(upload: UploadedFile) -> tuple[ContentFile[bytes], ContentFile[bytes]]:
+    """Full size (1600 px, opened on click) and a 640 px thumbnail for feeds."""
+    image = _decode(upload)
+    return _encode(image, max_side=1600), _encode(image, max_side=640)
+
+
+def avatar_variants(upload: UploadedFile) -> tuple[ContentFile[bytes], ContentFile[bytes]]:
+    """256 px for the profile page, 96 px for lists and the header."""
+    image = _decode(upload)
+    return _encode(image, square=256), _encode(image, square=96)

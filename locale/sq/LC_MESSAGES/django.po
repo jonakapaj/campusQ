@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 18:30+0100\n"
+"POT-Creation-Date: 2026-11-25 18:32+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -1136,6 +1136,10 @@ msgstr "Ta fshish këtë koment?"
 
 msgid "Comment"
 msgstr "Komento"
+
+#, python-format
+msgid "Picture %(n)s of %(total)s"
+msgstr "Foto %(n)s nga %(total)s"
 
 msgid "Likes"
 msgstr "Pëlqime"

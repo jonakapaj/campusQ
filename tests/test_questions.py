@@ -372,3 +372,25 @@ def test_hidden_answers_do_not_count_as_answered(
     html = client.get(reverse("question_list"), {"show": "unanswered"}).content.decode()
 
     assert "Si zgjidhet ky limit?" in html
+
+
+@pytest.mark.django_db
+def test_pictures_on_anonymous_questions_do_not_reveal_the_asker(
+    client: Client, anon_question: Post, asker: User, classmate: User
+) -> None:
+    from core.images import post_image_variants
+    from posts.models import PostImage
+
+    full, thumb = post_image_variants(png())
+    PostImage.objects.create(post=anon_question, image=full, thumbnail=thumb)
+    client.force_login(classmate)
+
+    for url in [
+        reverse("post_detail", args=[anon_question.pk]),
+        reverse("question_list"),
+        reverse("home") + "?tab=university",
+    ]:
+        html = client.get(url).content.decode()
+        assert 'alt="Foto 1 nga 1"' in html, url
+        assert "Drita" not in html, url
+        assert "Sekrete" not in html, url

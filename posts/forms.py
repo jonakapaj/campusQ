@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 
 from accounts.models import User
 from core.forms import MultipleFileField
-from core.images import process_image
+from core.images import post_image_variants
 from posts.models import MAX_IMAGES_PER_POST, Answer, Comment, Post, PostImage
 from universities.models import Course
 
@@ -55,7 +55,7 @@ class PostForm(forms.ModelForm[Post]):
         files: list[Any] = self.cleaned_data.get("images") or []
         if len(files) > MAX_IMAGES_PER_POST:
             raise forms.ValidationError(_("You can add at most 4 pictures."))
-        self.processed_images = [process_image(f) for f in files]
+        self.processed_images = [post_image_variants(f) for f in files]
         return files
 
     def save(self, commit: bool = True) -> Post:
@@ -69,8 +69,8 @@ class PostForm(forms.ModelForm[Post]):
         if commit:
             post.save()
             self.save_m2m()
-            for position, content in enumerate(self.processed_images):
-                PostImage.objects.create(post=post, image=content, position=position)
+            for position, (full, thumb) in enumerate(self.processed_images):
+                PostImage.objects.create(post=post, image=full, thumbnail=thumb, position=position)
         return post
 
 

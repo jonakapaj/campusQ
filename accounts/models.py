@@ -60,6 +60,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     )
     bio = models.TextField(_("bio"), max_length=500, blank=True)
     avatar = models.ImageField(_("photo"), upload_to="avatars/", blank=True)
+    avatar_small = models.ImageField(upload_to="avatars/", blank=True, editable=False)  # 96 px
 
     is_active = models.BooleanField(_("active"), default=True)
     is_staff = models.BooleanField(

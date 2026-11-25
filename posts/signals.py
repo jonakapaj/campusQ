@@ -10,3 +10,5 @@ from posts.models import PostImage
 def delete_image_file(sender: type[PostImage], instance: PostImage, **kwargs: Any) -> None:
     # Runs for cascades too (deleting a post or a whole account removes the files).
     instance.image.delete(save=False)
+    if instance.thumbnail:
+        instance.thumbnail.delete(save=False)

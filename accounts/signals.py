@@ -28,8 +28,9 @@ def link_university(
 
 @receiver(post_delete, sender=User)
 def delete_avatar_file(sender: type[User], instance: User, **kwargs: Any) -> None:
-    if instance.avatar:
-        instance.avatar.delete(save=False)
+    for field in (instance.avatar, instance.avatar_small):
+        if field:
+            field.delete(save=False)
 
 
 @receiver(post_save, sender=User)

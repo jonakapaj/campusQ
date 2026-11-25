@@ -246,3 +246,47 @@ def test_deleting_a_user_deletes_their_avatar(ana: User) -> None:
     ana.delete()
 
     assert not default_storage.exists(name)
+
+
+@pytest.mark.django_db
+def test_posts_get_a_640px_thumbnail_and_feeds_use_it(client: Client, ana: User) -> None:
+    client.force_login(ana)
+    client.post(
+        reverse("post_create"), {"body": "Foto", "images": [jpeg_with_gps(size=(3000, 2000))]}
+    )
+    image = PostImage.objects.get()
+
+    assert max(Image.open(image.thumbnail.open("rb")).size) == 640
+    assert max(Image.open(image.image.open("rb")).size) == 1600
+    html = client.get(reverse("home") + "?tab=university").content.decode()
+    assert f'src="{image.thumbnail.url}"' in html
+    assert 'loading="lazy"' in html
+    assert f'width="{image.width}" height="{image.height}"' in html
+
+
+@pytest.mark.django_db
+def test_thumbnails_follow_the_same_access_rules(client: Client, ana: User) -> None:
+    from core.images import post_image_variants
+
+    full, thumb = post_image_variants(png())
+    image = PostImage.objects.create(
+        post=PostFactory.create(author=ana), image=full, thumbnail=thumb
+    )
+    client.force_login(UserFactory.create(university=UniversityFactory.create()))
+
+    assert client.get(image.thumbnail.url).status_code == 404
+
+
+@pytest.mark.django_db
+def test_small_avatar_is_made_served_and_deleted(client: Client, ana: User) -> None:
+    client.force_login(ana)
+    client.post(reverse("profile_edit"), {"display_name": "Ana", "photo": png()})
+    ana.refresh_from_db()
+    small = ana.avatar_small.name
+
+    assert Image.open(ana.avatar_small.open("rb")).size == (96, 96)
+    assert client.get(ana.avatar_small.url).status_code == 200
+    assert ana.avatar_small.url in client.get(reverse("home")).content.decode()  # header
+
+    client.post(reverse("profile_edit"), {"display_name": "Ana", "remove_photo": "on"})
+    assert not default_storage.exists(small)
