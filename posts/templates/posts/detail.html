@@ -31,7 +31,7 @@
         <section class="card mt-4" aria-labelledby="comments-title">
           <h2 id="comments-title" class="font-semibold">{% translate "Comments" %}</h2>
           <ul id="comments" class="mt-3 space-y-3">
-            {% for comment in comments %}{% include "posts/_comment.html" %}{% endfor %}
+            {% for comment in comments %}{% include "posts/_comment.html" %}{% empty %}<li class="text-sm muted" id="no-comments">{% translate "No comments yet. Say something!" %}</li>{% endfor %}
           </ul>
           {% include "posts/_comment_form.html" %}
         </section>
@@ -39,7 +39,7 @@
         <section class="mt-6" aria-labelledby="answers-title">
           <h2 id="answers-title" class="text-lg font-semibold">{% blocktranslate count counter=answers|length %}{{ counter }} answer{% plural %}{{ counter }} answers{% endblocktranslate %}</h2>
           <ol class="mt-3 space-y-3">
-            {% for answer in answers %}{% include "posts/_answer.html" %}{% endfor %}
+            {% for answer in answers %}{% include "posts/_answer.html" %}{% empty %}<li class="card text-sm muted">{% translate "No answers yet. If you know, help out below." %}</li>{% endfor %}
           </ol>
           <form method="post" action="{% url 'answer_create' post.pk %}" class="card form mt-4 space-y-3" novalidate>
             {% csrf_token %}

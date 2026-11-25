@@ -16,7 +16,7 @@
           </div>
         </li>
       {% empty %}
-        <li class="text-sm muted">{% translate "Nobody yet." %}</li>
+        <li>{% translate "Nobody yet." as text %}{% include "core/_empty.html" with icon="👥" text=text %}</li>
       {% endfor %}
     </ul>
     {% if kind == "following" %}

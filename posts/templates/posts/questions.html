@@ -14,7 +14,7 @@
       <a href="?show=unsolved" class="tab" {% if show == 'unsolved' %}aria-current="page"{% endif %}>{{ l_unsolved }}</a>
     </nav>
     <div>
-      {% for post in items %}<div class="mt-4">{% include "posts/_card.html" %}</div>{% empty %}<p class="card mt-4 text-center text-sm muted">{% translate "No questions here yet." %}</p>{% endfor %}
+      {% for post in items %}<div class="mt-4">{% include "posts/_card.html" %}</div>{% empty %}{% translate "No questions here yet. Ask the first one: someone in your course probably wonders too." as text %}{% translate "Ask a question" as label %}{% url 'question_create' as ask_url %}{% include "core/_empty.html" with icon="💬" text=text action_url=ask_url action_label=label %}{% endfor %}
       {% include "core/_load_more.html" %}
     </div>
   </div>

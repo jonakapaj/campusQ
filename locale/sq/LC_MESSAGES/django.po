@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:19+0100\n"
+"POT-Creation-Date: 2026-11-25 20:31+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -507,15 +507,15 @@ msgstr "Bëj një pyetje"
 msgid "New post"
 msgstr "Postim i ri"
 
-msgid "Nothing here yet. Follow courses and classmates to fill this feed."
+msgid "No posts yet. Follow a course or a classmate to fill your feed."
 msgstr ""
-"Ende asgjë këtu. Ndiq lëndë dhe shokë kursi për ta mbushur këtë rrjedhë."
+"Ende pa postime. Ndiq një lëndë ose një shok kursi për ta mbushur rrjedhën."
 
 msgid "Find courses"
 msgstr "Gjej lëndë"
 
-msgid "No posts yet. Be the first!"
-msgstr "Ende nuk ka postime. Bëhu i pari!"
+msgid "No posts at your university yet. Be the first!"
+msgstr "Ende pa postime në universitetin tënd. Bëhu i pari!"
 
 #, python-format
 msgid "Hello, %(name)s!"
@@ -702,8 +702,8 @@ msgid "Posts and questions"
 msgstr "Postime dhe pyetje"
 
 #, python-format
-msgid "Nothing found for \"%(q)s\"."
-msgstr "Nuk u gjet asgjë për \"%(q)s\"."
+msgid "Nothing found for \"%(q)s\". Try other words, or without ë and ç."
+msgstr "Nuk u gjet asgjë për \"%(q)s\". Provo fjalë të tjera, ose pa ë dhe ç."
 
 msgid "Events"
 msgstr "Ngjarjet"
@@ -787,8 +787,9 @@ msgstr "Publiko"
 msgid "Talks, workshops and meetups at your university."
 msgstr "Leksione, punëtori dhe takime në universitetin tënd."
 
-msgid "No upcoming events."
-msgstr "Nuk ka ngjarje të ardhshme."
+msgid "No upcoming events. Organizing a talk or a meetup? Add it here."
+msgstr ""
+"Nuk ka ngjarje të ardhshme. Po organizon një leksion ose takim? Shtoje këtu."
 
 msgid "Deleted."
 msgstr "U fshi."
@@ -962,8 +963,12 @@ msgstr "<strong>%(name)s</strong> filloi të të ndjekë"
 msgid "The asker accepted your answer"
 msgstr "Pyetësi e pranoi përgjigjen tënde"
 
-msgid "No notifications yet."
-msgstr "Ende nuk ka njoftime."
+msgid ""
+"No notifications yet. You'll hear here when someone answers, comments or "
+"follows you."
+msgstr ""
+"Ende pa njoftime. Këtu do ta mësosh kur dikush të përgjigjet, komenton ose "
+"të ndjek."
 
 msgid "Mark all as read"
 msgstr "Shëno të gjitha si të lexuara"
@@ -1174,6 +1179,12 @@ msgstr "Ta fshish këtë postim?"
 msgid "Comments"
 msgstr "Komentet"
 
+msgid "No comments yet. Say something!"
+msgstr "Ende pa komente. Thuaj diçka!"
+
+msgid "No answers yet. If you know, help out below."
+msgstr "Ende pa përgjigje. Nëse e di, ndihmo më poshtë."
+
 msgid "Post your answer"
 msgstr "Publiko përgjigjen"
 
@@ -1192,8 +1203,12 @@ msgstr "Pa përgjigje"
 msgid "Not solved"
 msgstr "Pa zgjidhje"
 
-msgid "No questions here yet."
-msgstr "Ende nuk ka pyetje këtu."
+msgid ""
+"No questions here yet. Ask the first one: someone in your course probably "
+"wonders too."
+msgstr ""
+"Ende pa pyetje këtu. Bëj të parën: ndoshta dikush në kursin tënd pyet të "
+"njëjtën gjë."
 
 msgid "Only members of a university can post."
 msgstr "Vetëm anëtarët e një universiteti mund të postojnë."
@@ -1545,6 +1560,9 @@ msgstr "lëndët"
 
 msgid "The faculty must belong to the course's university."
 msgstr "Fakulteti duhet t'i përkasë universitetit të lëndës."
+
+msgid "No posts in this course yet. Share notes or ask something."
+msgstr "Ende pa postime në këtë lëndë. Ndaj shënime ose pyet diçka."
 
 #, python-format
 msgid "Posts in this course are visible only to members of %(university)s."

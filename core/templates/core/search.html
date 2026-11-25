@@ -25,7 +25,7 @@
       {% endif %}
       <h2 class="mt-8 text-lg font-semibold">{% translate "Posts and questions" %}</h2>
       <div class="mt-3 space-y-4">
-        {% for post in posts %}{% include "posts/_card.html" %}{% empty %}<p class="card text-sm muted">{% blocktranslate %}Nothing found for "{{ q }}".{% endblocktranslate %}</p>{% endfor %}
+        {% for post in posts %}{% include "posts/_card.html" %}{% empty %}{% blocktranslate asvar text %}Nothing found for "{{ q }}". Try other words, or without ë and ç.{% endblocktranslate %}{% include "core/_empty.html" with icon="🔍" text=text %}{% endfor %}
       </div>
     {% endif %}
   </div>

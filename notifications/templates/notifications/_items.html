@@ -22,7 +22,7 @@
           </a>
         </li>
       {% empty %}
-        <li class="card text-sm muted">{% translate "No notifications yet." %}</li>
+        <li>{% translate "No notifications yet. You'll hear here when someone answers, comments or follows you." as text %}{% translate "Ask a question" as label %}{% url 'question_create' as ask_url %}{% include "core/_empty.html" with icon="🔔" text=text action_url=ask_url action_label=label action_class="btn-secondary" %}</li>
       {% endfor %}
 {% if more_url %}
 <li class="load-more text-center"><a href="{{ more_url }}" hx-get="{{ more_url }}" hx-target="closest .load-more" hx-swap="outerHTML" class="btn-secondary">{% translate "Load more" %}</a></li>

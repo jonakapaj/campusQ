@@ -19,14 +19,16 @@
 
       <div class="feed">
         {% for post in items %}<div class="mt-4">{% include "posts/_card.html" %}</div>{% empty %}
-          <div class="card mt-4 text-center text-sm muted">
-            {% if tab == "following" %}
-              {% translate "Nothing here yet. Follow courses and classmates to fill this feed." %}
-              <a href="{% if user.university %}{% url 'university_detail' user.university.pk %}{% else %}{% url 'university_list' %}{% endif %}" class="link">{% translate "Find courses" %}</a>
-            {% else %}
-              {% translate "No posts yet. Be the first!" %}
-            {% endif %}
-          </div>
+          {% if tab == "following" %}
+            {% translate "No posts yet. Follow a course or a classmate to fill your feed." as text %}
+            {% translate "Find courses" as label %}
+            {% if user.university %}{% url 'university_detail' user.university.pk as find_url %}{% else %}{% url 'university_list' as find_url %}{% endif %}
+            {% include "core/_empty.html" with icon="🧭" text=text action_url=find_url action_label=label %}
+          {% else %}
+            {% translate "No posts at your university yet. Be the first!" as text %}
+            {% translate "New post" as label %}{% url 'post_create' as new_url %}
+            {% include "core/_empty.html" with icon="📝" text=text action_url=new_url action_label=label %}
+          {% endif %}
         {% endfor %}
         {% include "core/_load_more.html" %}
       </div>

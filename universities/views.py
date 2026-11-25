@@ -1,6 +1,7 @@
 from django.db.models import Count, Prefetch
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
+from django.urls import reverse
 
 from accounts.models import User
 from core.auth import AuthedRequest, verified_required
@@ -70,5 +71,6 @@ def course_detail(request: AuthedRequest, pk: int) -> HttpResponse:
         "professors": professors,
         "posts": posts,
         "is_member": request.user.university_id == course.university_id,
+        "new_post_url": f"{reverse('post_create')}?course={course.pk}",
     }
     return render(request, "universities/course.html", context)
