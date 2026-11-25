@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:20+0100\n"
+"POT-Creation-Date: 2026-11-25 01:23+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -359,6 +359,9 @@ msgstr "Ky imazh është shumë i madh."
 msgid "This file is not a valid image."
 msgstr "Ky skedar nuk është imazh i vlefshëm."
 
+msgid "Reports"
+msgstr "Raportimet"
+
 msgid "An admin verified this professor."
 msgstr "Një administrator e ka verifikuar këtë pedagog."
 
@@ -454,6 +457,128 @@ msgstr ""
 "Pedagogët verifikohen nga një administrator dhe përgjigjet e tyre kanë një "
 "shenjë dalluese."
 
+msgid "Moderation"
+msgstr "Moderimi"
+
+msgid "What's wrong?"
+msgstr "Çfarë nuk shkon?"
+
+msgid "Anything else we should know? (optional)"
+msgstr "Diçka tjetër që duhet ta dimë? (opsionale)"
+
+msgid "Spam or advertising"
+msgstr "Spam ose reklamë"
+
+msgid "Harassment or bullying"
+msgstr "Ngacmim ose bullizëm"
+
+msgid "Inappropriate or offensive"
+msgstr "I papërshtatshëm ose fyes"
+
+msgid "Shares someone's private information"
+msgstr "Ndan të dhëna private të dikujt"
+
+msgid "Cheating (e.g. exam answers during an exam)"
+msgstr "Kopjim (p.sh. përgjigje provimi gjatë provimit)"
+
+msgid "Something else"
+msgstr "Diçka tjetër"
+
+msgctxt "report status"
+msgid "Open"
+msgstr "E hapur"
+
+msgid "Content hidden"
+msgstr "Përmbajtja u fsheh"
+
+msgid "Author suspended"
+msgstr "Autori u pezullua"
+
+msgid "Dismissed"
+msgstr "Hedhur poshtë"
+
+msgid "reason"
+msgstr "arsyeja"
+
+msgid "details (optional)"
+msgstr "detaje (opsionale)"
+
+msgid "report"
+msgstr "raportim"
+
+msgid "reports"
+msgstr "raportime"
+
+msgid "Post"
+msgstr "Postim"
+
+msgctxt "noun"
+msgid "Comment"
+msgstr "Koment"
+
+msgid "Answer"
+msgstr "Përgjigje"
+
+msgid "by"
+msgstr "nga"
+
+msgid "Anonymous to students"
+msgstr "Anonim për studentët"
+
+msgid "Details"
+msgstr "Detaje"
+
+msgid "Open"
+msgstr "Hap"
+
+msgid "Hide content"
+msgstr "Fshih përmbajtjen"
+
+msgid "Suspend this user? They will not be able to sign in."
+msgstr "Ta pezullosh këtë përdorues? Nuk do të mund të hyjë më."
+
+msgid "Suspend author"
+msgstr "Pezullo autorin"
+
+msgid "Dismiss"
+msgstr "Hidh poshtë"
+
+msgid "No open reports."
+msgstr "Nuk ka raportime të hapura."
+
+msgid "Recently handled"
+msgstr "Trajtuar së fundi"
+
+msgid "Report"
+msgstr "Raporto"
+
+msgid ""
+"Only CampusQ admins see reports. The author is not told who reported them."
+msgstr ""
+"Raportimet i shohin vetëm administratorët e CampusQ. Autorit nuk i tregohet "
+"kush e raportoi."
+
+msgid "Send report"
+msgstr "Dërgo raportimin"
+
+msgid "You already reported this. An admin will look at it."
+msgstr "E ke raportuar tashmë. Një administrator do ta shohë."
+
+msgid "Thanks. An admin will review your report."
+msgstr "Faleminderit. Një administrator do ta shqyrtojë raportimin."
+
+msgid "The content is now hidden."
+msgstr "Përmbajtja tani është e fshehur."
+
+msgid "Admins can't be suspended here."
+msgstr "Administratorët nuk mund të pezullohen këtu."
+
+msgid "The author is suspended and the content hidden."
+msgstr "Autori u pezullua dhe përmbajtja u fsheh."
+
+msgid "Report dismissed."
+msgstr "Raportimi u hodh poshtë."
+
 msgid "Posts"
 msgstr "Postimet"
 
@@ -490,9 +615,6 @@ msgstr "Shkruaj një koment"
 msgid "Your question"
 msgstr "Pyetja jote"
 
-msgid "Details"
-msgstr "Detaje"
-
 msgid "Ask anonymously"
 msgstr "Pyet në mënyrë anonime"
 
@@ -514,9 +636,6 @@ msgstr "Shkruaj pyetjen."
 
 msgid "Your answer"
 msgstr "Përgjigjja jote"
-
-msgid "Post"
-msgstr "Postim"
 
 msgid "Question"
 msgstr "Pyetje"
@@ -643,9 +762,6 @@ msgstr "Pëlqe"
 
 msgid "Anonymous to other students"
 msgstr "Anonim për studentët e tjerë"
-
-msgid "Anonymous to students"
-msgstr "Anonim për studentët"
 
 msgid "Anonymous student"
 msgstr "Student anonim"

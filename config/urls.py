@@ -11,6 +11,7 @@ urlpatterns = [
     path("", include("universities.urls")),
     path("", include("social.urls")),
     path("", include("posts.urls")),
+    path("", include("moderation.urls")),
     path("i18n/", include("django.conf.urls.i18n")),
     path("admin/", admin.site.urls),
     path("media/<path:path>", media.media, name="media"),
