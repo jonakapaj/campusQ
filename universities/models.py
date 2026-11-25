@@ -1,7 +1,6 @@
 import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
@@ -143,14 +142,6 @@ class Course(models.Model):
     name = models.CharField(_("name"), max_length=200)
     code = models.CharField(_("code"), max_length=30, blank=True, help_text=_("e.g. INF201"))
     description = models.TextField(_("description"), max_length=2000, blank=True)
-    # Verified professors only; the admin form enforces it and endorsements re-check it.
-    professors = models.ManyToManyField(
-        settings.AUTH_USER_MODEL,
-        blank=True,
-        related_name="taught_courses",
-        verbose_name=_("professors"),
-        limit_choices_to={"role": "PROFESSOR", "professor_status": "VERIFIED"},
-    )
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
 
     class Meta:

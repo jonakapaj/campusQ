@@ -47,21 +47,9 @@ class User(AbstractBaseUser, PermissionsMixin):
         PROFESSOR = "PROFESSOR", _("Professor")
         ADMIN = "ADMIN", _("Admin")
 
-    class ProfessorStatus(models.TextChoices):
-        NONE = "NONE", _("None")
-        PENDING = "PENDING", _("Pending")
-        VERIFIED = "VERIFIED", _("Verified")
-        REJECTED = "REJECTED", _("Rejected")
-
     email = models.EmailField(_("email address"), unique=True)
     display_name = models.CharField(_("display name"), max_length=60)
     role = models.CharField(_("role"), max_length=10, choices=Role.choices, default=Role.STUDENT)
-    professor_status = models.CharField(
-        _("professor status"),
-        max_length=10,
-        choices=ProfessorStatus.choices,
-        default=ProfessorStatus.NONE,
-    )
     university = models.ForeignKey(
         University,
         on_delete=models.PROTECT,  # deleting a university must never delete its members
@@ -69,22 +57,6 @@ class User(AbstractBaseUser, PermissionsMixin):
         blank=True,
         related_name="members",
         verbose_name=_("university"),
-    )
-    # Profile. Faculty must belong to the user's university (enforced in ProfileForm).
-    faculty = models.ForeignKey(
-        Faculty,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name="members",
-        verbose_name=_("faculty"),
-    )
-    field_of_study = models.CharField(_("field of study"), max_length=100, blank=True)
-    year = models.PositiveSmallIntegerField(
-        _("year of study"),
-        null=True,
-        blank=True,
-        validators=[MinValueValidator(1), MaxValueValidator(MAX_STUDY_YEAR)],
     )
     bio = models.TextField(_("bio"), max_length=500, blank=True)
     avatar = models.ImageField(_("photo"), upload_to="avatars/", blank=True)
@@ -107,15 +79,6 @@ class User(AbstractBaseUser, PermissionsMixin):
         verbose_name = _("user")
         verbose_name_plural = _("users")
         constraints: ClassVar = [
-            # Only professors can be verified professors, whatever code path sets the fields.
-            models.CheckConstraint(
-                condition=~Q(professor_status="VERIFIED") | Q(role="PROFESSOR"),
-                name="verified_professor_has_professor_role",
-            ),
-            models.CheckConstraint(
-                condition=Q(year__isnull=True) | Q(year__gte=1, year__lte=MAX_STUDY_YEAR),
-                name="user_year_in_range",
-            ),
             models.CheckConstraint(
                 condition=Q(role__in=["STUDENT", "PROFESSOR", "ADMIN"]), name="user_role_is_valid"
             ),

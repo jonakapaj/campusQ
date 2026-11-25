@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 18:20+0100\n"
+"POT-Creation-Date: 2026-11-25 18:24+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -146,15 +146,6 @@ msgstr "Pedagog"
 msgid "Admin"
 msgstr "Administrator"
 
-msgid "None"
-msgstr "Asnjë"
-
-msgid "Pending"
-msgstr "Në pritje"
-
-msgid "Rejected"
-msgstr "I refuzuar"
-
 msgid "email address"
 msgstr "adresa e emailit"
 
@@ -164,20 +155,8 @@ msgstr "emri që shfaqet"
 msgid "role"
 msgstr "roli"
 
-msgid "professor status"
-msgstr "statusi i pedagogut"
-
 msgid "university"
 msgstr "universiteti"
-
-msgid "faculty"
-msgstr "fakulteti"
-
-msgid "field of study"
-msgstr "fusha e studimit"
-
-msgid "year of study"
-msgstr "viti i studimeve"
 
 msgid "bio"
 msgstr "biografia"
@@ -203,8 +182,14 @@ msgstr "përdorues"
 msgid "users"
 msgstr "përdoruesit"
 
+msgid "Pending"
+msgstr "Në pritje"
+
 msgid "Approved"
 msgstr "Miratuar"
+
+msgid "Rejected"
+msgstr "I refuzuar"
 
 msgid "title and department"
 msgstr "titulli dhe departamenti"
@@ -221,8 +206,14 @@ msgstr "kërkesë pedagogu"
 msgid "professor requests"
 msgstr "kërkesa pedagogësh"
 
+msgid "faculty"
+msgstr "fakulteti"
+
 msgid "study program"
 msgstr "programi i studimit"
+
+msgid "year of study"
+msgstr "viti i studimeve"
 
 msgid "my courses"
 msgstr "lëndët e mia"
@@ -1538,9 +1529,6 @@ msgstr "kodi"
 
 msgid "e.g. INF201"
 msgstr "p.sh. INF201"
-
-msgid "professors"
-msgstr "pedagogët"
 
 msgid "courses"
 msgstr "lëndët"

@@ -87,5 +87,3 @@ class CourseAdmin(admin.ModelAdmin[Course]):
     list_select_related = ("university", "faculty")
     search_fields = ("name", "code", "university__name", "university__short_name")
     autocomplete_fields = ("university", "faculty")
-    # Who teaches a course is set on the ProfessorProfile (or when approving a request).
-    exclude = ("professors",)
