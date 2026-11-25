@@ -1,8 +1,8 @@
 {% load badges i18n %}
       {% for n in items %}
         <li>
-          <a href="{% if n.post %}{% url 'post_detail' n.post.pk %}{% if n.answer_id %}#answer-{{ n.answer_id }}{% elif n.comment_id %}#comment-{{ n.comment_id }}{% endif %}{% elif n.actor %}{% url 'profile' n.actor.pk %}{% else %}#{% endif %}" class="card flex items-start gap-3 py-3 hover:border-brand-500 {% if not n.is_read %}border-brand-500/60 bg-brand-50/40 dark:bg-brand-500/5{% endif %}">
-            {% if n.actor %}{% include "core/_avatar.html" with person=n.actor size="size-9 text-sm" %}{% else %}<span class="grid size-9 shrink-0 place-items-center rounded-full bg-stone-200 text-sm font-semibold dark:bg-stone-800" aria-hidden="true">?</span>{% endif %}
+          <a href="{% if n.post %}{% url 'post_detail' n.post.pk %}{% if n.answer_id %}#answer-{{ n.answer_id }}{% elif n.comment_id %}#comment-{{ n.comment_id }}{% endif %}{% elif n.actor %}{% url 'profile' n.actor.pk %}{% else %}#{% endif %}" class="card flex items-start gap-3 py-3 hover:border-brand-500 {% if not n.is_read %}ring-2 ring-brand-500/40{% endif %}">
+            {% if n.actor %}{% include "core/_avatar.html" with person=n.actor size="size-9 text-sm" %}{% else %}{% include "core/_avatar_anon.html" with size="size-9 text-sm" %}{% endif %}
             <div class="min-w-0 text-sm">
               <p>
                 {% if n.actor %}{% with name=n.actor.display_name %}

@@ -80,6 +80,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "notifications.context_processors.unread",
                 "core.context_processors.flags",
+                "core.context_processors.nav",
             ],
         },
     },

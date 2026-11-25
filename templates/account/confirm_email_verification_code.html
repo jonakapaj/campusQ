@@ -7,7 +7,7 @@ session, so it must be entered in the same browser that signed up.
 {% block page_title %}{% translate "Check your email" %}{% endblock %}
 {% block heading %}{% translate "Check your email" %}{% endblock %}
 {% block card %}
-  <p class="mt-4 text-sm leading-6 text-stone-600 dark:text-stone-400">{% blocktranslate %}We sent a code to <strong>{{ email }}</strong>. Enter it below to confirm your university email. It expires in 15 minutes. If you can't find it, check your spam folder.{% endblocktranslate %}</p>
+  <p class="mt-4 text-sm leading-6 text-ink-muted">{% blocktranslate %}We sent a code to <strong>{{ email }}</strong>. Enter it below to confirm your university email. It expires in 15 minutes. If you can't find it, check your spam folder.{% endblocktranslate %}</p>
   <form method="post" action="{% url 'account_email_verification_sent' %}" class="form mt-6 space-y-5" novalidate>
     {% csrf_token %}
     {% include "account/_fields.html" with form=verify_form %}

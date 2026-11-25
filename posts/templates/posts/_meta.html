@@ -4,18 +4,18 @@
   {% if author %}
     {% include "core/_avatar.html" with person=author size="size-9 text-sm" %}
   {% else %}
-    <span class="grid size-9 shrink-0 place-items-center rounded-full bg-stone-200 text-sm font-semibold text-stone-600 dark:bg-stone-800 dark:text-stone-300" aria-hidden="true">?</span>
+    {% include "core/_avatar_anon.html" with size="size-9 text-sm" %}
   {% endif %}
   <div class="min-w-0 text-sm">
     {% if author %}
       <a href="{% url 'profile' author.pk %}" class="font-medium hover:underline">{{ author.display_name }}</a>
       {% user_badge author %}
-      {% if post.is_anonymous %}<span class="badge bg-stone-100 text-stone-700 ring-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:ring-stone-700">{% if author.pk == user.pk %}{% translate "Anonymous to other students" %}{% else %}{% translate "Anonymous to students" %}{% endif %}</span>{% endif %}
+      {% if post.is_anonymous %}<span class="badge-neutral">{% if author.pk == user.pk %}{% translate "Anonymous to other students" %}{% else %}{% translate "Anonymous to students" %}{% endif %}</span>{% endif %}
     {% else %}
       <span class="font-medium">{% translate "Anonymous student" %}</span>
     {% endif %}
     <p class="text-xs muted">
-      {% if post.is_question %}<span class="font-medium text-brand-700 dark:text-brand-100">{% translate "Question" %}</span> · {% endif %}
+      {% if post.is_question %}<span class="font-medium text-accent">{% translate "Question" %}</span> · {% endif %}
       <a href="{% url 'post_detail' post.pk %}" class="hover:underline"><time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|timesince }}</time></a>
       {% if post.course %} · <a href="{% url 'course_detail' post.course.pk %}" class="hover:underline">{{ post.course.name }}</a>{% endif %}
       {% if post.was_edited %} · {% translate "edited" %}{% endif %}

@@ -4,7 +4,7 @@
 {% block content %}
   <div class="mx-auto max-w-2xl">
     <article class="card">
-      {% if event.association %}<p class="text-sm font-medium text-brand-700 dark:text-brand-100">{{ event.association }}</p>{% endif %}
+      {% if event.association %}<p class="text-sm font-medium text-accent">{{ event.association }}</p>{% endif %}
       <h1 class="mt-1 text-2xl font-bold tracking-tight">{{ event.title }}</h1>
       <dl class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
         <div><dt class="muted">{% translate "When" %}</dt><dd class="font-medium">{{ event.starts_at|date:"l j F Y, H:i" }}{% if event.ends_at %} – {{ event.ends_at|date:"H:i" }}{% endif %}</dd></div>
@@ -15,7 +15,7 @@
       <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
         {% include "events/_going.html" %}
         {% if event.organizer_id == user.pk or user.is_platform_admin %}
-          <form method="post" action="{% url 'event_delete' event.pk %}" data-confirm="{% translate 'Delete this event?' %}">{% csrf_token %}<button type="submit" class="text-sm text-red-600 hover:underline">{% translate "Delete" %}</button></form>
+          <form method="post" action="{% url 'event_delete' event.pk %}" data-confirm="{% translate 'Delete this event?' %}">{% csrf_token %}<button type="submit" class="action-danger">{% translate "Delete" %}</button></form>
         {% endif %}
       </div>
     </article>

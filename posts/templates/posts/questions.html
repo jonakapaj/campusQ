@@ -7,11 +7,11 @@
       <h1 class="text-2xl font-bold tracking-tight">{% translate "Questions" %}</h1>
       {% if user.university %}<a href="{% url 'question_create' %}" class="btn-primary">{% translate "Ask a question" %}</a>{% endif %}
     </div>
-    <nav class="mt-4 flex gap-1 rounded-lg bg-stone-100 p-1 text-sm dark:bg-stone-800" aria-label="{% translate 'Filter' %}">
+    <nav class="mt-4 tabs" aria-label="{% translate 'Filter' %}">
       {% translate "All" as l_all %}{% translate "Unanswered" as l_unanswered %}{% translate "Not solved" as l_unsolved %}
-      <a href="?show=all" class="rounded-md px-3 py-1.5 font-medium {% if show == 'all' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}">{{ l_all }}</a>
-      <a href="?show=unanswered" class="rounded-md px-3 py-1.5 font-medium {% if show == 'unanswered' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}">{{ l_unanswered }}</a>
-      <a href="?show=unsolved" class="rounded-md px-3 py-1.5 font-medium {% if show == 'unsolved' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}">{{ l_unsolved }}</a>
+      <a href="?show=all" class="tab" {% if show == 'all' %}aria-current="page"{% endif %}>{{ l_all }}</a>
+      <a href="?show=unanswered" class="tab" {% if show == 'unanswered' %}aria-current="page"{% endif %}>{{ l_unanswered }}</a>
+      <a href="?show=unsolved" class="tab" {% if show == 'unsolved' %}aria-current="page"{% endif %}>{{ l_unsolved }}</a>
     </nav>
     <div>
       {% for post in items %}<div class="mt-4">{% include "posts/_card.html" %}</div>{% empty %}<p class="card mt-4 text-center text-sm muted">{% translate "No questions here yet." %}</p>{% endfor %}

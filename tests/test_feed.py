@@ -91,7 +91,8 @@ def test_without_follows_the_feed_defaults_to_university(
     html = feed(client)
 
     assert "Lajm" in html
-    assert 'href="?tab=university" class="rounded-md px-3 py-1.5 font-medium bg-white' in html
+    assert 'href="?tab=university" class="tab" aria-current="page"' in html
+    assert 'href="?tab=following" class="tab" >' in html  # not the current tab
 
 
 @pytest.mark.django_db

@@ -1,6 +1,6 @@
 {% load i18n %}{% if similar %}
-<div class="rounded-lg bg-amber-50 px-4 py-3 text-sm ring-1 ring-amber-200 dark:bg-amber-500/10 dark:ring-amber-500/20">
-  <p class="font-medium text-amber-800 dark:text-amber-200">{% translate "Similar questions already asked:" %}</p>
+<div class="alert-warn">
+  <p class="font-medium">{% translate "Similar questions already asked:" %}</p>
   <ul class="mt-2 space-y-1">
     {% for q in similar %}<li><a href="{% url 'post_detail' q.pk %}" class="link" target="_blank" rel="noopener">{{ q.title }}</a></li>{% endfor %}
   </ul>

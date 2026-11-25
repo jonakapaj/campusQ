@@ -6,7 +6,7 @@
     <a href="{{ img.image.url }}" target="_blank" rel="noopener">
       <img src="{% if img.thumbnail %}{{ img.thumbnail.url }}{% else %}{{ img.image.url }}{% endif %}"{% if img.thumbnail %} srcset="{{ img.thumbnail.url }} 640w, {{ img.image.url }} {{ img.width }}w" sizes="(min-width: 768px) 640px, 100vw"{% endif %}
            alt="{% blocktranslate with n=forloop.counter total=images|length %}Picture {{ n }} of {{ total }}{% endblocktranslate %}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async"
-           class="max-h-96 w-full rounded-lg border border-stone-200 object-cover dark:border-stone-800">
+           class="max-h-96 w-full rounded-lg border border-line object-cover">
     </a>
   {% endfor %}
 </div>

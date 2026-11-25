@@ -11,12 +11,12 @@
             <a href="{% url 'post_edit' post.pk %}" class="btn-secondary">{% translate "Edit" %}</a>
           {% endif %}
           {% if post.author_id != user.pk %}
-            <a href="{% url 'report' 'post' post.pk %}" class="text-sm muted hover:text-red-600">{% translate "Report" %}</a>
+            <a href="{% url 'report' 'post' post.pk %}" class="action-danger">{% translate "Report" %}</a>
           {% endif %}
           {% if post.author_id == user.pk or user.is_platform_admin %}
             <form method="post" action="{% url 'post_delete' post.pk %}" data-confirm="{% translate 'Delete this post?' %}">
               {% csrf_token %}
-              <button type="submit" class="btn-secondary text-red-600">{% translate "Delete" %}</button>
+              <button type="submit" class="action-danger">{% translate "Delete" %}</button>
             </form>
           {% endif %}
         </div>
