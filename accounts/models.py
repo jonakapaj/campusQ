@@ -156,3 +156,38 @@ class User(AbstractBaseUser, PermissionsMixin):
 def user_display(user: User) -> str:
     """How allauth names a user in messages (ACCOUNT_USER_DISPLAY)."""
     return user.get_full_name()
+
+
+class ProfessorRequest(models.Model):
+    """A student's claim to be a professor, reviewed by a platform admin."""
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING", _("Pending")
+        APPROVED = "APPROVED", _("Approved")
+        REJECTED = "REJECTED", _("Rejected")
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="professor_requests")
+    title = models.CharField(_("title and department"), max_length=200)
+    message = models.TextField(_("message"), max_length=2000)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    reviewed_by = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    review_note = models.CharField(_("note to the user"), max_length=500, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("created_at",)
+        verbose_name = _("professor request")
+        verbose_name_plural = _("professor requests")
+        constraints: ClassVar = [
+            models.UniqueConstraint(
+                fields=("user",),
+                condition=Q(status="PENDING"),
+                name="one_pending_professor_request",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} ({self.status})"

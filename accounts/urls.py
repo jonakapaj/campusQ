@@ -1,8 +1,11 @@
 from django.urls import path
 
-from accounts import views
+from accounts import professor_views, views
 
 urlpatterns = [
     path("u/<int:pk>/", views.profile, name="profile"),
     path("settings/profile/", views.profile_edit, name="profile_edit"),
+    path("settings/professor/", professor_views.professor_request, name="professor_request"),
+    path("review/professors/", professor_views.review_list, name="review_professors"),
+    path("review/professors/<int:pk>/", professor_views.review_decide, name="review_decide"),
 ]

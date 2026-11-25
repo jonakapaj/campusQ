@@ -1,10 +1,11 @@
 """Access guards shared by every app."""
 
 from collections.abc import Callable
+from functools import wraps
 from typing import TYPE_CHECKING, Concatenate, cast
 
 from allauth.account.decorators import verified_email_required
-from django.http import HttpRequest
+from django.http import Http404, HttpRequest
 from django.http.response import HttpResponseBase
 
 if TYPE_CHECKING:
@@ -28,3 +29,17 @@ def verified_required[**P](
     return cast(
         "Callable[Concatenate[HttpRequest, P], HttpResponseBase]", verified_email_required(view)
     )
+
+
+def admin_required[**P](
+    view: Callable[Concatenate[AuthedRequest, P], HttpResponseBase],
+) -> Callable[Concatenate[HttpRequest, P], HttpResponseBase]:
+    """Platform admins only. Everyone else gets a 404, so the page isn't advertised."""
+
+    @wraps(view)
+    def wrapper(request: AuthedRequest, /, *args: P.args, **kwargs: P.kwargs) -> HttpResponseBase:
+        if not request.user.is_platform_admin:
+            raise Http404
+        return view(request, *args, **kwargs)
+
+    return verified_required(wrapper)

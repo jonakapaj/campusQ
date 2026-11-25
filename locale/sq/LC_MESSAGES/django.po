@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:16+0100\n"
+"POT-Creation-Date: 2026-11-25 01:19+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -182,6 +182,72 @@ msgstr "përdorues"
 msgid "users"
 msgstr "përdoruesit"
 
+msgid "Approved"
+msgstr "Miratuar"
+
+msgid "title and department"
+msgstr "titulli dhe departamenti"
+
+msgid "message"
+msgstr "mesazhi"
+
+msgid "note to the user"
+msgstr "shënim për përdoruesin"
+
+msgid "professor request"
+msgstr "kërkesë pedagogu"
+
+msgid "professor requests"
+msgstr "kërkesa pedagogësh"
+
+msgid "Title and department"
+msgstr "Titulli dhe departamenti"
+
+msgid "How can we verify you?"
+msgstr "Si mund të të verifikojmë?"
+
+msgid "e.g. Lecturer, Department of Informatics"
+msgstr "p.sh. Lektor, Departamenti i Informatikës"
+
+msgid ""
+"The courses you teach, and a link to a staff page listing you if there is "
+"one."
+msgstr ""
+"Lëndët që jep dhe, nëse ka, një lidhje te faqja e stafit ku je i listuar."
+
+msgid "Courses they teach"
+msgstr "Lëndët që jep"
+
+msgid "Note to the user (when rejecting)"
+msgstr "Shënim për përdoruesin (kur refuzon)"
+
+msgid "Thanks! An admin will review your request."
+msgstr "Faleminderit! Një administrator do ta shqyrtojë kërkesën tënde."
+
+msgid "Approved."
+msgstr "U miratua."
+
+msgid "Rejected."
+msgstr "U refuzua."
+
+msgid "You're now a Verified Professor on CampusQ"
+msgstr "Tani je Profesor i verifikuar në CampusQ"
+
+msgid ""
+"An admin verified your professor account. Your answers now carry the "
+"Verified Professor badge, and you can endorse answers in the courses you "
+"teach."
+msgstr ""
+"Një administrator e verifikoi llogarinë tënde si pedagog. Përgjigjet e tua "
+"tani kanë shenjën Profesor i verifikuar dhe mund të miratosh përgjigje në "
+"lëndët që jep."
+
+msgid "Your professor request on CampusQ"
+msgstr "Kërkesa jote si pedagog në CampusQ"
+
+msgid "An admin could not verify your professor account."
+msgstr "Një administrator nuk mundi ta verifikojë llogarinë tënde si pedagog."
+
 msgid "Photo"
 msgstr "Foto"
 
@@ -212,6 +278,38 @@ msgstr "Deri në 500 karaktere. E sheh kushdo që ka hyrë në CampusQ."
 msgid "Not set"
 msgstr "Pa zgjedhur"
 
+msgid "I'm a professor"
+msgstr "Jam pedagog"
+
+msgid ""
+"Your account is verified. You can endorse answers in the courses you teach."
+msgstr ""
+"Llogaria jote është e verifikuar. Mund të miratosh përgjigje në lëndët që "
+"jep."
+
+msgid ""
+"Your request is waiting for an admin. We'll email you when it's reviewed."
+msgstr ""
+"Kërkesa jote po pret një administrator. Do të të shkruajmë me email kur të "
+"shqyrtohet."
+
+msgid ""
+"Your last request was not approved. You can send a new one with more details."
+msgstr ""
+"Kërkesa jote e fundit nuk u miratua. Mund të dërgosh një të re me më shumë "
+"detaje."
+
+msgid ""
+"Verified professors get a badge on their answers and can endorse good "
+"answers in their courses. An admin checks every request by hand."
+msgstr ""
+"Pedagogët e verifikuar marrin një shenjë te përgjigjet dhe mund të miratojnë "
+"përgjigjet e mira në lëndët e tyre. Një administrator e kontrollon me dorë "
+"çdo kërkesë."
+
+msgid "Send request"
+msgstr "Dërgo kërkesën"
+
 #, python-format
 msgid "Year %(year)s"
 msgstr "Viti %(year)s"
@@ -224,6 +322,21 @@ msgstr "Ruaj"
 
 msgid "Cancel"
 msgstr "Anulo"
+
+msgid "Professor requests"
+msgstr "Kërkesat e pedagogëve"
+
+msgid "Approve"
+msgstr "Mirato"
+
+msgid "Reject"
+msgstr "Refuzo"
+
+msgid "No pending requests."
+msgstr "Nuk ka kërkesa në pritje."
+
+msgid "Recently reviewed"
+msgstr "Shqyrtuar së fundi"
 
 msgid "Your profile was saved."
 msgstr "Profili yt u ruajt."

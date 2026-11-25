@@ -23,6 +23,7 @@
           <a href="{% url 'home' %}" class="hover:text-brand-600">{% translate "Home" %}</a>
           <a href="{% url 'question_list' %}" class="hover:text-brand-600">{% translate "Questions" %}</a>
           <a href="{% url 'university_list' %}" class="hover:text-brand-600">{% translate "Universities" %}</a>
+          {% if user.is_platform_admin %}<a href="{% url 'review_professors' %}" class="hover:text-brand-600">{% translate "Admin" %}</a>{% endif %}
         </nav>
       {% endif %}
       <div class="flex items-center gap-3">
