@@ -68,6 +68,11 @@ def post_detail(request: AuthedRequest, pk: int) -> HttpResponse:
     post = get_object_or_404(feed_posts(request.user), pk=pk)
     context: dict[str, object] = {"post": post}
     if post.is_question:
+        context["can_endorse"] = (
+            request.user.is_verified_professor
+            and post.course_id is not None
+            and request.user.taught_courses.filter(pk=post.course_id).exists()
+        )
         context["answers"] = answers_for(request, post)
         context["answer_form"] = AnswerForm()
     else:
@@ -246,4 +251,20 @@ def answer_vote(request: AuthedRequest, pk: int) -> HttpResponse:
     if request.headers.get("HX-Request") == "true":
         fresh = answers_for(request, answer.question).get(pk=answer.pk)
         return render(request, "posts/_vote.html", {"answer": fresh})
+    return redirect(f"{answer.question.get_absolute_url()}#answer-{answer.pk}")
+
+
+@require_POST
+@verified_required
+def answer_endorse(request: AuthedRequest, pk: int) -> HttpResponse:
+    answer = get_object_or_404(
+        Answer.objects.visible_to(request.user).select_related("question"), pk=pk
+    )
+    if not answer.can_endorse(request.user):
+        raise Http404
+    if request.POST.get("endorse") == "1":
+        answer.is_endorsed, answer.endorsed_by = True, request.user
+    else:
+        answer.is_endorsed, answer.endorsed_by = False, None
+    answer.save(update_fields=["is_endorsed", "endorsed_by", "updated_at"])
     return redirect(f"{answer.question.get_absolute_url()}#answer-{answer.pk}")

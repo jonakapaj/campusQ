@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:19+0100\n"
+"POT-Creation-Date: 2026-11-25 01:20+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -598,6 +598,12 @@ msgstr "Hiq pranimin"
 
 msgid "Accept answer"
 msgstr "Prano përgjigjen"
+
+msgid "Remove endorsement"
+msgstr "Hiq miratimin"
+
+msgid "Endorse"
+msgstr "Mirato"
 
 msgid "Delete this answer?"
 msgstr "Ta fshish këtë përgjigje?"

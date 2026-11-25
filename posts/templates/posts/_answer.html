@@ -33,6 +33,13 @@
         <button type="submit" class="btn-secondary">{% if answer.is_accepted %}{% translate "Unaccept" %}{% else %}{% translate "Accept answer" %}{% endif %}</button>
       </form>
     {% endif %}
+    {% if can_endorse %}
+      <form method="post" action="{% url 'answer_endorse' answer.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="endorse" value="{% if answer.is_endorsed %}0{% else %}1{% endif %}">
+        <button type="submit" class="btn-secondary">{% if answer.is_endorsed %}{% translate "Remove endorsement" %}{% else %}🎓 {% translate "Endorse" %}{% endif %}</button>
+      </form>
+    {% endif %}
     {% if answer.author_id == user.pk or user.is_platform_admin %}
       <form method="post" action="{% url 'answer_delete' answer.pk %}" data-confirm="{% translate 'Delete this answer?' %}">
         {% csrf_token %}
