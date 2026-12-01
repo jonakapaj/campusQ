@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Professor requests" %} · CampusQ{% endblock %}
+{% block content %}
+  <div class="mx-auto max-w-3xl">
+    {% include "core/_admin_nav.html" with active="professors" %}
+    <h1 class="mt-4 text-2xl font-bold tracking-tight">{% translate "Professor requests" %}</h1>
+    <div class="mt-6 space-y-4">
+      {% for req, form in items %}
+        <section class="card">
+          <div class="flex items-start gap-3">
+            {% include "core/_avatar.html" with person=req.user size="size-10" %}
+            <div class="min-w-0 text-sm">
+              <p class="font-semibold">{{ req.user.display_name }} <span class="font-normal muted">· {{ req.user.email }}</span></p>
+              <p class="muted">{{ req.user.university.name|default:"-" }}{% if req.user.faculty %} · {{ req.user.faculty.name }}{% endif %}</p>
+              <p class="mt-2 font-medium">{{ req.title }}</p>
+              <p class="mt-1 whitespace-pre-line">{{ req.message }}</p>
+              <p class="mt-1 text-xs muted">{{ req.created_at|date:"j M Y, H:i" }}</p>
+            </div>
+          </div>
+          <form method="post" action="{% url 'review_decide' req.pk %}" class="form mt-4 space-y-3">
+            {% csrf_token %}
+            {% with courses=form.courses note=form.note %}
+              <div><label for="{{ courses.id_for_label }}" class="block text-sm font-medium">{{ courses.label }}</label><div class="mt-1.5">{{ courses }}</div></div>
+              <div><label for="{{ note.id_for_label }}" class="block text-sm font-medium">{{ note.label }}</label><div class="mt-1.5">{{ note }}</div></div>
+            {% endwith %}
+            <div class="flex gap-2">
+              <button type="submit" name="r{{ req.pk }}-decision" value="approve" class="btn-primary">{% translate "Approve" %}</button>
+              <button type="submit" name="r{{ req.pk }}-decision" value="reject" class="btn-secondary">{% translate "Reject" %}</button>
+            </div>
+          </form>
+        </section>
+      {% empty %}
+        <p class="card text-sm muted">{% translate "No pending requests." %}</p>
+      {% endfor %}
+    </div>
+    {% if recent %}
+      <h2 class="mt-8 text-lg font-semibold">{% translate "Recently reviewed" %}</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        {% for req in recent %}
+          <li>{{ req.user.display_name }} · {{ req.get_status_display }}{% if req.reviewed_by %} · {{ req.reviewed_by.display_name }}{% endif %} · <span class="muted">{{ req.reviewed_at|date:"j M Y" }}</span></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -4,6 +4,7 @@ from django.views.decorators.http import require_POST
 
 from accounts.models import User
 from core.auth import AuthedRequest, verified_required
+from core.ratelimit import MINUTE, ratelimit
 from social import services
 from universities.models import Course, University
 
@@ -19,6 +20,7 @@ def _is_htmx(request: AuthedRequest) -> bool:
 
 @require_POST
 @verified_required
+@ratelimit("interact", 120, 10 * MINUTE)
 def follow_user(request: AuthedRequest, pk: int) -> HttpResponse:
     person = get_object_or_404(User.objects.filter(is_active=True), pk=pk)
     if person == request.user:
@@ -32,6 +34,7 @@ def follow_user(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("interact", 120, 10 * MINUTE)
 def follow_course(request: AuthedRequest, pk: int) -> HttpResponse:
     course = get_object_or_404(
         Course.objects.filter(university__in=University.objects.visible_to(request.user)), pk=pk

@@ -15,5 +15,6 @@ urlpatterns = [
     path("posts/<int:pk>/answers/", views.answer_create, name="answer_create"),
     path("answers/<int:pk>/accept/", views.answer_accept, name="answer_accept"),
     path("answers/<int:pk>/vote/", views.answer_vote, name="answer_vote"),
+    path("answers/<int:pk>/endorse/", views.answer_endorse, name="answer_endorse"),
     path("answers/<int:pk>/delete/", views.answer_delete, name="answer_delete"),
 ]

@@ -4,7 +4,7 @@ from django.contrib.auth.forms import BaseUserCreationForm
 from django.contrib.auth.forms import UserChangeForm as DjangoUserChangeForm
 from django.utils.translation import gettext_lazy as _
 
-from accounts.models import User
+from accounts.models import ProfessorRequest, User
 
 
 class UserCreationForm(BaseUserCreationForm[User]):
@@ -53,3 +53,12 @@ class UserAdmin(DjangoUserAdmin[User]):  # type: ignore[type-var]
             },
         ),
     )
+
+
+@admin.register(ProfessorRequest)
+class ProfessorRequestAdmin(admin.ModelAdmin[ProfessorRequest]):
+    list_display = ("user", "title", "status", "reviewed_by", "created_at")
+    list_filter = ("status",)
+    list_select_related = ("user", "reviewed_by")
+    search_fields = ("user__email", "user__display_name", "title")
+    raw_id_fields = ("user", "reviewed_by")

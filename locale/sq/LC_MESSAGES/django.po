@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 01:16+0100\n"
+"POT-Creation-Date: 2026-11-25 01:31+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -182,6 +182,72 @@ msgstr "përdorues"
 msgid "users"
 msgstr "përdoruesit"
 
+msgid "Approved"
+msgstr "Miratuar"
+
+msgid "title and department"
+msgstr "titulli dhe departamenti"
+
+msgid "message"
+msgstr "mesazhi"
+
+msgid "note to the user"
+msgstr "shënim për përdoruesin"
+
+msgid "professor request"
+msgstr "kërkesë pedagogu"
+
+msgid "professor requests"
+msgstr "kërkesa pedagogësh"
+
+msgid "Title and department"
+msgstr "Titulli dhe departamenti"
+
+msgid "How can we verify you?"
+msgstr "Si mund të të verifikojmë?"
+
+msgid "e.g. Lecturer, Department of Informatics"
+msgstr "p.sh. Lektor, Departamenti i Informatikës"
+
+msgid ""
+"The courses you teach, and a link to a staff page listing you if there is "
+"one."
+msgstr ""
+"Lëndët që jep dhe, nëse ka, një lidhje te faqja e stafit ku je i listuar."
+
+msgid "Courses they teach"
+msgstr "Lëndët që jep"
+
+msgid "Note to the user (when rejecting)"
+msgstr "Shënim për përdoruesin (kur refuzon)"
+
+msgid "Thanks! An admin will review your request."
+msgstr "Faleminderit! Një administrator do ta shqyrtojë kërkesën tënde."
+
+msgid "Approved."
+msgstr "U miratua."
+
+msgid "Rejected."
+msgstr "U refuzua."
+
+msgid "You're now a Verified Professor on CampusQ"
+msgstr "Tani je Profesor i verifikuar në CampusQ"
+
+msgid ""
+"An admin verified your professor account. Your answers now carry the "
+"Verified Professor badge, and you can endorse answers in the courses you "
+"teach."
+msgstr ""
+"Një administrator e verifikoi llogarinë tënde si pedagog. Përgjigjet e tua "
+"tani kanë shenjën Profesor i verifikuar dhe mund të miratosh përgjigje në "
+"lëndët që jep."
+
+msgid "Your professor request on CampusQ"
+msgstr "Kërkesa jote si pedagog në CampusQ"
+
+msgid "An admin could not verify your professor account."
+msgstr "Një administrator nuk mundi ta verifikojë llogarinë tënde si pedagog."
+
 msgid "Photo"
 msgstr "Foto"
 
@@ -212,6 +278,60 @@ msgstr "Deri në 500 karaktere. E sheh kushdo që ka hyrë në CampusQ."
 msgid "Not set"
 msgstr "Pa zgjedhur"
 
+msgid "Your password"
+msgstr "Fjalëkalimi yt"
+
+msgid "I understand that this deletes everything and can't be undone."
+msgstr "E kuptoj që kjo fshin gjithçka dhe nuk mund të kthehet mbrapsht."
+
+msgid "Delete my account"
+msgstr "Fshi llogarinë time"
+
+msgid ""
+"This permanently deletes your profile, photo, posts, pictures, questions "
+"(anonymous ones too), answers, comments, likes, votes and follows."
+msgstr ""
+"Kjo fshin përgjithmonë profilin, foton, postimet, imazhet, pyetjet (edhe ato "
+"anonime), përgjigjet, komentet, pëlqimet, votat dhe ndjekjet e tua."
+
+msgid "Delete forever"
+msgstr "Fshi përgjithmonë"
+
+msgid "Cancel"
+msgstr "Anulo"
+
+msgid "I'm a professor"
+msgstr "Jam pedagog"
+
+msgid ""
+"Your account is verified. You can endorse answers in the courses you teach."
+msgstr ""
+"Llogaria jote është e verifikuar. Mund të miratosh përgjigje në lëndët që "
+"jep."
+
+msgid ""
+"Your request is waiting for an admin. We'll email you when it's reviewed."
+msgstr ""
+"Kërkesa jote po pret një administrator. Do të të shkruajmë me email kur të "
+"shqyrtohet."
+
+msgid ""
+"Your last request was not approved. You can send a new one with more details."
+msgstr ""
+"Kërkesa jote e fundit nuk u miratua. Mund të dërgosh një të re me më shumë "
+"detaje."
+
+msgid ""
+"Verified professors get a badge on their answers and can endorse good "
+"answers in their courses. An admin checks every request by hand."
+msgstr ""
+"Pedagogët e verifikuar marrin një shenjë te përgjigjet dhe mund të miratojnë "
+"përgjigjet e mira në lëndët e tyre. Një administrator e kontrollon me dorë "
+"çdo kërkesë."
+
+msgid "Send request"
+msgstr "Dërgo kërkesën"
+
 #, python-format
 msgid "Year %(year)s"
 msgstr "Viti %(year)s"
@@ -222,11 +342,29 @@ msgstr "Ndrysho profilin"
 msgid "Save"
 msgstr "Ruaj"
 
-msgid "Cancel"
-msgstr "Anulo"
+msgid "Change password"
+msgstr "Ndrysho fjalëkalimin"
+
+msgid "Professor requests"
+msgstr "Kërkesat e pedagogëve"
+
+msgid "Approve"
+msgstr "Mirato"
+
+msgid "Reject"
+msgstr "Refuzo"
+
+msgid "No pending requests."
+msgstr "Nuk ka kërkesa në pritje."
+
+msgid "Recently reviewed"
+msgstr "Shqyrtuar së fundi"
 
 msgid "Your profile was saved."
 msgstr "Profili yt u ruajt."
+
+msgid "Your account and everything you posted were deleted."
+msgstr "Llogaria jote dhe gjithçka që ke postuar u fshinë."
 
 msgid "Albanian"
 msgstr "Shqip"
@@ -245,6 +383,21 @@ msgstr "Ky imazh është shumë i madh."
 
 msgid "This file is not a valid image."
 msgstr "Ky skedar nuk është imazh i vlefshëm."
+
+msgid "Slow down"
+msgstr "Ngadalëso"
+
+msgid "Slow down a little"
+msgstr "Ngadalëso pak"
+
+msgid "You're doing that too often. Please wait a few minutes and try again."
+msgstr "Po e bën këtë shumë shpesh. Prit pak minuta dhe provo përsëri."
+
+msgid "Back to the feed"
+msgstr "Kthehu te rrjedha"
+
+msgid "Reports"
+msgstr "Raportimet"
 
 msgid "An admin verified this professor."
 msgstr "Një administrator e ka verifikuar këtë pedagog."
@@ -341,6 +494,128 @@ msgstr ""
 "Pedagogët verifikohen nga një administrator dhe përgjigjet e tyre kanë një "
 "shenjë dalluese."
 
+msgid "Moderation"
+msgstr "Moderimi"
+
+msgid "What's wrong?"
+msgstr "Çfarë nuk shkon?"
+
+msgid "Anything else we should know? (optional)"
+msgstr "Diçka tjetër që duhet ta dimë? (opsionale)"
+
+msgid "Spam or advertising"
+msgstr "Spam ose reklamë"
+
+msgid "Harassment or bullying"
+msgstr "Ngacmim ose bullizëm"
+
+msgid "Inappropriate or offensive"
+msgstr "I papërshtatshëm ose fyes"
+
+msgid "Shares someone's private information"
+msgstr "Ndan të dhëna private të dikujt"
+
+msgid "Cheating (e.g. exam answers during an exam)"
+msgstr "Kopjim (p.sh. përgjigje provimi gjatë provimit)"
+
+msgid "Something else"
+msgstr "Diçka tjetër"
+
+msgctxt "report status"
+msgid "Open"
+msgstr "E hapur"
+
+msgid "Content hidden"
+msgstr "Përmbajtja u fsheh"
+
+msgid "Author suspended"
+msgstr "Autori u pezullua"
+
+msgid "Dismissed"
+msgstr "Hedhur poshtë"
+
+msgid "reason"
+msgstr "arsyeja"
+
+msgid "details (optional)"
+msgstr "detaje (opsionale)"
+
+msgid "report"
+msgstr "raportim"
+
+msgid "reports"
+msgstr "raportime"
+
+msgid "Post"
+msgstr "Postim"
+
+msgctxt "noun"
+msgid "Comment"
+msgstr "Koment"
+
+msgid "Answer"
+msgstr "Përgjigje"
+
+msgid "by"
+msgstr "nga"
+
+msgid "Anonymous to students"
+msgstr "Anonim për studentët"
+
+msgid "Details"
+msgstr "Detaje"
+
+msgid "Open"
+msgstr "Hap"
+
+msgid "Hide content"
+msgstr "Fshih përmbajtjen"
+
+msgid "Suspend this user? They will not be able to sign in."
+msgstr "Ta pezullosh këtë përdorues? Nuk do të mund të hyjë më."
+
+msgid "Suspend author"
+msgstr "Pezullo autorin"
+
+msgid "Dismiss"
+msgstr "Hidh poshtë"
+
+msgid "No open reports."
+msgstr "Nuk ka raportime të hapura."
+
+msgid "Recently handled"
+msgstr "Trajtuar së fundi"
+
+msgid "Report"
+msgstr "Raporto"
+
+msgid ""
+"Only CampusQ admins see reports. The author is not told who reported them."
+msgstr ""
+"Raportimet i shohin vetëm administratorët e CampusQ. Autorit nuk i tregohet "
+"kush e raportoi."
+
+msgid "Send report"
+msgstr "Dërgo raportimin"
+
+msgid "You already reported this. An admin will look at it."
+msgstr "E ke raportuar tashmë. Një administrator do ta shohë."
+
+msgid "Thanks. An admin will review your report."
+msgstr "Faleminderit. Një administrator do ta shqyrtojë raportimin."
+
+msgid "The content is now hidden."
+msgstr "Përmbajtja tani është e fshehur."
+
+msgid "Admins can't be suspended here."
+msgstr "Administratorët nuk mund të pezullohen këtu."
+
+msgid "The author is suspended and the content hidden."
+msgstr "Autori u pezullua dhe përmbajtja u fsheh."
+
+msgid "Report dismissed."
+msgstr "Raportimi u hodh poshtë."
+
 msgid "Posts"
 msgstr "Postimet"
 
@@ -377,9 +652,6 @@ msgstr "Shkruaj një koment"
 msgid "Your question"
 msgstr "Pyetja jote"
 
-msgid "Details"
-msgstr "Detaje"
-
 msgid "Ask anonymously"
 msgstr "Pyet në mënyrë anonime"
 
@@ -401,9 +673,6 @@ msgstr "Shkruaj pyetjen."
 
 msgid "Your answer"
 msgstr "Përgjigjja jote"
-
-msgid "Post"
-msgstr "Postim"
 
 msgid "Question"
 msgstr "Pyetje"
@@ -486,6 +755,12 @@ msgstr "Hiq pranimin"
 msgid "Accept answer"
 msgstr "Prano përgjigjen"
 
+msgid "Remove endorsement"
+msgstr "Hiq miratimin"
+
+msgid "Endorse"
+msgstr "Mirato"
+
 msgid "Delete this answer?"
 msgstr "Ta fshish këtë përgjigje?"
 
@@ -524,9 +799,6 @@ msgstr "Pëlqe"
 
 msgid "Anonymous to other students"
 msgstr "Anonim për studentët e tjerë"
-
-msgid "Anonymous to students"
-msgstr "Anonim për studentët"
 
 msgid "Anonymous student"
 msgstr "Student anonim"
@@ -773,9 +1045,6 @@ msgstr "Fjalëkalimi u ndryshua."
 
 msgid "Password set."
 msgstr "Fjalëkalimi u vendos."
-
-msgid "Change password"
-msgstr "Ndrysho fjalëkalimin"
 
 msgid "Enter your email and we'll send you a link to choose a new password."
 msgstr ""

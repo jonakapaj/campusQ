@@ -1,7 +1,7 @@
 /* Tailwind entry point. Built to static/css/app.css by ./scripts/tailwind.sh.
-   source("../..") scans the whole project for class names, respecting .gitignore
+   source("..") scans the whole project for class names, respecting .gitignore
    (so .venv is skipped). */
-@import "tailwindcss" source("../..");
+@import "tailwindcss" source("..");
 /* Code highlighting (generated: uv run pygmentize -S github-dark -f html -a .codehilite) */
 @import "./pygments.css";
 
@@ -84,6 +84,12 @@
   }
   .form input[type="file"] {
     @apply block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-stone-100 file:px-3 file:py-1.5 file:font-medium dark:file:bg-stone-800;
+  }
+  .form input[type="radio"] {
+    @apply mr-2 accent-brand-600;
+  }
+  .form label:has(> input[type="radio"]) {
+    @apply flex items-center py-1 text-sm;
   }
   .form input[type="checkbox"] {
     @apply size-4 rounded border-stone-300 accent-brand-600;

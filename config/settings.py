@@ -5,7 +5,15 @@ from pathlib import Path
 import django_stubs_ext
 from django.utils.translation import gettext_lazy as _
 
-from config.env import env_bool, env_int, env_list, env_str, load_dotenv, parse_database_url
+from config.env import (
+    cache_config,
+    env_bool,
+    env_int,
+    env_list,
+    env_str,
+    load_dotenv,
+    parse_database_url,
+)
 
 # Lets django-stubs' generic classes (ModelAdmin[Model], ...) be subscripted at runtime.
 django_stubs_ext.monkeypatch()
@@ -34,10 +42,12 @@ INSTALLED_APPS = [
     "accounts",
     "social",
     "posts",
+    "moderation",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # static files, compressed and cached
     "django.contrib.sessions.middleware.SessionMiddleware",
     "core.middleware.LanguageCookieMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -73,6 +83,12 @@ DATABASES = {
     "default": parse_database_url(env_str("DATABASE_URL")).as_django(),
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# --- Cache ------------------------------------------------------------------
+# Rate-limit counters (ours and allauth's) live here, so production needs a cache
+# shared by all workers: "db" uses a table (run `createcachetable` on deploy).
+
+CACHES = {"default": cache_config(env_str("DJANGO_CACHE", default="locmem"))}
 
 # --- Auth -------------------------------------------------------------------
 
@@ -141,6 +157,17 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 # static/css/app.css is built by ./scripts/tailwind.sh (not committed).
 STATICFILES_DIRS = [BASE_DIR / "static"]
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    # Hashed file names + gzip/brotli, so browsers can cache static files forever.
+    "staticfiles": {
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if DEBUG
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        )
+    },
+}
 
 # --- Uploaded media -----------------------------------------------------------
 # Never served as public files: core.views.media checks permissions per file.
@@ -173,6 +200,31 @@ CSRF_COOKIE_SECURE = env_bool("DJANGO_CSRF_COOKIE_SECURE", default=not DEBUG)
 LANGUAGE_COOKIE_SECURE = SESSION_COOKIE_SECURE
 LANGUAGE_COOKIE_SAMESITE = "Lax"
 SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", default=not DEBUG)
+# Behind Fly.io's proxy, TLS ends at the edge; it sets X-Forwarded-Proto.
+if env_bool("DJANGO_BEHIND_PROXY", default=False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_HSTS_SECONDS = env_int("DJANGO_HSTS_SECONDS", default=0 if DEBUG else 60 * 60 * 24 * 30)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True  # everything we run is HTTPS-only
+# HSTS preload is a one-way submission to browser vendors: a deliberate later decision.
+SILENCED_SYSTEM_CHECKS = ["security.W021"]
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"
+
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+SESSION_COOKIE_HTTPONLY = True
+
+# A non-default admin path keeps bots away from the login form.
+ADMIN_URL = env_str("DJANGO_ADMIN_URL", default="admin/")
+
+# --- Logging ----------------------------------------------------------------
+# Everything to stdout; the host collects it.
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"plain": {"format": "{levelname} {name}: {message}", "style": "{"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "plain"}},
+    "root": {"handlers": ["console"], "level": env_str("DJANGO_LOG_LEVEL", default="INFO")},
+    "loggers": {"django.db.backends": {"level": "WARNING"}},
+}

@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
+from core.ratelimit import MINUTE, ratelimit
 from posts.forms import AnswerForm, CommentForm, PostForm, QuestionForm
 from posts.models import Answer, AnswerVote, Comment, Post, PostReaction
 from posts.queries import feed_posts
@@ -40,11 +41,13 @@ def _create(request: AuthedRequest, form_class: type[PostForm], is_question: boo
 
 
 @verified_required
+@ratelimit("post", 10, 10 * MINUTE)
 def post_create(request: AuthedRequest) -> HttpResponse:
     return _create(request, PostForm, is_question=False)
 
 
 @verified_required
+@ratelimit("post", 10, 10 * MINUTE)
 def question_create(request: AuthedRequest) -> HttpResponse:
     return _create(request, QuestionForm, is_question=True)
 
@@ -68,6 +71,11 @@ def post_detail(request: AuthedRequest, pk: int) -> HttpResponse:
     post = get_object_or_404(feed_posts(request.user), pk=pk)
     context: dict[str, object] = {"post": post}
     if post.is_question:
+        context["can_endorse"] = (
+            request.user.is_verified_professor
+            and post.course_id is not None
+            and request.user.taught_courses.filter(pk=post.course_id).exists()
+        )
         context["answers"] = answers_for(request, post)
         context["answer_form"] = AnswerForm()
     else:
@@ -129,6 +137,7 @@ def post_delete(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("comment", 30, 10 * MINUTE)
 def comment_create(request: AuthedRequest, pk: int) -> HttpResponse:
     post = _visible_post(request, pk)
     if post.is_question:
@@ -167,6 +176,7 @@ def comment_delete(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("interact", 120, 10 * MINUTE)
 def post_react(request: AuthedRequest, pk: int) -> HttpResponse:
     post = _visible_post(request, pk)
     if post.author_id == request.user.pk:
@@ -183,6 +193,7 @@ def post_react(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("answer", 20, 10 * MINUTE)
 def answer_create(request: AuthedRequest, pk: int) -> HttpResponse:
     question = _visible_post(request, pk)
     if not question.is_question:
@@ -230,6 +241,7 @@ def answer_delete(request: AuthedRequest, pk: int) -> HttpResponse:
 
 @require_POST
 @verified_required
+@ratelimit("interact", 120, 10 * MINUTE)
 def answer_vote(request: AuthedRequest, pk: int) -> HttpResponse:
     answer = get_object_or_404(
         Answer.objects.visible_to(request.user).select_related("question"), pk=pk
@@ -246,4 +258,20 @@ def answer_vote(request: AuthedRequest, pk: int) -> HttpResponse:
     if request.headers.get("HX-Request") == "true":
         fresh = answers_for(request, answer.question).get(pk=answer.pk)
         return render(request, "posts/_vote.html", {"answer": fresh})
+    return redirect(f"{answer.question.get_absolute_url()}#answer-{answer.pk}")
+
+
+@require_POST
+@verified_required
+def answer_endorse(request: AuthedRequest, pk: int) -> HttpResponse:
+    answer = get_object_or_404(
+        Answer.objects.visible_to(request.user).select_related("question"), pk=pk
+    )
+    if not answer.can_endorse(request.user):
+        raise Http404
+    if request.POST.get("endorse") == "1":
+        answer.is_endorsed, answer.endorsed_by = True, request.user
+    else:
+        answer.is_endorsed, answer.endorsed_by = False, None
+    answer.save(update_fields=["is_endorsed", "endorsed_by", "updated_at"])
     return redirect(f"{answer.question.get_absolute_url()}#answer-{answer.pk}")

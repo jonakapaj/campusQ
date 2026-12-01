@@ -25,7 +25,11 @@ if [[ ! -x "$bin" ]]; then
   curl -fsSL --http1.1 --retry 5 --retry-all-errors -o "$tmp/$asset" "$base/$asset"
   curl -fsSL --http1.1 --retry 5 --retry-all-errors -o "$tmp/sha256sums.txt" "$base/sha256sums.txt"
   expected=$(grep -E " (\./)?$asset\$" "$tmp/sha256sums.txt" | awk '{print $1}' || true)
-  actual=$(shasum -a 256 "$tmp/$asset" | awk '{print $1}')
+  if command -v sha256sum >/dev/null; then
+    actual=$(sha256sum "$tmp/$asset" | awk '{print $1}')  # Linux
+  else
+    actual=$(shasum -a 256 "$tmp/$asset" | awk '{print $1}')  # macOS
+  fi
   if [[ -z "$expected" || "$expected" != "$actual" ]]; then
     echo "Checksum mismatch for $asset (expected '$expected', got '$actual')" >&2
     exit 1
@@ -34,7 +38,7 @@ if [[ ! -x "$bin" ]]; then
 fi
 
 if [[ "${1:-}" == "--watch" ]]; then
-  exec "$bin" -i static/src/app.css -o static/css/app.css --watch
+  exec "$bin" -i assets/app.css -o static/css/app.css --watch
 else
-  exec "$bin" -i static/src/app.css -o static/css/app.css --minify
+  exec "$bin" -i assets/app.css -o static/css/app.css --minify
 fi

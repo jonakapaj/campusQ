@@ -14,5 +14,9 @@
         </div>
       </form>
     </div>
+    <div class="mt-6 flex justify-between text-sm">
+      <a href="{% url 'account_change_password' %}" class="link">{% translate "Change password" %}</a>
+      <a href="{% url 'delete_account' %}" class="text-red-600 hover:underline">{% translate "Delete my account" %}</a>
+    </div>
   </div>
 {% endblock %}

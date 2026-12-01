@@ -208,7 +208,31 @@ Milestone 4 (2026-11-25):
 - Answer votes are +1/-1 (check constraint), one per user, never your own.
   Order: accepted, endorsed, score, oldest.
 - Code highlighting: Pygments via Markdown `codehilite`, only when the author
-  names the language. CSS in `static/src/pygments.css` (github-dark).
+  names the language. CSS in `assets/pygments.css` (github-dark).
+
+Milestone 5 (2026-11-25):
+- Professor flow lives in `accounts/professors.py`: the only code that changes
+  roles. Approve/reject lock the request row; decisions are emailed (on commit).
+  Admins pick the courses a professor teaches when approving (own university only).
+- Admin pages (`/review/...`) use `core.auth.admin_required` and 404 for
+  everyone else.
+- Endorse: only a verified professor who teaches the question's course.
+- Reports: one model with exactly one of post/comment/answer (check
+  constraint), one open report per reporter and item. Hide / suspend author /
+  dismiss closes every open report on that item. Admins can't be suspended
+  from the queue. Reporter is SET_NULL on account deletion.
+- Suspension = `is_active=False`: login refused, existing sessions die on the
+  next request, `visible_to()` hides their content.
+- Rate limits are per user (campus Wi-Fi shares IPs), fixed window in the
+  cache (`core/ratelimit.py`). Production cache is a DB table
+  (`DJANGO_CACHE=db`) so all workers share counters. Signup/login limits stay
+  allauth's (per IP, generous on purpose for the same reason).
+- Account deletion cascades everything the user wrote (including files).
+- Deploy target: Fly.io, Frankfurt. Docker image (uv build stage, non-root
+  runtime), gunicorn, WhiteNoise for static, a volume for media (so one
+  machine until media moves to object storage), `scripts/release.sh` runs
+  migrate + createcachetable + `check --deploy`. Admin path from
+  `DJANGO_ADMIN_URL`. Tailwind sources moved to `assets/`.
 
 Known email domains (researched 2026-11-24; verify before seeding):
 - University of Tirana: students get `name_surname.<faculty>student@unitir.edu.al`
@@ -249,6 +273,13 @@ Known email domains (researched 2026-11-24; verify before seeding):
        - [x] 4b answer votes, code highlighting
 5. [ ] **Roles & trust**: professor request flow, admin review page, badges,
        endorsements, reports + moderation queue, rate limiting. **Deploy publicly.**
+       - [x] 5a professor request flow + admin review page + badge
+       - [x] 5b endorsements
+       - [x] 5c reports + moderation queue (hide, suspend, dismiss)
+       - [x] 5d rate limiting
+       - [x] 5e account deletion
+       - [x] 5f deploy setup (Dockerfile, fly.toml, docs/DEPLOY.md, CI image build)
+       - [ ] 5g deploy publicly: needs the user's Fly.io account (docs/DEPLOY.md)
 6. [ ] **Growth**: notifications, Postgres full-text search (with Albanian
        characters), seed/demo data, landing page in Albanian, README with
        screenshots + architecture diagram

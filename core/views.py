@@ -1,4 +1,5 @@
 from django.core.paginator import Paginator
+from django.db import connection
 from django.db.models import Q
 from django.http import HttpRequest, HttpResponse
 from django.http.response import HttpResponseBase
@@ -46,3 +47,10 @@ def feed(request: AuthedRequest) -> HttpResponse:
         "core/feed.html",
         {"page": page, "tab": tab, "follows_anything": follows_anything},
     )
+
+
+def healthz(request: HttpRequest) -> HttpResponse:
+    """For the host's health check: the app is up and can reach the database."""
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT 1")
+    return HttpResponse("ok", content_type="text/plain")

@@ -8,6 +8,7 @@
         {% include "core/_professor_badge.html" with person=comment.author %}
         <span class="muted">· {{ comment.created_at|timesince }}</span>
       </p>
+      {% if comment.author_id != user.pk %}<a href="{% url 'report' 'comment' comment.pk %}" class="muted hover:text-red-600">{% translate "Report" %}</a>{% endif %}
       {% if comment.author_id == user.pk or user.is_platform_admin %}
         <form method="post" action="{% url 'comment_delete' comment.pk %}" hx-post="{% url 'comment_delete' comment.pk %}" hx-target="#comment-{{ comment.pk }}" hx-swap="outerHTML" data-confirm="{% translate 'Delete this comment?' %}">
           {% csrf_token %}

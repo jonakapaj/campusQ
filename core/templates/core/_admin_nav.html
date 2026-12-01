@@ -1,0 +1,5 @@
+{% load i18n %}
+<nav class="flex gap-1 rounded-lg bg-stone-100 p-1 text-sm dark:bg-stone-800" aria-label="{% translate 'Admin' %}">
+  <a href="{% url 'review_professors' %}" class="rounded-md px-3 py-1.5 font-medium {% if active == 'professors' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}">{% translate "Professor requests" %}</a>
+  <a href="{% url 'moderation_queue' %}" class="rounded-md px-3 py-1.5 font-medium {% if active == 'moderation' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}">{% translate "Reports" %}</a>
+</nav>
