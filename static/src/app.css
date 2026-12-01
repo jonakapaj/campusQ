@@ -2,6 +2,8 @@
    source("../..") scans the whole project for class names, respecting .gitignore
    (so .venv is skipped). */
 @import "tailwindcss" source("../..");
+/* Code highlighting (generated: uv run pygmentize -S github-dark -f html -a .codehilite) */
+@import "./pygments.css";
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",

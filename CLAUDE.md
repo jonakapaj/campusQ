@@ -196,6 +196,20 @@ Milestone 3 (2026-11-25):
 - Feed counts use correlated COUNT subqueries (`posts/queries.py`) so likes x
   comments can't multiply rows; the page is a flat number of queries.
 
+Milestone 4 (2026-11-25):
+- Questions are `Post(kind=QUESTION)` with a title; answers are their own model.
+  Posts get comments, questions get answers, never both.
+- Anonymity: `Post.author_visible_to(viewer)` (author, platform admins,
+  verified professors teaching that course). Templates use the
+  `{% shown_author %}` / `{% shown_answer_author %}` tags, never `post.author`.
+  Anonymous questions never enter the "For you" feed via following the author,
+  and an anonymous asker answering their own question stays anonymous.
+- One accepted answer per question (partial unique constraint + row lock).
+- Answer votes are +1/-1 (check constraint), one per user, never your own.
+  Order: accepted, endorsed, score, oldest.
+- Code highlighting: Pygments via Markdown `codehilite`, only when the author
+  names the language. CSS in `static/src/pygments.css` (github-dark).
+
 Known email domains (researched 2026-11-24; verify before seeding):
 - University of Tirana: students get `name_surname.<faculty>student@unitir.edu.al`
   (faculty code is in the local part, not a subdomain). Confirmed on unitir.edu.al.
@@ -229,8 +243,10 @@ Known email domains (researched 2026-11-24; verify before seeding):
        - [x] 3c comments
        - [x] 3d likes
        - [x] 3e home feed
-4. [ ] **Q&A**: questions, answers, accepted answers, anonymous-to-peers,
+4. [x] **Q&A**: questions, answers, accepted answers, anonymous-to-peers,
        code highlighting
+       - [x] 4a questions, answers, accepting, anonymous asking
+       - [x] 4b answer votes, code highlighting
 5. [ ] **Roles & trust**: professor request flow, admin review page, badges,
        endorsements, reports + moderation queue, rate limiting. **Deploy publicly.**
 6. [ ] **Growth**: notifications, Postgres full-text search (with Albanian

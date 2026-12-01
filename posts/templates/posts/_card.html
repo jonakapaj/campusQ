@@ -8,8 +8,9 @@
     <div class="mt-4 flex items-center gap-4 text-sm">
       {% include "posts/_like.html" %}
       <a href="{% url 'post_detail' post.pk %}" class="muted hover:underline">
-        {% if post.is_question %}{% translate "Answers" %}{% else %}{% blocktranslate count counter=post.comment_count|default:0 %}{{ counter }} comment{% plural %}{{ counter }} comments{% endblocktranslate %}{% endif %}
+        {% if post.is_question %}{% blocktranslate count counter=post.answer_count|default:0 %}{{ counter }} answer{% plural %}{{ counter }} answers{% endblocktranslate %}{% else %}{% blocktranslate count counter=post.comment_count|default:0 %}{{ counter }} comment{% plural %}{{ counter }} comments{% endblocktranslate %}{% endif %}
       </a>
+      {% if post.is_question and post.has_accepted %}<span class="badge bg-emerald-50 text-emerald-800 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-500/20">✓ {% translate "Solved" %}</span>{% endif %}
     </div>
   {% endblock %}
 </article>

@@ -1,12 +1,16 @@
 from django.contrib import messages
+from django.core.paginator import Paginator
+from django.db import transaction
+from django.db.models import OuterRef, Q, QuerySet, Subquery, Sum
+from django.db.models.functions import Coalesce
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
-from posts.forms import CommentForm, PostForm
-from posts.models import Comment, Post, PostReaction
+from posts.forms import AnswerForm, CommentForm, PostForm, QuestionForm
+from posts.models import Answer, AnswerVote, Comment, Post, PostReaction
 from posts.queries import feed_posts
 
 
@@ -19,29 +23,78 @@ def _visible_post(request: AuthedRequest, pk: int) -> Post:
     )
 
 
-@verified_required
-def post_create(request: AuthedRequest) -> HttpResponse:
+def _create(request: AuthedRequest, form_class: type[PostForm], is_question: bool) -> HttpResponse:
     if request.user.university_id is None:
         messages.error(request, _("Only members of a university can post."))
         return redirect("home")
     initial = {"course": request.GET.get("course")}
-    form = PostForm(
+    form = form_class(
         request.POST or None, request.FILES or None, author=request.user, initial=initial
     )
     if request.method == "POST" and form.is_valid():
         post = form.save()
         return redirect("post_detail", pk=post.pk)
-    return render(request, "posts/form.html", {"form": form, "editing": False})
+    return render(
+        request, "posts/form.html", {"form": form, "editing": False, "is_question": is_question}
+    )
+
+
+@verified_required
+def post_create(request: AuthedRequest) -> HttpResponse:
+    return _create(request, PostForm, is_question=False)
+
+
+@verified_required
+def question_create(request: AuthedRequest) -> HttpResponse:
+    return _create(request, QuestionForm, is_question=True)
+
+
+@verified_required
+def question_list(request: AuthedRequest) -> HttpResponse:
+    show = request.GET.get("show", "all")
+    questions = feed_posts(request.user).filter(kind=Post.Kind.QUESTION)
+    if show == "unanswered":
+        questions = questions.filter(Q(answer_count=0))  # annotation from feed_posts
+    elif show == "unsolved":
+        questions = questions.filter(Q(has_accepted=False))
+    else:
+        show = "all"
+    page = Paginator(questions, 20).get_page(request.GET.get("page"))
+    return render(request, "posts/questions.html", {"page": page, "show": show})
 
 
 @verified_required
 def post_detail(request: AuthedRequest, pk: int) -> HttpResponse:
     post = get_object_or_404(feed_posts(request.user), pk=pk)
-    comments = Comment.objects.visible_to(request.user).filter(post=post).select_related("author")
-    return render(
-        request,
-        "posts/detail.html",
-        {"post": post, "comments": comments, "comment_form": CommentForm()},
+    context: dict[str, object] = {"post": post}
+    if post.is_question:
+        context["answers"] = answers_for(request, post)
+        context["answer_form"] = AnswerForm()
+    else:
+        context["comments"] = (
+            Comment.objects.visible_to(request.user).filter(post=post).select_related("author")
+        )
+        context["comment_form"] = CommentForm()
+    return render(request, "posts/detail.html", context)
+
+
+def answers_for(request: AuthedRequest, question: Post) -> QuerySet[Answer]:
+    return (
+        Answer.objects.visible_to(request.user)
+        .filter(question=question)
+        .select_related("author", "endorsed_by")
+        .annotate(
+            score=Coalesce(Sum("votes__value"), 0),
+            my_vote=Coalesce(
+                Subquery(
+                    AnswerVote.objects.filter(answer=OuterRef("pk"), user=request.user).values(
+                        "value"
+                    )[:1]
+                ),
+                0,
+            ),
+        )
+        .order_by("-is_accepted", "-is_endorsed", "-score", "created_at")
     )
 
 
@@ -50,12 +103,17 @@ def post_edit(request: AuthedRequest, pk: int) -> HttpResponse:
     post = _visible_post(request, pk)
     if not post.can_edit(request.user):
         raise Http404
-    form = PostForm(request.POST or None, instance=post, author=request.user)
+    form_class = QuestionForm if post.is_question else PostForm
+    form = form_class(request.POST or None, instance=post, author=request.user)
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, _("Saved."))
         return redirect("post_detail", pk=post.pk)
-    return render(request, "posts/form.html", {"form": form, "editing": True, "post": post})
+    return render(
+        request,
+        "posts/form.html",
+        {"form": form, "editing": True, "post": post, "is_question": post.is_question},
+    )
 
 
 @require_POST
@@ -121,3 +179,71 @@ def post_react(request: AuthedRequest, pk: int) -> HttpResponse:
         post = get_object_or_404(feed_posts(request.user), pk=pk)
         return render(request, "posts/_like.html", {"post": post})
     return redirect("post_detail", pk=post.pk)
+
+
+@require_POST
+@verified_required
+def answer_create(request: AuthedRequest, pk: int) -> HttpResponse:
+    question = _visible_post(request, pk)
+    if not question.is_question:
+        raise Http404
+    form = AnswerForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, _("Write something first."))
+        return redirect("post_detail", pk=question.pk)
+    answer = form.save(commit=False)
+    answer.question = question
+    answer.author = request.user
+    answer.save()
+    return redirect(f"{question.get_absolute_url()}#answer-{answer.pk}")
+
+
+@require_POST
+@verified_required
+def answer_accept(request: AuthedRequest, pk: int) -> HttpResponse:
+    answer = get_object_or_404(
+        Answer.objects.visible_to(request.user).select_related("question"), pk=pk
+    )
+    question = answer.question
+    if question.author_id != request.user.pk:
+        raise Http404  # only the asker accepts
+    accept = request.POST.get("accept") == "1"
+    with transaction.atomic():
+        # Lock the question's answers so two clicks can't leave two accepted.
+        list(Answer.objects.select_for_update().filter(question=question))
+        Answer.objects.filter(question=question, is_accepted=True).update(is_accepted=False)
+        if accept:
+            Answer.objects.filter(pk=answer.pk).update(is_accepted=True)
+    return redirect(f"{question.get_absolute_url()}#answer-{answer.pk}")
+
+
+@require_POST
+@verified_required
+def answer_delete(request: AuthedRequest, pk: int) -> HttpResponse:
+    answer = get_object_or_404(Answer.objects.visible_to(request.user), pk=pk)
+    if not answer.can_delete(request.user):
+        raise Http404
+    answer.delete()
+    messages.success(request, _("Deleted."))
+    return redirect("post_detail", pk=answer.question_id)
+
+
+@require_POST
+@verified_required
+def answer_vote(request: AuthedRequest, pk: int) -> HttpResponse:
+    answer = get_object_or_404(
+        Answer.objects.visible_to(request.user).select_related("question"), pk=pk
+    )
+    if answer.author_id == request.user.pk:
+        raise Http404  # no voting on your own answer
+    value = request.POST.get("value")
+    if value in {"1", "-1"}:
+        AnswerVote.objects.update_or_create(
+            user=request.user, answer=answer, defaults={"value": int(value)}
+        )
+    else:
+        AnswerVote.objects.filter(user=request.user, answer=answer).delete()
+    if request.headers.get("HX-Request") == "true":
+        fresh = answers_for(request, answer.question).get(pk=answer.pk)
+        return render(request, "posts/_vote.html", {"answer": fresh})
+    return redirect(f"{answer.question.get_absolute_url()}#answer-{answer.pk}")

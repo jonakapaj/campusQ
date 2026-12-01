@@ -91,6 +91,7 @@ dependencies = [
     { name = "nh3" },
     { name = "pillow" },
     { name = "psycopg", extra = ["binary"] },
+    { name = "pygments" },
 ]
 
 [package.dev-dependencies]
@@ -113,6 +114,7 @@ requires-dist = [
     { name = "nh3", specifier = ">=0.3.8" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2" },
+    { name = "pygments", specifier = ">=2.21.0" },
 ]
 
 [package.metadata.requires-dev]

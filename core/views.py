@@ -33,8 +33,12 @@ def feed(request: AuthedRequest) -> HttpResponse:
     posts = feed_posts(user)
     if tab == "following":
         # Still inside visible_to(): following someone never reveals posts you couldn't see.
+        # Anonymous questions never come in via "people you follow": that alone
+        # would tell you who asked.
         posts = posts.filter(
-            Q(author__in=followed_users) | Q(course__in=followed_courses) | Q(author=user)
+            Q(author__in=followed_users, is_anonymous=False)
+            | Q(course__in=followed_courses)
+            | Q(author=user)
         )
     page = Paginator(posts, PAGE_SIZE).get_page(request.GET.get("page"))
     return render(

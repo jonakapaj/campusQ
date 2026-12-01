@@ -1,0 +1,18 @@
+{% load i18n %}
+<div id="vote-{{ answer.pk }}" class="inline-flex items-center gap-1">
+  {% if answer.author_id == user.pk %}
+    <span class="muted" title="{% translate 'Score' %}">▲ {{ answer.score }}</span>
+  {% else %}
+    <form method="post" action="{% url 'answer_vote' answer.pk %}" hx-post="{% url 'answer_vote' answer.pk %}" hx-target="#vote-{{ answer.pk }}" hx-swap="outerHTML">
+      {% csrf_token %}
+      <input type="hidden" name="value" value="{% if answer.my_vote == 1 %}0{% else %}1{% endif %}">
+      <button type="submit" class="rounded-md px-1.5 py-0.5 hover:bg-stone-100 dark:hover:bg-stone-800 {% if answer.my_vote == 1 %}text-brand-600{% else %}muted{% endif %}" aria-pressed="{% if answer.my_vote == 1 %}true{% else %}false{% endif %}" title="{% translate 'Helpful' %}">▲<span class="sr-only">{% translate "Helpful" %}</span></button>
+    </form>
+    <span class="min-w-6 text-center font-medium">{{ answer.score }}</span>
+    <form method="post" action="{% url 'answer_vote' answer.pk %}" hx-post="{% url 'answer_vote' answer.pk %}" hx-target="#vote-{{ answer.pk }}" hx-swap="outerHTML">
+      {% csrf_token %}
+      <input type="hidden" name="value" value="{% if answer.my_vote == -1 %}0{% else %}-1{% endif %}">
+      <button type="submit" class="rounded-md px-1.5 py-0.5 hover:bg-stone-100 dark:hover:bg-stone-800 {% if answer.my_vote == -1 %}text-brand-600{% else %}muted{% endif %}" aria-pressed="{% if answer.my_vote == -1 %}true{% else %}false{% endif %}" title="{% translate 'Not helpful' %}">▼<span class="sr-only">{% translate "Not helpful" %}</span></button>
+    </form>
+  {% endif %}
+</div>
