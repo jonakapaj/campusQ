@@ -28,4 +28,40 @@
     {% translate "Professors are verified by an admin, and their answers carry a badge." as body %}
     {% include "core/_feature_card.html" with icon="🎓" title=title body=body %}
   </section>
+
+  <section class="mx-auto mt-20 max-w-3xl" aria-labelledby="how-title">
+    <h2 id="how-title" class="text-center text-2xl font-bold tracking-tight">{% translate "How it works" %}</h2>
+    <ol class="mt-8 grid gap-4 sm:grid-cols-3">
+      <li class="card"><p class="text-sm font-semibold text-brand-600">1</p><p class="mt-1 font-semibold">{% translate "Sign up with your university email" %}</p><p class="mt-1 text-sm muted">{% translate "Any address ending in .edu.al. We send you a code to confirm it's really yours." %}</p></li>
+      <li class="card"><p class="text-sm font-semibold text-brand-600">2</p><p class="mt-1 font-semibold">{% translate "Follow your courses" %}</p><p class="mt-1 text-sm muted">{% translate "Your feed fills with posts and questions from your courses and classmates." %}</p></li>
+      <li class="card"><p class="text-sm font-semibold text-brand-600">3</p><p class="mt-1 font-semibold">{% translate "Ask, answer, share" %}</p><p class="mt-1 text-sm muted">{% translate "The best answers rise to the top, and professors can endorse them." %}</p></li>
+    </ol>
+  </section>
+
+  <section class="mx-auto mt-20 max-w-3xl card" aria-labelledby="privacy-title">
+    <h2 id="privacy-title" class="text-xl font-bold tracking-tight">🔒 {% translate "Built to keep students safe" %}</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li>{% translate "Only verified university members can see profiles and posts. Nothing is public on the internet." %}</li>
+      <li>{% translate "Posts stay inside your university. Other universities can't read them." %}</li>
+      <li>{% translate "Anonymous questions hide your name from other students." %}</li>
+      <li>{% translate "Location data is removed from every photo you upload." %}</li>
+      <li>{% translate "Anything can be reported, and admins review every report." %}</li>
+      <li>{% translate "You can delete your account and everything you posted at any time." %}</li>
+    </ul>
+  </section>
+
+  <section class="mx-auto mt-20 max-w-2xl" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="text-center text-2xl font-bold tracking-tight">{% translate "Questions" %}</h2>
+    <div class="mt-6 space-y-3">
+      <details class="card"><summary class="cursor-pointer font-semibold">{% translate "Is CampusQ free?" %}</summary><p class="mt-2 text-sm muted">{% translate "Yes. It's free for every student and professor." %}</p></details>
+      <details class="card"><summary class="cursor-pointer font-semibold">{% translate "My university isn't listed. Can I join?" %}</summary><p class="mt-2 text-sm muted">{% translate "Yes, if your email ends in .edu.al. Sign up and an admin will add your university." %}</p></details>
+      <details class="card"><summary class="cursor-pointer font-semibold">{% translate "Who can see my anonymous questions?" %}</summary><p class="mt-2 text-sm muted">{% translate "Other students never see your name. Professors of that course and CampusQ admins can, so that nobody abuses anonymity." %}</p></details>
+      <details class="card"><summary class="cursor-pointer font-semibold">{% translate "I'm a professor. How do I get the badge?" %}</summary><p class="mt-2 text-sm muted">{% translate "Sign up with your university email, then choose “I'm a professor” on your profile. An admin verifies you by hand." %}</p></details>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-20 max-w-2xl text-center">
+    <h2 class="text-2xl font-bold tracking-tight">{% translate "Your classmates are already asking." %}</h2>
+    <a href="{% url 'account_signup' %}" class="btn-primary mt-6 px-5 py-2.5">{% translate "Create an account" %}</a>
+  </section>
 {% endblock %}

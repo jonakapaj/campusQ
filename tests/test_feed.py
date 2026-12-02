@@ -143,3 +143,25 @@ def test_feed_query_count_is_flat(
         feed(client, tab="university")
 
     assert len(large) == len(small)
+
+
+@pytest.mark.django_db
+def test_landing_page_explains_privacy_and_has_faq(client: Client) -> None:
+    html = feed(client)
+
+    assert "Si funksionon" in html
+    assert "Ndërtuar për sigurinë e studentëve" in html
+    assert "<details" in html
+    assert html.count(reverse("account_signup")) >= 2
+
+
+@pytest.mark.django_db
+def test_phones_get_a_bottom_navigation(client: Client, ana: User) -> None:
+    client.force_login(ana)
+
+    html = feed(client)
+
+    nav = html.split('class="fixed inset-x-0 bottom-0')[1].split("</nav>")[0]
+    for name in ("home", "question_list", "search", "university_list"):
+        assert reverse(name) in nav
+    assert reverse("profile", args=[ana.pk]) in nav

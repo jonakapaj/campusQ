@@ -234,6 +234,18 @@ Milestone 5 (2026-11-25):
   migrate + createcachetable + `check --deploy`. Admin path from
   `DJANGO_ADMIN_URL`. Tailwind sources moved to `assets/`.
 
+Milestone 6 (2026-11-25):
+- Notifications are created explicitly from views (`notifications/services.py`),
+  never for your own actions, actor stored as NULL when it must stay
+  anonymous. The list re-applies post visibility (hidden posts vanish).
+- Search: Postgres full text on a stored `search_vector` (GIN index) with a
+  custom `albanian_unaccent` config (simple + unaccent; no Albanian stemmer
+  exists). Title weighs more than body. People/courses use `unaccent__icontains`.
+  Never searches authors of posts, so names can't surface anonymous questions.
+- `seed_demo` uses fake `demo-*.edu.al` domains, refuses with DEBUG off.
+- Phones get a bottom navigation bar (the header nav is desktop-only).
+- Screenshots are taken with Playwright against `seed_demo` data.
+
 Known email domains (researched 2026-11-24; verify before seeding):
 - University of Tirana: students get `name_surname.<faculty>student@unitir.edu.al`
   (faculty code is in the local part, not a subdomain). Confirmed on unitir.edu.al.
@@ -280,7 +292,7 @@ Known email domains (researched 2026-11-24; verify before seeding):
        - [x] 5e account deletion
        - [x] 5f deploy setup (Dockerfile, fly.toml, docs/DEPLOY.md, CI image build)
        - [ ] 5g deploy publicly: needs the user's Fly.io account (docs/DEPLOY.md)
-6. [ ] **Growth**: notifications, Postgres full-text search (with Albanian
+6. [x] **Growth**: notifications, Postgres full-text search (with Albanian
        characters), seed/demo data, landing page in Albanian, README with
        screenshots + architecture diagram
 7. [ ] **Stretch**: background tasks for email/notifications, real-time

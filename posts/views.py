@@ -10,6 +10,7 @@ from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
 from core.ratelimit import MINUTE, ratelimit
+from notifications import services as notify
 from posts.forms import AnswerForm, CommentForm, PostForm, QuestionForm
 from posts.models import Answer, AnswerVote, Comment, Post, PostReaction
 from posts.queries import feed_posts
@@ -153,6 +154,7 @@ def comment_create(request: AuthedRequest, pk: int) -> HttpResponse:
     comment.post = post
     comment.author = request.user
     comment.save()
+    notify.comment_created(comment)
     if htmx:
         return render(
             request,
@@ -206,6 +208,7 @@ def answer_create(request: AuthedRequest, pk: int) -> HttpResponse:
     answer.question = question
     answer.author = request.user
     answer.save()
+    notify.answer_created(answer)
     return redirect(f"{question.get_absolute_url()}#answer-{answer.pk}")
 
 
@@ -225,6 +228,7 @@ def answer_accept(request: AuthedRequest, pk: int) -> HttpResponse:
         Answer.objects.filter(question=question, is_accepted=True).update(is_accepted=False)
         if accept:
             Answer.objects.filter(pk=answer.pk).update(is_accepted=True)
+            notify.answer_accepted(answer)
     return redirect(f"{question.get_absolute_url()}#answer-{answer.pk}")
 
 
@@ -270,6 +274,8 @@ def answer_endorse(request: AuthedRequest, pk: int) -> HttpResponse:
     if not answer.can_endorse(request.user):
         raise Http404
     if request.POST.get("endorse") == "1":
+        if not answer.is_endorsed:
+            notify.answer_endorsed(answer, request.user)
         answer.is_endorsed, answer.endorsed_by = True, request.user
     else:
         answer.is_endorsed, answer.endorsed_by = False, None
