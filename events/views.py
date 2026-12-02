@@ -17,7 +17,7 @@ from events.models import Event, EventAttendance, EventQuerySet
 def _events(request: AuthedRequest) -> EventQuerySet:
     return (
         Event.objects.visible_to(request.user)
-        .select_related("organizer")
+        .select_related("organizer__professor_profile__faculty")
         .annotate(
             going_count=Count("attendance", distinct=True),
             going=Exists(EventAttendance.objects.filter(event=OuterRef("pk"), user=request.user)),

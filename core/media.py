@@ -6,19 +6,20 @@ user, or of an image of a post the requester can see. Anything else, including
 """
 
 from django.core.files.storage import default_storage
+from django.db.models import Q
 from django.http import FileResponse, Http404, HttpResponseBase
 
 from accounts.models import User
 from core.auth import AuthedRequest, verified_required
-from posts.models import Post, PostImage
+from posts.models import PostImage, visible_post_q
 
 
 def _allowed(request: AuthedRequest, path: str) -> bool:
     if path.startswith("avatars/"):
-        return User.objects.filter(avatar=path, is_active=True).exists()
+        return User.objects.filter(Q(avatar=path) | Q(avatar_small=path), is_active=True).exists()
     if path.startswith("posts/"):
         return PostImage.objects.filter(
-            image=path, post__in=Post.objects.visible_to(request.user)
+            Q(image=path) | Q(thumbnail=path), visible_post_q(request.user, "post__")
         ).exists()
     return False
 

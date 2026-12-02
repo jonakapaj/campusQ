@@ -1,0 +1,7 @@
+{% comment %}Empty state with a next step.
+Usage: {% translate "No posts yet." as text %}{% include "core/_empty.html" with icon="📝" text=text action_url=url action_label=label %}{% endcomment %}
+<div class="empty-state mt-4">
+  <span class="empty-state-icon" aria-hidden="true">{{ icon|default:"✨" }}</span>
+  <p>{{ text }}</p>
+  {% if action_url %}<a href="{{ action_url }}" class="{{ action_class|default:'btn-primary' }}">{{ action_label }}</a>{% endif %}
+</div>

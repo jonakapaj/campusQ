@@ -12,6 +12,8 @@ from tests.factories import (
     UniversityFactory,
     UserFactory,
     professor,
+    teach,
+    unverified_professor,
 )
 from universities.models import University
 
@@ -122,7 +124,7 @@ def test_university_page_query_count_does_not_grow_with_faculties(
 def test_course_page_shows_professors_with_badge(client: Client, student: User) -> None:
     course = CourseFactory.create(university=student.university, name="Algoritme")
     prof = professor(display_name="Prof. Dritan Çela")
-    course.professors.add(prof)
+    teach(prof, course)
     client.force_login(student)
 
     html = client.get(reverse("course_detail", args=[course.pk])).content.decode()
@@ -153,19 +155,61 @@ def test_course_faculty_must_belong_to_the_same_university() -> None:
 
 
 @pytest.mark.django_db
-def test_course_professor_choices_are_only_verified_professors() -> None:
-    from django.forms import modelform_factory
+def test_course_page_lists_only_verified_professors(
+    client: Client, student: User, uni: University
+) -> None:
+    from django.utils import timezone
 
-    from universities.models import Course
+    from accounts.models import ProfessorProfile
 
-    student = UserFactory.create()
-    pending = UserFactory.create(
-        role=User.Role.PROFESSOR, professor_status=User.ProfessorStatus.PENDING
-    )
-    verified = professor()
-    field = modelform_factory(Course, fields=("professors",))().fields["professors"]
+    course = CourseFactory.create(university=uni)
+    verified = professor(university=uni, display_name="I Verifikuari")
+    unverified = unverified_professor(university=uni, display_name="I Paverifikuari")
+    revoked = professor(university=uni, display_name="I Revokuari")
+    for p in (verified, unverified, revoked):
+        teach(p, course)
+    ProfessorProfile.objects.filter(user=revoked).update(revoked_at=timezone.now())
+    client.force_login(student)
 
-    choices = set(field.queryset)  # type: ignore[attr-defined]
-    assert verified in choices
-    assert student not in choices
-    assert pending not in choices
+    html = client.get(reverse("course_detail", args=[course.pk])).content.decode()
+
+    assert "I Verifikuari" in html
+    assert "I Paverifikuari" not in html
+    assert "I Revokuari" not in html
+
+
+@pytest.mark.django_db
+def test_course_list_is_cached_and_refreshed_on_change(
+    client: Client, student: User, uni: University
+) -> None:
+    fac = FacultyFactory.create(university=uni)
+    CourseFactory.create(university=uni, faculty=fac, name="Lënda e parë")
+    client.force_login(student)
+    url = reverse("university_detail", args=[uni.pk])
+    client.get(url)
+
+    with CaptureQueriesContext(connection) as cached:
+        html = client.get(url).content.decode()
+    assert "Lënda e parë" in html
+    assert not any("universities_course" in q["sql"] for q in cached.captured_queries)
+
+    CourseFactory.create(university=uni, faculty=fac, name="Lënda e dytë")
+    assert "Lënda e dytë" in client.get(url).content.decode()
+
+
+@pytest.mark.django_db
+def test_cached_course_list_is_the_same_for_everyone_and_has_nothing_personal(
+    client: Client, uni: University
+) -> None:
+    CourseFactory.create(university=uni, faculty=FacultyFactory.create(university=uni))
+    ana = UserFactory.create(university=uni, display_name="Ana Unike")
+    ben = UserFactory.create(university=uni, display_name="Ben Unik")
+    client.force_login(ana)
+    client.get(reverse("university_detail", args=[uni.pk]))  # Ana fills the cache
+    client.force_login(ben)
+
+    html = client.get(reverse("university_detail", args=[uni.pk])).content.decode()
+    section = html.split("Fakultetet dhe lëndët")[1]
+
+    assert "Ana Unike" not in section
+    assert "csrfmiddlewaretoken" not in section

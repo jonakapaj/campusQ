@@ -9,7 +9,7 @@
     </div>
     <p class="mt-1 text-sm muted">{% translate "Talks, workshops and meetups at your university." %}</p>
     <div class="mt-6 space-y-3">
-      {% for event in events %}{% include "events/_card.html" %}{% empty %}<p class="card text-sm muted">{% translate "No upcoming events." %}</p>{% endfor %}
+      {% for event in events %}{% include "events/_card.html" %}{% empty %}{% translate "No upcoming events. Organizing a talk or a meetup? Add it here." as text %}{% translate "New event" as label %}{% url 'event_create' as new_url %}{% include "core/_empty.html" with icon="📅" text=text action_url=new_url action_label=label %}{% endfor %}
     </div>
   </div>
 {% endblock %}

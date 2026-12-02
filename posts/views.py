@@ -1,8 +1,7 @@
 from django.contrib import messages
 from django.contrib.postgres.search import TrigramWordSimilarity
-from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import F, Func, OuterRef, Q, QuerySet, Subquery, Sum
+from django.db.models import Exists, F, Func, OuterRef, QuerySet, Subquery, Sum
 from django.db.models.functions import Coalesce
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -10,6 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from core.auth import AuthedRequest, verified_required
+from core.pagination import keyset_page, more_url
 from core.ratelimit import MINUTE, ratelimit
 from core.text import strip_accents
 from notifications import services as notify
@@ -21,7 +21,9 @@ from posts.queries import feed_posts
 def _visible_post(request: AuthedRequest, pk: int) -> Post:
     return get_object_or_404(
         Post.objects.visible_to(request.user)
-        .select_related("author", "author__university", "course", "university")
+        .select_related(
+            "author__university", "author__professor_profile__faculty", "course", "university"
+        )
         .prefetch_related("images"),
         pk=pk,
     )
@@ -59,14 +61,20 @@ def question_create(request: AuthedRequest) -> HttpResponse:
 def question_list(request: AuthedRequest) -> HttpResponse:
     show = request.GET.get("show", "all")
     questions = feed_posts(request.user).filter(kind=Post.Kind.QUESTION)
+    visible_answers = Answer.objects.visible_to(request.user).filter(question=OuterRef("pk"))
     if show == "unanswered":
-        questions = questions.filter(Q(answer_count=0))  # annotation from feed_posts
+        # NOT EXISTS stops at the first answer; counting them all was 100x slower.
+        questions = questions.filter(~Exists(visible_answers))
     elif show == "unsolved":
-        questions = questions.filter(Q(has_accepted=False))
+        questions = questions.filter(~Exists(visible_answers.filter(is_accepted=True)))
     else:
         show = "all"
-    page = Paginator(questions, 20).get_page(request.GET.get("page"))
-    return render(request, "posts/questions.html", {"page": page, "show": show})
+    page = keyset_page(questions, request.GET.get("cursor"), 20)
+    next_url = more_url(page, show=show)
+    context = {"items": page.items, "more_url": next_url, "show": show}
+    if request.headers.get("HX-Request") == "true":
+        return render(request, "core/_post_items.html", context)
+    return render(request, "posts/questions.html", context)
 
 
 @verified_required
@@ -74,16 +82,14 @@ def post_detail(request: AuthedRequest, pk: int) -> HttpResponse:
     post = get_object_or_404(feed_posts(request.user), pk=pk)
     context: dict[str, object] = {"post": post}
     if post.is_question:
-        context["can_endorse"] = (
-            request.user.is_verified_professor
-            and post.course_id is not None
-            and request.user.taught_courses.filter(pk=post.course_id).exists()
-        )
+        context["can_endorse"] = request.user.teaches(post.course_id)
         context["answers"] = answers_for(request, post)
         context["answer_form"] = AnswerForm()
     else:
         context["comments"] = (
-            Comment.objects.visible_to(request.user).filter(post=post).select_related("author")
+            Comment.objects.visible_to(request.user)
+            .filter(post=post)
+            .select_related("author__professor_profile__faculty")
         )
         context["comment_form"] = CommentForm()
     return render(request, "posts/detail.html", context)
@@ -93,7 +99,7 @@ def answers_for(request: AuthedRequest, question: Post) -> QuerySet[Answer]:
     return (
         Answer.objects.visible_to(request.user)
         .filter(question=question)
-        .select_related("author", "endorsed_by")
+        .select_related("author__professor_profile__faculty", "endorsed_by")
         .annotate(
             score=Coalesce(Sum("votes__value"), 0),
             my_vote=Coalesce(

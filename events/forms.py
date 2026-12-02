@@ -17,6 +17,11 @@ class DateTimeInput(forms.DateTimeInput):
 
 
 class EventForm(forms.ModelForm[Event]):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        if not self.is_bound:
+            self.fields["title"].widget.attrs["autofocus"] = True
+
     class Meta:
         model = Event
         fields = ("title", "association", "starts_at", "ends_at", "location", "description")

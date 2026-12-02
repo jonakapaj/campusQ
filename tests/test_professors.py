@@ -4,7 +4,7 @@ from django.test import Client
 from django.urls import reverse
 
 from accounts import professors
-from accounts.models import ProfessorRequest, User
+from accounts.models import ProfessorRequest, StudentProfile, User
 from tests.factories import CourseFactory, UniversityFactory, UserFactory
 from universities.models import University
 
@@ -38,7 +38,9 @@ def test_student_can_request_and_becomes_pending(client: Client, student: User) 
     request_professor(client)
 
     student.refresh_from_db()
-    assert student.professor_status == User.ProfessorStatus.PENDING
+    request = professors.latest_request(student)
+    assert request is not None
+    assert request.status == ProfessorRequest.Status.PENDING
     assert student.role == User.Role.STUDENT  # not a professor until approved
     assert not student.is_verified_professor
     assert ProfessorRequest.objects.get().user == student
@@ -123,7 +125,8 @@ def test_admin_approves_with_courses(
     assert student.is_verified_professor
     assert req.status == ProfessorRequest.Status.APPROVED
     assert req.reviewed_by == admin
-    assert list(student.taught_courses.all()) == [course]
+    assert list(student.professor_profile.courses_taught.all()) == [course]
+    assert not StudentProfile.objects.filter(user=student).exists()  # swapped
     assert len(mail.outbox) == 1
     assert "Profesor i verifikuar" in mail.outbox[0].subject
 
@@ -142,7 +145,10 @@ def test_admin_rejects_with_a_note(
         )
 
     student.refresh_from_db()
-    assert student.professor_status == User.ProfessorStatus.REJECTED
+    assert not student.is_verified_professor
+    request = professors.latest_request(student)
+    assert request is not None
+    assert request.status == ProfessorRequest.Status.REJECTED
     assert student.role == User.Role.STUDENT
     assert "Na dërgo një lidhje." in mail.outbox[0].body
 
@@ -217,7 +223,7 @@ def test_cannot_assign_another_universitys_course(
 
     student.refresh_from_db()
     assert not student.is_verified_professor  # the form is rejected as a whole
-    assert not foreign.professors.exists()
+    assert not foreign.professor_profiles.exists()
 
 
 @pytest.mark.django_db
@@ -228,4 +234,4 @@ def test_service_also_refuses_foreign_courses(student: User, admin: User) -> Non
         professors.submit_request(student, title="t", message="m"), admin=admin, courses=[foreign]
     )
 
-    assert not foreign.professors.exists()
+    assert not foreign.professor_profiles.exists()

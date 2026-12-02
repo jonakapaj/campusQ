@@ -1,38 +1,287 @@
-/* Tailwind entry point. Built to static/css/app.css by ./scripts/tailwind.sh.
-   source("..") scans the whole project for class names, respecting .gitignore
-   (so .venv is skipped). */
+/* CampusQ design system. Built to static/css/app.css by ./scripts/tailwind.sh.
+   source("..") scans the project for class names, respecting .gitignore. */
 @import "tailwindcss" source("..");
 /* Code highlighting (generated: uv run pygmentize -S github-dark -f html -a .codehilite) */
 @import "./pygments.css";
 
+/* --- Tokens ------------------------------------------------------------------
+   Semantic colours: templates say *what* something is (surface, ink, line), and
+   dark mode only redefines the tokens below. Avoid raw stone-* in templates. */
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
+
   --color-brand-50: #fef2f2;
   --color-brand-100: #fde3e3;
   --color-brand-500: #e0282e;
   --color-brand-600: #c81e24;
   --color-brand-700: #a5181d;
+
+  --color-canvas: #fafaf9; /* page background */
+  --color-surface: #ffffff; /* cards, header, inputs */
+  --color-surface-muted: #f5f5f4; /* tracks, comment bubbles, code */
+  --color-line: #e7e5e4; /* borders */
+  --color-line-strong: #d6d3d1; /* input borders */
+  --color-ink: #1c1917; /* text */
+  --color-ink-muted: #57534e; /* secondary text: 7.4:1 on white (WCAG AAA) */
+  --color-accent: #b91c1c; /* links and active states: 6.5:1 on white */
+
+  --color-success-soft: #ecfdf5;
+  --color-success-ink: #065f46;
+  --color-success-line: #a7f3d0;
+  --color-warn-soft: #fffbeb;
+  --color-warn-ink: #92400e;
+  --color-warn-line: #fde68a;
+  --color-danger-soft: #fef2f2;
+  --color-danger-ink: #991b1b;
+  --color-danger-line: #fecaca;
+  --color-info-soft: #eff6ff;
+  --color-info-ink: #1e40af;
+  --color-info-line: #bfdbfe;
+
+  /* Type scale (rem): 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 48 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
 }
 
-/* Shared controls. Forms render plain Django widgets inside .form, so input styling
-   lives here rather than in Python widget attrs. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #0c0a09;
+    --color-surface: #1c1917;
+    --color-surface-muted: #292524;
+    --color-line: #292524;
+    --color-line-strong: #44403c;
+    --color-ink: #f5f5f4;
+    --color-ink-muted: #a8a29e; /* 7.0:1 on the dark surface */
+    --color-accent: #fca5a5;
+
+    --color-success-soft: rgb(16 185 129 / 0.12);
+    --color-success-ink: #a7f3d0;
+    --color-success-line: rgb(16 185 129 / 0.3);
+    --color-warn-soft: rgb(245 158 11 / 0.12);
+    --color-warn-ink: #fde68a;
+    --color-warn-line: rgb(245 158 11 / 0.3);
+    --color-danger-soft: rgb(239 68 68 / 0.12);
+    --color-danger-ink: #fecaca;
+    --color-danger-line: rgb(239 68 68 / 0.3);
+    --color-info-soft: rgb(59 130 246 / 0.12);
+    --color-info-ink: #bfdbfe;
+    --color-info-line: rgb(59 130 246 / 0.3);
+  }
+}
+
+/* --- Base -------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  /* One visible focus ring for everything you can reach with the keyboard. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+  /* Inputs scrolled into view (e.g. by the on-screen keyboard) keep some room. */
+  input,
+  textarea,
+  select {
+    scroll-margin-block: 6rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* --- Components ---------------------------------------------------------------- */
 @layer components {
+  /* Buttons. Tap targets are 44px tall on phones (WCAG 2.5.5), compact on desktop. */
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  .btn-ghost {
+    @apply relative inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-9;
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+    @apply bg-brand-600 text-white shadow-xs hover:bg-brand-700;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800;
+    @apply border border-line-strong bg-surface text-ink hover:bg-surface-muted;
   }
-  .card {
-    @apply rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6 dark:border-stone-800 dark:bg-stone-900;
+  .btn-danger {
+    @apply bg-red-700 text-white hover:bg-red-800;
+  }
+  .btn-ghost {
+    @apply px-2 text-ink-muted hover:bg-surface-muted hover:text-ink;
+  }
+  /* Small inline actions (report, delete): still a 44px target on phones. */
+  .action,
+  .action-danger {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 text-sm text-ink-muted hover:bg-surface-muted hover:text-ink sm:min-h-8 sm:min-w-8;
+  }
+  .action-danger {
+    @apply hover:text-red-700 dark:hover:text-red-300;
+  }
+  /* Submitting: a spinner, no double submits (see app.js). */
+  [aria-busy="true"]:is(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost, .action, .action-danger) {
+    @apply pointer-events-none text-transparent;
+  }
+  [aria-busy="true"]:is(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost, .action, .action-danger)::after {
+    content: "";
+    @apply absolute inset-0 m-auto size-4 animate-spin rounded-full border-2 border-current border-t-transparent text-ink-muted;
+  }
+  .btn-primary[aria-busy="true"]::after {
+    @apply text-white;
+  }
+
+  /* A 44px tap area around a short standalone link, without moving the layout. */
+  .hit {
+    @apply -my-3 inline-block py-3 sm:my-0 sm:py-0;
+  }
+  .link {
+    @apply font-medium text-accent underline-offset-2 hover:underline;
   }
   .muted {
-    @apply text-stone-600 dark:text-stone-400;
+    @apply text-ink-muted;
   }
-  .badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1;
+
+  .card,
+  .card-link,
+  .empty-state {
+    @apply rounded-2xl border border-line bg-surface p-5 shadow-xs sm:p-6;
   }
+  .card-link {
+    @apply block transition-colors hover:border-brand-500;
+  }
+
+  .alert,
+  .alert-info,
+  .alert-warn,
+  .alert-error,
+  .alert-success {
+    @apply rounded-lg px-4 py-3 text-sm ring-1;
+  }
+  .alert-info {
+    @apply bg-info-soft text-info-ink ring-info-line;
+  }
+  .alert-warn {
+    @apply bg-warn-soft text-warn-ink ring-warn-line;
+  }
+  .alert-error {
+    @apply bg-danger-soft text-danger-ink ring-danger-line;
+  }
+  .alert-success {
+    @apply bg-success-soft text-success-ink ring-success-line;
+  }
+
+  .badge,
+  .badge-success,
+  .badge-brand,
+  .badge-neutral,
+  .badge-danger,
+  .badge-professor {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 align-middle text-xs font-medium ring-1;
+  }
+  .badge-success {
+    @apply bg-success-soft text-success-ink ring-success-line;
+  }
+  .badge-brand {
+    @apply bg-brand-50 text-brand-700 ring-brand-100 dark:bg-brand-500/15 dark:text-brand-100 dark:ring-brand-500/30;
+  }
+  .badge-neutral {
+    @apply bg-surface-muted text-ink-muted ring-line;
+  }
+  .badge-danger {
+    @apply bg-danger-soft text-danger-ink ring-danger-line;
+  }
+  /* The one Verified Professor badge ({% user_badge %}). */
+  .badge-professor {
+    @apply bg-success-soft text-success-ink ring-success-line;
+  }
+
+  /* Segmented tabs: <nav class="tabs"><a class="tab" aria-current="page">… */
+  .tabs {
+    @apply inline-flex gap-1 rounded-lg bg-surface-muted p-1 text-sm whitespace-nowrap;
+  }
+  .tab {
+    @apply inline-flex min-h-11 items-center rounded-md px-3 font-medium text-ink-muted hover:text-ink sm:min-h-8;
+  }
+  .tab[aria-current="page"] {
+    @apply bg-surface text-ink shadow-xs;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center gap-3 py-10 text-center text-sm text-ink-muted;
+  }
+  .empty-state-icon {
+    @apply text-3xl;
+  }
+
+  /* Skeleton while HTMX loads more (respects reduced motion via base layer). */
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-surface-muted;
+  }
+  .htmx-request .htmx-hide-while-loading {
+    @apply hidden;
+  }
+  .htmx-indicator {
+    @apply hidden;
+  }
+  .htmx-request .htmx-indicator,
+  .htmx-request.htmx-indicator {
+    @apply block;
+  }
+
+  /* Answers by verified professors: a subtle accent, weaker than "accepted". */
+  .answer-professor {
+    @apply border-l-4 border-l-brand-500;
+  }
+
+  /* Forms render plain Django widgets inside .form. */
+  .form input:where([type="email"], [type="password"], [type="text"], [type="number"], [type="search"], [type="url"], [type="datetime-local"]),
+  .form select,
+  .form textarea,
+  .field {
+    @apply block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-base text-ink shadow-xs placeholder:text-ink-muted focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none sm:min-h-10 sm:text-sm;
+  }
+  .form [aria-invalid="true"] {
+    @apply border-red-600 focus:ring-red-500/30;
+  }
+  .form input[type="file"] {
+    @apply block min-h-11 w-full text-sm file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-surface-muted file:px-3 file:font-medium file:text-ink;
+  }
+  .form input[type="radio"],
+  .form input[type="checkbox"] {
+    @apply size-5 accent-brand-600 sm:size-4;
+  }
+  .form input[type="radio"] {
+    @apply mr-2;
+  }
+  .form label:has(> input[type="radio"]),
+  .form label:has(> input[type="checkbox"]) {
+    @apply flex min-h-11 items-center gap-2 text-sm sm:min-h-8;
+  }
+  .form .helptext ul {
+    @apply mt-1 list-disc pl-4;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm text-danger-ink;
+  }
+
   /* Rendered Markdown (already sanitized server-side). */
   .prose-post {
     @apply text-sm leading-6 break-words;
@@ -41,7 +290,7 @@
     @apply mt-3;
   }
   .prose-post a {
-    @apply font-medium text-brand-600 underline dark:text-brand-100;
+    @apply font-medium text-accent underline;
   }
   .prose-post ul {
     @apply list-disc pl-5;
@@ -50,10 +299,10 @@
     @apply list-decimal pl-5;
   }
   .prose-post blockquote {
-    @apply border-l-4 border-stone-300 pl-3 text-stone-600 dark:border-stone-700 dark:text-stone-400;
+    @apply border-l-4 border-line-strong pl-3 text-ink-muted;
   }
   .prose-post :not(pre) > code {
-    @apply rounded bg-stone-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-stone-800;
+    @apply rounded bg-surface-muted px-1 py-0.5 font-mono text-[0.85em];
   }
   .prose-post pre {
     @apply overflow-x-auto rounded-lg bg-stone-900 p-3 font-mono text-xs leading-5 text-stone-100;
@@ -64,37 +313,12 @@
   .prose-post h4 {
     @apply font-semibold;
   }
+  /* Wide tables scroll inside themselves, never the whole page. */
   .prose-post table {
-    @apply w-full text-left text-xs;
+    @apply block max-w-full overflow-x-auto text-left text-xs;
   }
   .prose-post th,
   .prose-post td {
-    @apply border border-stone-200 px-2 py-1 dark:border-stone-800;
-  }
-  .link {
-    @apply font-medium text-brand-600 hover:text-brand-700 hover:underline dark:text-brand-100;
-  }
-  .form input:where([type="email"], [type="password"], [type="text"], [type="number"], [type="search"], [type="url"], [type="datetime-local"]),
-  .form select,
-  .form textarea {
-    @apply block w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm shadow-xs placeholder:text-stone-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none dark:border-stone-700 dark:bg-stone-950;
-  }
-  .form input[aria-invalid="true"] {
-    @apply border-red-500;
-  }
-  .form input[type="file"] {
-    @apply block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-stone-100 file:px-3 file:py-1.5 file:font-medium dark:file:bg-stone-800;
-  }
-  .form input[type="radio"] {
-    @apply mr-2 accent-brand-600;
-  }
-  .form label:has(> input[type="radio"]) {
-    @apply flex items-center py-1 text-sm;
-  }
-  .form input[type="checkbox"] {
-    @apply size-4 rounded border-stone-300 accent-brand-600;
-  }
-  .form .helptext ul {
-    @apply mt-1 list-disc pl-4;
+    @apply border border-line px-2 py-1;
   }
 }

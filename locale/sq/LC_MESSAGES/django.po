@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 15:24+0100\n"
+"POT-Creation-Date: 2026-11-25 23:09+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -71,6 +71,30 @@ msgstr "Lejet"
 msgid "Important dates"
 msgstr "Data të rëndësishme"
 
+msgid "verification"
+msgstr "verifikimi"
+
+msgid "Verified"
+msgstr "I verifikuar"
+
+msgid "Revoked"
+msgstr "I revokuar"
+
+msgid "Not verified"
+msgstr "I paverifikuar"
+
+msgid "Revoke verification (removes the badge)"
+msgstr "Revoko verifikimin (heq shenjën)"
+
+msgid "Revoked."
+msgstr "U revokua."
+
+msgid "Restore verification"
+msgstr "Rikthe verifikimin"
+
+msgid "Restored."
+msgstr "U rikthye."
+
 msgid "Accounts"
 msgstr "Llogaritë"
 
@@ -113,6 +137,9 @@ msgstr "Fjalëkalimi aktual"
 msgid "Confirmation code"
 msgstr "Kodi i konfirmimit"
 
+msgid "Your password"
+msgstr "Fjalëkalimi yt"
+
 msgid "Student"
 msgstr "Student"
 
@@ -121,18 +148,6 @@ msgstr "Pedagog"
 
 msgid "Admin"
 msgstr "Administrator"
-
-msgid "None"
-msgstr "Asnjë"
-
-msgid "Pending"
-msgstr "Në pritje"
-
-msgid "Verified"
-msgstr "I verifikuar"
-
-msgid "Rejected"
-msgstr "I refuzuar"
 
 msgid "email address"
 msgstr "adresa e emailit"
@@ -143,20 +158,8 @@ msgstr "emri që shfaqet"
 msgid "role"
 msgstr "roli"
 
-msgid "professor status"
-msgstr "statusi i pedagogut"
-
 msgid "university"
 msgstr "universiteti"
-
-msgid "faculty"
-msgstr "fakulteti"
-
-msgid "field of study"
-msgstr "fusha e studimit"
-
-msgid "year of study"
-msgstr "viti i studimeve"
 
 msgid "bio"
 msgstr "biografia"
@@ -182,8 +185,14 @@ msgstr "përdorues"
 msgid "users"
 msgstr "përdoruesit"
 
+msgid "Pending"
+msgstr "Në pritje"
+
 msgid "Approved"
 msgstr "Miratuar"
+
+msgid "Rejected"
+msgstr "I refuzuar"
 
 msgid "title and department"
 msgstr "titulli dhe departamenti"
@@ -199,6 +208,75 @@ msgstr "kërkesë pedagogu"
 
 msgid "professor requests"
 msgstr "kërkesa pedagogësh"
+
+msgid "faculty"
+msgstr "fakulteti"
+
+msgid "study program"
+msgstr "programi i studimit"
+
+msgid "year of study"
+msgstr "viti i studimeve"
+
+msgid "my courses"
+msgstr "lëndët e mia"
+
+msgid "student profile"
+msgstr "profil studenti"
+
+msgid "student profiles"
+msgstr "profile studentësh"
+
+msgid "Prof. Dr."
+msgstr "Prof. Dr."
+
+msgid "Prof. Asoc. Dr."
+msgstr "Prof. Asoc. Dr."
+
+msgid "Dr."
+msgstr "Dr."
+
+msgid "Doc."
+msgstr "Doc."
+
+msgid "MSc."
+msgstr "MSc."
+
+msgid "Lecturer"
+msgstr "Lektor"
+
+msgid "academic title"
+msgstr "titulli akademik"
+
+msgid "department"
+msgstr "departamenti"
+
+msgid "office"
+msgstr "zyra"
+
+msgid "office hours"
+msgstr "orari i pritjes"
+
+msgid "courses taught"
+msgstr "lëndët që jep"
+
+msgid "verified at"
+msgstr "verifikuar më"
+
+msgid "revoked at"
+msgstr "revokuar më"
+
+msgid "professor profile"
+msgstr "profil pedagogu"
+
+msgid "professor profiles"
+msgstr "profile pedagogësh"
+
+msgid "Saved."
+msgstr "U ruajt."
+
+msgid "You're all set. Welcome to CampusQ!"
+msgstr "Gjithçka gati. Mirë se erdhe në CampusQ!"
 
 msgid "Title and department"
 msgstr "Titulli dhe departamenti"
@@ -248,6 +326,9 @@ msgstr "Kërkesa jote si pedagog në CampusQ"
 msgid "An admin could not verify your professor account."
 msgstr "Një administrator nuk mundi ta verifikojë llogarinë tënde si pedagog."
 
+msgid "Not set"
+msgstr "Pa zgjedhur"
+
 msgid "Photo"
 msgstr "Foto"
 
@@ -257,29 +338,38 @@ msgstr "JPEG, PNG ose WebP, deri në 5 MB. Pritet në formë katrore."
 msgid "Remove my photo"
 msgstr "Hiq foton time"
 
-msgid "Faculty"
-msgstr "Fakulteti"
-
-msgid "Field of study"
-msgstr "Fusha e studimit"
-
-msgid "Year of study"
-msgstr "Viti i studimeve"
-
 msgid "About you"
 msgstr "Rreth teje"
-
-msgid "For example: Computer Science, Law, Medicine."
-msgstr "Për shembull: Informatikë, Drejtësi, Mjekësi."
 
 msgid "Up to 500 characters. Everyone signed in to CampusQ can see it."
 msgstr "Deri në 500 karaktere. E sheh kushdo që ka hyrë në CampusQ."
 
-msgid "Not set"
-msgstr "Pa zgjedhur"
+msgid "Faculty"
+msgstr "Fakulteti"
 
-msgid "Your password"
-msgstr "Fjalëkalimi yt"
+msgid "Study program"
+msgstr "Programi i studimit"
+
+msgid "Year of study"
+msgstr "Viti i studimeve"
+
+msgid "For example: Computer Science, Law, Medicine."
+msgstr "Për shembull: Informatikë, Drejtësi, Mjekësi."
+
+msgid "Academic title"
+msgstr "Titulli akademik"
+
+msgid "Department"
+msgstr "Departamenti"
+
+msgid "Office"
+msgstr "Zyra"
+
+msgid "Office hours"
+msgstr "Orari i pritjes"
+
+msgid "e.g. Tuesday 10:00-12:00"
+msgstr "p.sh. e martë 10:00-12:00"
 
 msgid "I understand that this deletes everything and can't be undone."
 msgstr "E kuptoj që kjo fshin gjithçka dhe nuk mund të kthehet mbrapsht."
@@ -299,6 +389,63 @@ msgstr "Fshi përgjithmonë"
 
 msgid "Cancel"
 msgstr "Anulo"
+
+msgid "Welcome"
+msgstr "Mirë se erdhe"
+
+msgid "Setup progress"
+msgstr "Përparimi i konfigurimit"
+
+msgid "Courses"
+msgstr "Lëndët"
+
+msgid "People"
+msgstr "Njerëz"
+
+#, python-format
+msgid "Step %(step)s of %(steps)s"
+msgstr "Hapi %(step)s nga %(steps)s"
+
+#, python-format
+msgid "Welcome, %(name)s!"
+msgstr "Mirë se erdhe, %(name)s!"
+
+msgid "Tell us where you study, so we can suggest your courses and classmates."
+msgstr "Na trego ku studion, që të të sugjerojmë lëndët dhe shokët e kursit."
+
+msgid "Which courses do you take?"
+msgstr "Cilat lëndë ndjek?"
+
+msgid "You'll follow them: their posts and questions show up in your feed."
+msgstr ""
+"Do t'i ndjekësh: postimet dhe pyetjet e tyre shfaqen në rrjedhën tënde."
+
+msgid "People you may know"
+msgstr "Njerëz që mund t'i njohësh"
+
+msgid "Professors of your courses and classmates from your faculty."
+msgstr "Pedagogët e lëndëve të tua dhe shokë nga fakulteti yt."
+
+msgid ""
+"No courses at your university yet. An admin adds them, so check back soon."
+msgstr ""
+"Ende nuk ka lëndë në universitetin tënd. I shton një administrator, "
+"kontrollo së shpejti."
+
+msgid "No suggestions yet. You can follow people from their profiles any time."
+msgstr "Ende pa sugjerime. Mund të ndjekësh njerëz nga profilet e tyre kurdo."
+
+msgid "Back"
+msgstr "Mbrapa"
+
+msgid "Finish"
+msgstr "Përfundo"
+
+msgid "Continue"
+msgstr "Vazhdo"
+
+msgid "Skip for now"
+msgstr "Kapërce tani për tani"
 
 msgid "I'm a professor"
 msgstr "Jam pedagog"
@@ -338,6 +485,43 @@ msgstr "Viti %(year)s"
 
 msgid "Edit profile"
 msgstr "Ndrysho profilin"
+
+msgid "Courses taught"
+msgstr "Lëndët që jep"
+
+msgid "You haven't added courses yet."
+msgstr "Ende nuk ke shtuar lëndë."
+
+msgid "Add courses"
+msgstr "Shto lëndë"
+
+msgid "No courses yet."
+msgstr "Ende nuk ka lëndë."
+
+msgid "Posts"
+msgstr "Postimet"
+
+msgid "No posts yet."
+msgstr "Ende pa postime."
+
+msgid "Questions"
+msgstr "Pyetjet"
+
+msgid "No questions yet."
+msgstr "Ende pa pyetje."
+
+msgid "Answers"
+msgstr "Përgjigjet"
+
+msgid "Accepted"
+msgstr "E pranuar"
+
+msgid "No answers yet."
+msgstr "Ende pa përgjigje."
+
+#, python-format
+msgid "Posts and answers are visible only to members of %(university)s."
+msgstr "Postimet dhe përgjigjet i shohin vetëm anëtarët e %(university)s."
 
 msgid "Save"
 msgstr "Ruaj"
@@ -384,6 +568,20 @@ msgstr "Ky imazh është shumë i madh."
 msgid "This file is not a valid image."
 msgstr "Ky skedar nuk është imazh i vlefshëm."
 
+#, python-format
+msgid ""
+"This password is too short. It must contain at least %(min_length)d "
+"character."
+msgid_plural ""
+"This password is too short. It must contain at least %(min_length)d "
+"characters."
+msgstr[0] ""
+"Ky fjalëkalim është shumë i shkurtër. Duhet të ketë të paktën %(min_length)d "
+"shenjë."
+msgstr[1] ""
+"Ky fjalëkalim është shumë i shkurtër. Duhet të ketë të paktën %(min_length)d "
+"shenja."
+
 msgid "Slow down"
 msgstr "Ngadalëso"
 
@@ -399,8 +597,8 @@ msgstr "Kthehu te rrjedha"
 msgid "Reports"
 msgstr "Raportimet"
 
-msgid "An admin verified this professor."
-msgstr "Një administrator e ka verifikuar këtë pedagog."
+msgid "Load more"
+msgstr "Ngarko më shumë"
 
 msgid "Verified Professor"
 msgstr "Profesor i verifikuar"
@@ -423,24 +621,21 @@ msgstr "Bëj një pyetje"
 msgid "New post"
 msgstr "Postim i ri"
 
-msgid "Nothing here yet. Follow courses and classmates to fill this feed."
+msgid "No posts yet. Follow a course or a classmate to fill your feed."
 msgstr ""
-"Ende asgjë këtu. Ndiq lëndë dhe shokë kursi për ta mbushur këtë rrjedhë."
+"Ende pa postime. Ndiq një lëndë ose një shok kursi për ta mbushur rrjedhën."
 
 msgid "Find courses"
 msgstr "Gjej lëndë"
 
-msgid "No posts yet. Be the first!"
-msgstr "Ende nuk ka postime. Bëhu i pari!"
+msgid "No posts at your university yet. Be the first!"
+msgstr "Ende pa postime në universitetin tënd. Bëhu i pari!"
 
-msgid "Pages"
-msgstr "Faqet"
+msgid "Finish setting up your account"
+msgstr "Përfundo konfigurimin e llogarisë"
 
-msgid "Newer"
-msgstr "Më të rejat"
-
-msgid "Older"
-msgstr "Më të vjetrat"
+msgid "Choose your faculty and courses"
+msgstr "Zgjidh fakultetin dhe lëndët"
 
 #, python-format
 msgid "Hello, %(name)s!"
@@ -555,9 +750,6 @@ msgstr ""
 msgid "You can delete your account and everything you posted at any time."
 msgstr "Mund ta fshish llogarinë dhe gjithçka që ke postuar në çdo kohë."
 
-msgid "Questions"
-msgstr "Pyetjet"
-
 msgid "Is CampusQ free?"
 msgstr "A është CampusQ falas?"
 
@@ -617,18 +809,12 @@ msgstr "Kërko"
 msgid "Posts, questions, people, courses"
 msgstr "Postime, pyetje, njerëz, lëndë"
 
-msgid "People"
-msgstr "Njerëz"
-
-msgid "Courses"
-msgstr "Lëndët"
-
 msgid "Posts and questions"
 msgstr "Postime dhe pyetje"
 
 #, python-format
-msgid "Nothing found for \"%(q)s\"."
-msgstr "Nuk u gjet asgjë për \"%(q)s\"."
+msgid "Nothing found for \"%(q)s\". Try other words, or without ë and ç."
+msgstr "Nuk u gjet asgjë për \"%(q)s\". Provo fjalë të tjera, ose pa ë dhe ç."
 
 msgid "Events"
 msgstr "Ngjarjet"
@@ -712,8 +898,9 @@ msgstr "Publiko"
 msgid "Talks, workshops and meetups at your university."
 msgstr "Leksione, punëtori dhe takime në universitetin tënd."
 
-msgid "No upcoming events."
-msgstr "Nuk ka ngjarje të ardhshme."
+msgid "No upcoming events. Organizing a talk or a meetup? Add it here."
+msgstr ""
+"Nuk ka ngjarje të ardhshme. Po organizon një leksion ose takim? Shtoje këtu."
 
 msgid "Deleted."
 msgstr "U fshi."
@@ -864,9 +1051,6 @@ msgstr "njoftim"
 msgid "notifications"
 msgstr "njoftime"
 
-msgid "Mark all as read"
-msgstr "Shëno të gjitha si të lexuara"
-
 #, python-format
 msgid "<strong>%(name)s</strong> commented on your post"
 msgstr "<strong>%(name)s</strong> komentoi në postimin tënd"
@@ -890,11 +1074,15 @@ msgstr "<strong>%(name)s</strong> filloi të të ndjekë"
 msgid "The asker accepted your answer"
 msgstr "Pyetësi e pranoi përgjigjen tënde"
 
-msgid "No notifications yet."
-msgstr "Ende nuk ka njoftime."
+msgid ""
+"No notifications yet. You'll hear here when someone answers, comments or "
+"follows you."
+msgstr ""
+"Ende pa njoftime. Këtu do ta mësosh kur dikush të përgjigjet, komenton ose "
+"të ndjek."
 
-msgid "Posts"
-msgstr "Postimet"
+msgid "Mark all as read"
+msgstr "Shëno të gjitha si të lexuara"
 
 msgid "Pictures (optional)"
 msgstr "Foto (opsionale)"
@@ -1014,11 +1202,11 @@ msgstr "votë"
 msgid "votes"
 msgstr "vota"
 
+msgid "Answered by a professor"
+msgstr "Përgjigjur nga një pedagog"
+
 msgid "Asker (anonymous)"
 msgstr "Pyetësi (anonim)"
-
-msgid "Accepted"
-msgstr "E pranuar"
 
 msgid "Endorsed by a professor"
 msgstr "Miratuar nga pedagogu"
@@ -1059,6 +1247,10 @@ msgstr "Ta fshish këtë koment?"
 msgid "Comment"
 msgstr "Komento"
 
+#, python-format
+msgid "Picture %(n)s of %(total)s"
+msgstr "Foto %(n)s nga %(total)s"
+
 msgid "Likes"
 msgstr "Pëlqime"
 
@@ -1092,6 +1284,12 @@ msgstr "Ta fshish këtë postim?"
 msgid "Comments"
 msgstr "Komentet"
 
+msgid "No comments yet. Say something!"
+msgstr "Ende pa komente. Thuaj diçka!"
+
+msgid "No answers yet. If you know, help out below."
+msgstr "Ende pa përgjigje. Nëse e di, ndihmo më poshtë."
+
 msgid "Post your answer"
 msgstr "Publiko përgjigjen"
 
@@ -1110,14 +1308,15 @@ msgstr "Pa përgjigje"
 msgid "Not solved"
 msgstr "Pa zgjidhje"
 
-msgid "No questions here yet."
-msgstr "Ende nuk ka pyetje këtu."
+msgid ""
+"No questions here yet. Ask the first one: someone in your course probably "
+"wonders too."
+msgstr ""
+"Ende pa pyetje këtu. Bëj të parën: ndoshta dikush në kursin tënd pyet të "
+"njëjtën gjë."
 
 msgid "Only members of a university can post."
 msgstr "Vetëm anëtarët e një universiteti mund të postojnë."
-
-msgid "Saved."
-msgstr "U ruajt."
 
 msgid "Social"
 msgstr "Rrjeti"
@@ -1135,10 +1334,10 @@ msgid "course follows"
 msgstr "ndjekje lëndësh"
 
 #, python-format
-msgid "<strong>%(counter)s</strong> follower"
-msgid_plural "<strong>%(counter)s</strong> followers"
-msgstr[0] "<strong>%(counter)s</strong> ndjekës"
-msgstr[1] "<strong>%(counter)s</strong> ndjekës"
+msgid "<strong data-count>%(counter)s</strong> follower"
+msgid_plural "<strong data-count>%(counter)s</strong> followers"
+msgstr[0] "<strong data-count>%(counter)s</strong> ndjekës"
+msgstr[1] "<strong data-count>%(counter)s</strong> ndjekës"
 
 msgid "Following"
 msgstr "Po ndjek"
@@ -1158,9 +1357,6 @@ msgstr "Ndjekësit"
 
 msgid "Nobody yet."
 msgstr "Askush ende."
-
-msgid "No courses yet."
-msgstr "Ende nuk ka lëndë."
 
 msgid "Account inactive"
 msgstr "Llogari joaktive"
@@ -1340,6 +1536,21 @@ msgstr "Fjalëkalimi u ndryshua"
 msgid "Your password has been changed. You can sign in with it now."
 msgstr "Fjalëkalimi yt u ndryshua. Tani mund të hysh me të."
 
+msgid "Confirm it's you"
+msgstr "Konfirmo që je ti"
+
+msgid "For your safety, enter your password again before continuing."
+msgstr "Për sigurinë tënde, shkruaj përsëri fjalëkalimin para se të vazhdosh."
+
+msgid "We'll email you a code to confirm it's really you."
+msgstr "Do të të dërgojmë me email një kod për të konfirmuar që je vërtet ti."
+
+msgid "Send me a code"
+msgstr "Më dërgo një kod"
+
+msgid "Use my password instead"
+msgstr "Përdor fjalëkalimin"
+
 msgid "Sign up"
 msgstr "Regjistrohu"
 
@@ -1367,6 +1578,18 @@ msgid "No email after a few minutes? Sign in again and we'll send a new link."
 msgstr ""
 "Nuk të erdhi emaili pas disa minutash? Hyr përsëri dhe do të të dërgojmë një "
 "lidhje të re."
+
+msgid "This field is required."
+msgstr "Kjo fushë është e detyrueshme."
+
+msgid "This is too long."
+msgstr "Ky tekst është shumë i gjatë."
+
+msgid "That did not save. Check your connection and try again."
+msgstr "Nuk u ruajt. Kontrollo lidhjen dhe provo përsëri."
+
+msgid "Skip to content"
+msgstr "Kalo te përmbajtja"
 
 msgid "Main"
 msgstr "Kryesore"
@@ -1446,14 +1669,14 @@ msgstr "kodi"
 msgid "e.g. INF201"
 msgstr "p.sh. INF201"
 
-msgid "professors"
-msgstr "pedagogët"
-
 msgid "courses"
 msgstr "lëndët"
 
 msgid "The faculty must belong to the course's university."
 msgstr "Fakulteti duhet t'i përkasë universitetit të lëndës."
+
+msgid "No posts in this course yet. Share notes or ask something."
+msgstr "Ende pa postime në këtë lëndë. Ndaj shënime ose pyet diçka."
 
 #, python-format
 msgid "Posts in this course are visible only to members of %(university)s."

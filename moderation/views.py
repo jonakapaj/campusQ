@@ -61,10 +61,10 @@ def report(request: AuthedRequest, kind: str, pk: int) -> HttpResponse:
 def queue(request: AuthedRequest) -> HttpResponse:
     reports = Report.objects.filter(status=Report.Status.OPEN).select_related(
         "reporter",
-        "post__author",
-        "comment__author",
+        "post__author__professor_profile__faculty",
+        "comment__author__professor_profile__faculty",
         "comment__post",
-        "answer__author",
+        "answer__author__professor_profile__faculty",
         "answer__question",
     )
     handled = (

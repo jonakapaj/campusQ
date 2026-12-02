@@ -1,16 +1,16 @@
 {% load i18n %}
 <article class="card" id="post-{{ post.pk }}">
   {% include "posts/_meta.html" %}
-  {% if post.title %}<h2 class="mt-3 text-lg font-semibold"><a href="{% url 'post_detail' post.pk %}" class="hover:underline">{{ post.title }}</a></h2>{% endif %}
+  {% if post.title %}<h2 class="mt-3 text-lg font-semibold"><a href="{% url 'post_detail' post.pk %}" class="hit hover:underline">{{ post.title }}</a></h2>{% endif %}
   <div class="prose-post mt-3">{{ post.body_html|safe }}</div>
   {% include "posts/_images.html" %}
   {% block card_footer %}
     <div class="mt-4 flex items-center gap-4 text-sm">
       {% include "posts/_like.html" %}
-      <a href="{% url 'post_detail' post.pk %}" class="muted hover:underline">
+      <a href="{% url 'post_detail' post.pk %}" class="action">
         {% if post.is_question %}{% blocktranslate count counter=post.answer_count|default:0 %}{{ counter }} answer{% plural %}{{ counter }} answers{% endblocktranslate %}{% else %}{% blocktranslate count counter=post.comment_count|default:0 %}{{ counter }} comment{% plural %}{{ counter }} comments{% endblocktranslate %}{% endif %}
       </a>
-      {% if post.is_question and post.has_accepted %}<span class="badge bg-emerald-50 text-emerald-800 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-500/20">✓ {% translate "Solved" %}</span>{% endif %}
+      {% if post.is_question and post.has_accepted %}<span class="badge-success">✓ {% translate "Solved" %}</span>{% endif %}
     </div>
   {% endblock %}
 </article>

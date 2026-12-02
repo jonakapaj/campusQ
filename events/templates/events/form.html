@@ -10,7 +10,7 @@
       {% include "account/_fields.html" with form=form %}
       <div class="flex items-center justify-between gap-4">
         <button type="submit" class="btn-primary">{% translate "Publish" %}</button>
-        <a href="{% url 'event_list' %}" class="link text-sm">{% translate "Cancel" %}</a>
+        <a href="{% url 'event_list' %}" class="btn-ghost">{% translate "Cancel" %}</a>
       </div>
     </form>
   </div>

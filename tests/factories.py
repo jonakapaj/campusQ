@@ -2,8 +2,9 @@ from typing import Any
 
 import factory
 from allauth.account.models import EmailAddress
+from django.utils import timezone
 
-from accounts.models import User
+from accounts.models import ProfessorProfile, StudentProfile, User
 from posts.models import Post
 from universities.models import Course, Faculty, University, UniversityDomain
 
@@ -43,6 +44,16 @@ class UserFactory(factory.django.DjangoModelFactory[User]):
     display_name = "Ana Hoxha"
     password = factory.django.Password("correct-horse-battery")
 
+    @classmethod
+    def _create(cls, model_class: type[User], *args: Any, **kwargs: Any) -> User:
+        # Student fields live on StudentProfile (created by a signal for students).
+        student = {k: kwargs.pop(k) for k in ("faculty", "study_program", "year") if k in kwargs}
+        user: User = super()._create(model_class, *args, **kwargs)
+        if student:
+            StudentProfile.objects.filter(user=user).update(**student)
+            user.refresh_from_db()
+        return user
+
     @factory.post_generation
     def verified(obj: User, create: bool, extracted: bool | None, **kwargs: Any) -> None:  # noqa: N805
         if create and extracted is not False:
@@ -60,10 +71,21 @@ class CourseFactory(factory.django.DjangoModelFactory[Course]):
 
 
 def professor(**kwargs: Any) -> User:
-    """A verified professor."""
-    return UserFactory.create(
-        role=User.Role.PROFESSOR, professor_status=User.ProfessorStatus.VERIFIED, **kwargs
-    )
+    """A verified professor (as if an admin approved their request)."""
+    user = UserFactory.create(role=User.Role.PROFESSOR, **kwargs)
+    ProfessorProfile.objects.create(user=user, verified_at=timezone.now())
+    return user
+
+
+def unverified_professor(**kwargs: Any) -> User:
+    """Role PROFESSOR but never verified (or verification pending): no badge, no powers."""
+    user = UserFactory.create(role=User.Role.PROFESSOR, **kwargs)
+    ProfessorProfile.objects.create(user=user)
+    return user
+
+
+def teach(prof: User, course: Course) -> None:
+    prof.professor_profile.courses_taught.add(course)
 
 
 class PostFactory(factory.django.DjangoModelFactory[Post]):

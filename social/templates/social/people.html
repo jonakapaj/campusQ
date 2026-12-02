@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load badges i18n %}
 {% block title %}{{ person.display_name }} · CampusQ{% endblock %}
 {% block content %}
   <div class="mx-auto max-w-2xl">
@@ -11,12 +11,12 @@
           {% include "core/_avatar.html" with person=p size="size-9 text-sm" %}
           <div class="min-w-0">
             <a href="{% url 'profile' p.pk %}" class="font-medium hover:underline">{{ p.display_name }}</a>
-            {% include "core/_professor_badge.html" with person=p %}
+            {% user_badge p %}
             {% if p.university %}<p class="text-xs muted">{{ p.university.name }}</p>{% endif %}
           </div>
         </li>
       {% empty %}
-        <li class="text-sm muted">{% translate "Nobody yet." %}</li>
+        <li>{% translate "Nobody yet." as text %}{% include "core/_empty.html" with icon="👥" text=text %}</li>
       {% endfor %}
     </ul>
     {% if kind == "following" %}

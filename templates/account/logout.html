@@ -3,7 +3,7 @@
 {% block page_title %}{% translate "Sign out" %}{% endblock %}
 {% block heading %}{% translate "Sign out" %}{% endblock %}
 {% block card %}
-  <p class="mt-4 text-sm text-stone-600 dark:text-stone-400">{% translate "Are you sure you want to sign out?" %}</p>
+  <p class="mt-4 text-sm text-ink-muted">{% translate "Are you sure you want to sign out?" %}</p>
   <form method="post" action="{% url 'account_logout' %}" class="mt-6">
     {% csrf_token %}
     {{ redirect_field }}

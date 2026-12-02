@@ -3,7 +3,7 @@
 <html lang="{{ LANGUAGE_CODE }}" class="h-full">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="robots" content="noindex, nofollow">
   <title>{% block title %}CampusQ{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
@@ -11,26 +11,36 @@
   <link rel="icon" href="{% static 'icons/icon-192.png' %}" type="image/png">
   <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
   <meta name="theme-color" content="#c81e24">
+  {# CSP-safe HTMX: no injected <style>, no eval() of trigger filters or js: values. #}
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false}'>
   <script src="{% static 'vendor/htmx-2.0.4.min.js' %}" defer></script>
   <script src="{% static 'js/app.js' %}" defer></script>
 </head>
-<body {% if service_worker_enabled %}data-service-worker {% endif %}hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' class="flex min-h-full flex-col bg-stone-50 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
-  <header class="sticky top-0 z-10 border-b border-stone-200 bg-white/80 backdrop-blur dark:border-stone-800 dark:bg-stone-900/80">
+<body {% if service_worker_enabled %}data-service-worker {% endif %}
+      data-msg-required="{% translate 'This field is required.' %}"
+      data-msg-too-long="{% translate 'This is too long.' %}"
+      data-msg-too-many-files="{% translate 'You can add at most 4 pictures.' %}"
+      data-msg-file-too-big="{% translate 'Images can be at most 5 MB.' %}"
+      data-msg-file-type="{% translate 'Use a JPEG, PNG or WebP image.' %}"
+      data-msg-network="{% translate 'That did not save. Check your connection and try again.' %}"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' class="flex min-h-full flex-col bg-canvas font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">{% translate "Skip to content" %}</a>
+  <header class="sticky top-0 z-10 border-b border-line bg-surface/85 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
-      <a href="{% url 'home' %}" class="flex items-center gap-2 font-semibold tracking-tight">
+      <a href="{% url 'home' %}" class="flex min-h-11 items-center gap-2 font-semibold tracking-tight">
         <span class="grid size-8 place-items-center rounded-lg bg-brand-600 text-white" aria-hidden="true">Q</span>
         <span class="text-lg">CampusQ</span>
       </a>
 
       {% if user.is_authenticated %}
         <nav class="hidden flex-1 items-center gap-5 pl-8 text-sm font-medium sm:flex" aria-label="{% translate 'Main' %}">
-          <a href="{% url 'home' %}" class="hover:text-brand-600">{% translate "Home" %}</a>
-          <a href="{% url 'question_list' %}" class="hover:text-brand-600">{% translate "Questions" %}</a>
-          <a href="{% url 'event_list' %}" class="hover:text-brand-600">{% translate "Events" %}</a>
-          <a href="{% url 'university_list' %}" class="hover:text-brand-600">{% translate "Universities" %}</a>
+          <a href="{% url 'home' %}" class="hover:text-accent {% if nav_section == 'home' %}text-accent{% endif %}"{% if nav_section == 'home' %} aria-current="page"{% endif %}>{% translate "Home" %}</a>
+          <a href="{% url 'question_list' %}" class="hover:text-accent {% if nav_section == 'questions' %}text-accent{% endif %}"{% if nav_section == 'questions' %} aria-current="page"{% endif %}>{% translate "Questions" %}</a>
+          <a href="{% url 'event_list' %}" class="hover:text-accent {% if nav_section == 'events' %}text-accent{% endif %}"{% if nav_section == 'events' %} aria-current="page"{% endif %}>{% translate "Events" %}</a>
+          <a href="{% url 'university_list' %}" class="hover:text-accent {% if nav_section == 'universities' %}text-accent{% endif %}"{% if nav_section == 'universities' %} aria-current="page"{% endif %}>{% translate "Universities" %}</a>
           <form method="get" action="{% url 'search' %}" role="search" class="ml-auto">
             <label for="header-q" class="sr-only">{% translate "Search" %}</label>
-            <input id="header-q" type="search" name="q" maxlength="100" placeholder="{% translate 'Search' %}…" class="w-40 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none lg:w-56 dark:border-stone-700 dark:bg-stone-900">
+            <input id="header-q" type="search" name="q" maxlength="100" placeholder="{% translate 'Search' %}…" class="field w-40 lg:w-56">
           </form>
           {% if user.is_platform_admin %}<a href="{% url 'moderation_queue' %}" class="hover:text-brand-600">{% translate "Admin" %}</a>{% endif %}
         </nav>
@@ -41,7 +51,7 @@
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
         <label for="language-select" class="sr-only">{% translate "Language" %}</label>
         <select id="language-select" name="language" data-autosubmit
-                class="rounded-lg border border-stone-300 bg-white py-1.5 pr-7 pl-2 text-sm sm:pr-8 sm:pl-3 shadow-xs focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 focus:outline-none dark:border-stone-700 dark:bg-stone-900">
+                class="field w-auto pr-7">
           {% get_available_languages as LANGUAGES %}
           {% get_language_info_list for LANGUAGES as languages %}
           {% for language in languages %}
@@ -49,18 +59,18 @@
           {% endfor %}
         </select>
         <noscript>
-          <button type="submit" class="rounded-lg border border-stone-300 px-3 py-1.5 text-sm">{% translate "Change" %}</button>
+          <button type="submit" class="btn-secondary">{% translate "Change" %}</button>
         </noscript>
       </form>
 
       {% if user.is_authenticated %}
-        <a href="{% url 'notification_list' %}" class="relative rounded-lg p-1.5 hover:bg-stone-100 dark:hover:bg-stone-800" aria-label="{% translate 'Notifications' %}{% if unread_notifications %} ({{ unread_notifications }}){% endif %}">
+        <a href="{% url 'notification_list' %}" class="action relative text-lg" aria-label="{% translate 'Notifications' %}{% if unread_notifications %} ({{ unread_notifications }}){% endif %}">
           <span aria-hidden="true">🔔</span>
           {% include "notifications/_badge.html" %}
         </a>
         <a href="{% url 'profile' user.pk %}" class="hidden items-center gap-2 text-sm font-medium hover:text-brand-600 sm:flex">
           {% include "core/_avatar.html" with person=user size="size-8 text-xs" %}
-          <span>{{ user.display_name|default:user.email }}</span>
+          <span class="hidden whitespace-nowrap lg:inline">{{ user.display_name|default:user.email }}</span>
         </a>
         <form action="{% url 'account_logout' %}" method="post">
           {% csrf_token %}
@@ -74,30 +84,32 @@
     </div>
   </header>
 
-  <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-8 pb-24 sm:py-12">
+  <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 pt-8 pb-24 sm:py-12">
     {% if messages %}
       <ul class="mx-auto mb-8 max-w-md space-y-2" role="status">
         {% for message in messages %}
-          <li class="rounded-lg px-4 py-3 text-sm ring-1 {% if message.level_tag == 'error' %}bg-red-50 text-red-800 ring-red-200 dark:bg-red-500/10 dark:text-red-200 dark:ring-red-500/20{% else %}bg-emerald-50 text-emerald-800 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-500/20{% endif %}">{{ message }}</li>
+          <li class="{% if message.level_tag == 'error' %}alert-error{% elif message.level_tag == 'warning' %}alert-warn{% elif message.level_tag == 'info' %}alert-info{% else %}alert-success{% endif %}">{{ message }}</li>
         {% endfor %}
       </ul>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
 
+  <div id="toasts" class="pointer-events-none fixed inset-x-0 bottom-20 z-20 mx-auto flex max-w-md flex-col gap-2 px-4 sm:bottom-6" aria-live="assertive"></div>
+
   {% if user.is_authenticated %}
     {# Phones: the header nav is hidden, so the main places live in a bottom bar. #}
-    <nav class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] text-center text-[11px] font-medium backdrop-blur sm:hidden dark:border-stone-800 dark:bg-stone-900/95" aria-label="{% translate 'Main' %}">
-      <a href="{% url 'home' %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">🏠</span>{% translate "Home" %}</a>
-      <a href="{% url 'question_list' %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">💬</span>{% translate "Questions" %}</a>
-      <a href="{% url 'search' %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">🔍</span>{% translate "Search" %}</a>
-      <a href="{% url 'university_list' %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">🏛️</span>{% translate "Universities" %}</a>
-      <a href="{% url 'profile' user.pk %}" class="flex flex-col items-center gap-0.5 py-2"><span aria-hidden="true" class="text-lg">👤</span>{% translate "Profile" %}</a>
+    <nav class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] text-center text-[11px] font-medium backdrop-blur sm:hidden" aria-label="{% translate 'Main' %}">
+      <a href="{% url 'home' %}" class="flex min-h-14 flex-col items-center justify-center gap-0.5 {% if nav_section == 'home' %}text-accent{% else %}text-ink-muted{% endif %}"{% if nav_section == 'home' %} aria-current="page"{% endif %}><span aria-hidden="true" class="text-lg">🏠</span>{% translate "Home" %}</a>
+      <a href="{% url 'question_list' %}" class="flex min-h-14 flex-col items-center justify-center gap-0.5 {% if nav_section == 'questions' %}text-accent{% else %}text-ink-muted{% endif %}"{% if nav_section == 'questions' %} aria-current="page"{% endif %}><span aria-hidden="true" class="text-lg">💬</span>{% translate "Questions" %}</a>
+      <a href="{% url 'search' %}" class="flex min-h-14 flex-col items-center justify-center gap-0.5 {% if nav_section == 'search' %}text-accent{% else %}text-ink-muted{% endif %}"{% if nav_section == 'search' %} aria-current="page"{% endif %}><span aria-hidden="true" class="text-lg">🔍</span>{% translate "Search" %}</a>
+      <a href="{% url 'university_list' %}" class="flex min-h-14 flex-col items-center justify-center gap-0.5 {% if nav_section == 'universities' %}text-accent{% else %}text-ink-muted{% endif %}"{% if nav_section == 'universities' %} aria-current="page"{% endif %}><span aria-hidden="true" class="text-lg">🏛️</span>{% translate "Universities" %}</a>
+      <a href="{% url 'profile' user.pk %}" class="flex min-h-14 flex-col items-center justify-center gap-0.5 {% if nav_section == 'profile' %}text-accent{% else %}text-ink-muted{% endif %}"{% if nav_section == 'profile' %} aria-current="page"{% endif %}><span aria-hidden="true" class="text-lg">👤</span>{% translate "Profile" %}</a>
     </nav>
   {% endif %}
 
-  <footer class="border-t border-stone-200 dark:border-stone-800">
-    <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-stone-500">
+  <footer class="border-t border-line">
+    <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-ink-muted">
       &copy; {% now "Y" %} CampusQ
     </div>
   </footer>

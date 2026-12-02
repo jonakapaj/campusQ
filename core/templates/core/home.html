@@ -3,12 +3,12 @@
 
 {% block content %}
   <section class="mx-auto max-w-2xl text-center">
-    <p class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-100 dark:bg-brand-500/10 dark:text-brand-100 dark:ring-brand-500/20">
+    <p class="badge-brand px-3 py-1 text-sm">
       <span class="size-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
       {% translate "Only with a university email" %}
     </p>
     <h1 class="mt-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl">{% translate "Welcome to CampusQ" %}</h1>
-    <p class="mt-4 text-lg text-pretty text-stone-600 dark:text-stone-400">{% translate "The community for students and professors of Albanian universities." %}</p>
+    <p class="mt-4 text-lg text-pretty text-ink-muted">{% translate "The community for students and professors of Albanian universities." %}</p>
     <div class="mt-8 flex items-center justify-center gap-4">
       <a href="{% url 'account_signup' %}" class="btn-primary px-5 py-2.5">{% translate "Create an account" %}</a>
       <a href="{% url 'account_login' %}" class="link text-sm">{% translate "Sign in" %}</a>

@@ -25,7 +25,11 @@ def professor_request(request: AuthedRequest) -> HttpResponse:
     return render(
         request,
         "accounts/professor_request.html",
-        {"form": form, "can_request": professors.can_request(user)},
+        {
+            "form": form,
+            "can_request": professors.can_request(user),
+            "latest_request": professors.latest_request(user),
+        },
     )
 
 
@@ -33,7 +37,7 @@ def professor_request(request: AuthedRequest) -> HttpResponse:
 def review_list(request: AuthedRequest) -> HttpResponse:
     pending = ProfessorRequest.objects.filter(
         status=ProfessorRequest.Status.PENDING
-    ).select_related("user", "user__university", "user__faculty")
+    ).select_related("user", "user__university", "user__student_profile__faculty")
     items = [(r, ReviewForm(candidate=r.user, prefix=f"r{r.pk}")) for r in pending]
     recent = (
         ProfessorRequest.objects.exclude(status=ProfessorRequest.Status.PENDING)

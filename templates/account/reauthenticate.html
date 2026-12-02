@@ -1,0 +1,13 @@
+{% extends "account/_card.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Confirm it's you" %}{% endblock %}
+{% block heading %}{% translate "Confirm it's you" %}{% endblock %}
+{% block card %}
+  <p class="mt-2 text-sm text-ink-muted">{% translate "For your safety, enter your password again before continuing." %}</p>
+  <form method="post" action="{% url 'account_reauthenticate' %}" class="form mt-6 space-y-5" novalidate>
+    {% csrf_token %}
+    {% include "account/_fields.html" with form=form %}
+    {{ redirect_field }}
+    <button type="submit" class="btn-primary w-full">{% translate "Confirm" %}</button>
+  </form>
+{% endblock %}

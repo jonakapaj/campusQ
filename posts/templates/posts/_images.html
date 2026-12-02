@@ -1,7 +1,13 @@
-{% with images=post.images.all %}{% if images %}
+{% load i18n %}{% with images=post.images.all %}{% if images %}
 <div class="mt-3 grid gap-2 {% if images|length > 1 %}grid-cols-2{% endif %}">
   {% for img in images %}
-    <a href="{{ img.image.url }}" target="_blank" rel="noopener"><img src="{{ img.image.url }}" alt="" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" class="max-h-96 w-full rounded-lg border border-stone-200 object-cover dark:border-stone-800"></a>
+    {% comment %}Feeds load the 640 px thumbnail; the full picture opens on click.
+    Never put the author in alt text: questions can be anonymous.{% endcomment %}
+    <a href="{{ img.image.url }}" target="_blank" rel="noopener">
+      <img src="{% if img.thumbnail %}{{ img.thumbnail.url }}{% else %}{{ img.image.url }}{% endif %}"{% if img.thumbnail %} srcset="{{ img.thumbnail.url }} 640w, {{ img.image.url }} {{ img.width }}w" sizes="(min-width: 768px) 640px, 100vw"{% endif %}
+           alt="{% blocktranslate with n=forloop.counter total=images|length %}Picture {{ n }} of {{ total }}{% endblocktranslate %}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async"
+           class="max-h-96 w-full rounded-lg border border-line object-cover">
+    </a>
   {% endfor %}
 </div>
 {% endif %}{% endwith %}

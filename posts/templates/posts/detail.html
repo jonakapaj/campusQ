@@ -4,19 +4,19 @@
 {% block content %}
   <div class="mx-auto max-w-2xl">
     <article class="card" id="post-{{ post.pk }}">
-      <div class="flex items-start justify-between gap-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         {% include "posts/_meta.html" %}
         <div class="flex items-center gap-2">
           {% if post.author_id == user.pk %}
             <a href="{% url 'post_edit' post.pk %}" class="btn-secondary">{% translate "Edit" %}</a>
           {% endif %}
           {% if post.author_id != user.pk %}
-            <a href="{% url 'report' 'post' post.pk %}" class="text-sm muted hover:text-red-600">{% translate "Report" %}</a>
+            <a href="{% url 'report' 'post' post.pk %}" class="action-danger">{% translate "Report" %}</a>
           {% endif %}
           {% if post.author_id == user.pk or user.is_platform_admin %}
             <form method="post" action="{% url 'post_delete' post.pk %}" data-confirm="{% translate 'Delete this post?' %}">
               {% csrf_token %}
-              <button type="submit" class="btn-secondary text-red-600">{% translate "Delete" %}</button>
+              <button type="submit" class="action-danger">{% translate "Delete" %}</button>
             </form>
           {% endif %}
         </div>
@@ -31,7 +31,7 @@
         <section class="card mt-4" aria-labelledby="comments-title">
           <h2 id="comments-title" class="font-semibold">{% translate "Comments" %}</h2>
           <ul id="comments" class="mt-3 space-y-3">
-            {% for comment in comments %}{% include "posts/_comment.html" %}{% endfor %}
+            {% for comment in comments %}{% include "posts/_comment.html" %}{% empty %}<li class="text-sm muted" id="no-comments">{% translate "No comments yet. Say something!" %}</li>{% endfor %}
           </ul>
           {% include "posts/_comment_form.html" %}
         </section>
@@ -39,7 +39,7 @@
         <section class="mt-6" aria-labelledby="answers-title">
           <h2 id="answers-title" class="text-lg font-semibold">{% blocktranslate count counter=answers|length %}{{ counter }} answer{% plural %}{{ counter }} answers{% endblocktranslate %}</h2>
           <ol class="mt-3 space-y-3">
-            {% for answer in answers %}{% include "posts/_answer.html" %}{% endfor %}
+            {% for answer in answers %}{% include "posts/_answer.html" %}{% empty %}<li class="card text-sm muted">{% translate "No answers yet. If you know, help out below." %}</li>{% endfor %}
           </ol>
           <form method="post" action="{% url 'answer_create' post.pk %}" class="card form mt-4 space-y-3" novalidate>
             {% csrf_token %}

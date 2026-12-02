@@ -7,7 +7,15 @@ from accounts.models import User
 from core.images import process_image
 from posts.models import Answer, Post
 from social.models import CourseFollow, UserFollow
-from tests.factories import CourseFactory, PostFactory, UniversityFactory, UserFactory, professor
+from tests.factories import (
+    CourseFactory,
+    PostFactory,
+    UniversityFactory,
+    UserFactory,
+    professor,
+    teach,
+    unverified_professor,
+)
 from tests.images import png
 from universities.models import Course, University
 
@@ -144,7 +152,7 @@ def test_professor_of_the_course_sees_the_author(
     client: Client, anon_question: Post, course: Course, uni: University
 ) -> None:
     prof = professor(university=uni)
-    course.professors.add(prof)
+    teach(prof, course)
     client.force_login(prof)
 
     html = client.get(reverse("post_detail", args=[anon_question.pk])).content.decode()
@@ -157,7 +165,7 @@ def test_professor_of_another_course_does_not_see_the_author(
     client: Client, anon_question: Post, uni: University
 ) -> None:
     prof = professor(university=uni)
-    CourseFactory.create(university=uni).professors.add(prof)
+    teach(prof, CourseFactory.create(university=uni))
     client.force_login(prof)
 
     html = client.get(reverse("post_detail", args=[anon_question.pk])).content.decode()
@@ -169,11 +177,8 @@ def test_professor_of_another_course_does_not_see_the_author(
 def test_unverified_professor_does_not_see_the_author(
     client: Client, anon_question: Post, course: Course, uni: University
 ) -> None:
-    pending = UserFactory.create(
-        university=uni, role=User.Role.PROFESSOR, professor_status=User.ProfessorStatus.PENDING
-    )
-    # Even if someone wrongly attached them to the course.
-    Course.professors.through.objects.create(course=course, user=pending)
+    pending = unverified_professor(university=uni)
+    teach(pending, course)  # even if someone wrongly attached them to the course
     client.force_login(pending)
 
     html = client.get(reverse("post_detail", args=[anon_question.pk])).content.decode()
@@ -355,3 +360,37 @@ def test_anonymous_asker_answering_own_question_stays_anonymous(
     assert "Drita Sekrete" not in html
     assert reverse("profile", args=[asker.pk]) not in html
     assert "Pyetësi (anonim)" in html
+
+
+@pytest.mark.django_db
+def test_hidden_answers_do_not_count_as_answered(
+    client: Client, anon_question: Post, classmate: User
+) -> None:
+    Answer.objects.create(question=anon_question, author=classmate, body="x", is_hidden=True)
+    client.force_login(classmate)
+
+    html = client.get(reverse("question_list"), {"show": "unanswered"}).content.decode()
+
+    assert "Si zgjidhet ky limit?" in html
+
+
+@pytest.mark.django_db
+def test_pictures_on_anonymous_questions_do_not_reveal_the_asker(
+    client: Client, anon_question: Post, asker: User, classmate: User
+) -> None:
+    from core.images import post_image_variants
+    from posts.models import PostImage
+
+    full, thumb = post_image_variants(png())
+    PostImage.objects.create(post=anon_question, image=full, thumbnail=thumb)
+    client.force_login(classmate)
+
+    for url in [
+        reverse("post_detail", args=[anon_question.pk]),
+        reverse("question_list"),
+        reverse("home") + "?tab=university",
+    ]:
+        html = client.get(url).content.decode()
+        assert 'alt="Foto 1 nga 1"' in html, url
+        assert "Drita" not in html, url
+        assert "Sekrete" not in html, url

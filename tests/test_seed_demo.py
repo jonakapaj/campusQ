@@ -2,7 +2,7 @@ import pytest
 from django.core.management import call_command
 from django.core.management.base import CommandError
 
-from accounts.models import User
+from accounts.models import ProfessorProfile, StudentProfile, User
 from posts.models import Answer, Post
 from tests.factories import UserFactory
 from universities.models import UniversityDomain
@@ -30,7 +30,10 @@ def test_creates_demo_data_idempotently(settings: pytest.FixtureRequest) -> None
     assert UniversityDomain.objects.filter(domain="demo-ut.edu.al").exists()
     assert Post.objects.filter(is_anonymous=True).exists()
     assert Answer.objects.filter(is_accepted=True, is_endorsed=True).exists()
-    assert User.objects.filter(professor_status="VERIFIED").exists()
+    assert ProfessorProfile.objects.filter(
+        verified_at__isnull=False, academic_title="PROF_DR"
+    ).exists()
+    assert StudentProfile.objects.exclude(faculty=None).exclude(study_program="").exists()
     assert User.objects.get(email="ana.hoxha@demo-ut.edu.al").check_password("demo-fjalekalim-2026")
     assert User.objects.get(email="elira.shehu@demo-ut.edu.al").display_name == "Ëlira Shehu"
 

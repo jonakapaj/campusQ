@@ -7,13 +7,17 @@ verify professors, whose answers carry a **Verified Professor** badge.
 
 The interface is in **Albanian** first, with English as a second language.
 
-| Feed | Question with an accepted, endorsed answer | Phone |
+| Feed | Question with an accepted, endorsed answer | Verified professor |
 | --- | --- | --- |
-| ![Feed](docs/screenshots/feed.png) | ![Question](docs/screenshots/question.png) | ![Phone](docs/screenshots/feed-mobile.png) |
+| ![Feed](docs/screenshots/feed.png) | ![Question](docs/screenshots/question.png) | ![Professor profile](docs/screenshots/profile-professor.png) |
 
-| Landing page | Anonymous question, seen by a classmate |
+| Phone | Phone: question | Phone: welcome steps | Phone: dark mode |
+| --- | --- | --- | --- |
+| ![Feed on a phone](docs/screenshots/feed-mobile.png) | ![Question on a phone](docs/screenshots/question-mobile.png) | ![Onboarding](docs/screenshots/onboarding-mobile.png) | ![Dark mode](docs/screenshots/questions-mobile-dark.png) |
+
+| Landing page | Dark mode |
 | --- | --- |
-| ![Landing](docs/screenshots/landing.png) | ![Anonymous](docs/screenshots/anonymous-question.png) |
+| ![Landing](docs/screenshots/landing.png) | ![Feed in dark mode](docs/screenshots/feed-dark.png) |
 
 ## Features
 
@@ -30,6 +34,14 @@ The interface is in **Albanian** first, with English as a second language.
   (`endrra` finds `ëndrra`), plus similar-question suggestions while asking.
 - **Events** for student associations, with "going" counts.
 - **Installable** on phones (PWA), with a service worker that never caches pages.
+- **Students and professors** have their own profiles. The Verified Professor
+  badge comes only from an admin-approved `ProfessorProfile` and shows next to
+  their name everywhere (never on anonymous content).
+- **Welcome steps** for new students: faculty, courses, people to follow.
+- **Accessible and mobile first:** WCAG 2.1 AA (axe-core: 0 violations, light and
+  dark), 44px tap targets, keyboard-only use, dark mode, reduced motion.
+- **Feels instant:** likes, votes and follows update immediately and roll back if
+  the network fails; forms validate inline, in Albanian.
 
 ## Architecture
 
@@ -90,6 +102,34 @@ Rules the code is built around (details in [`CLAUDE.md`](CLAUDE.md)):
 - **No N+1 queries.** Feed counts use correlated subqueries; tests assert the
   query count stays flat as data grows.
 
+## Security
+
+- Strict Content-Security-Policy (no inline scripts or styles; HTMX runs without
+  `eval`), HSTS, `X-Frame-Options: DENY`, same-origin referrer and opener policies.
+- Pages for signed-in users are `Cache-Control: no-store` (shared lab computers).
+- Every write endpoint is tested against users from another university (404, no change).
+- Uploads: real type check, size and pixel caps, EXIF/GPS stripped, random names,
+  served only after a permission check. Request bodies are capped at 25 MB.
+- Markdown is sanitized and tested against XSS payloads (SVG, `javascript:`, entities).
+- Auth: email verification by code, rate limits on login/signup/reset/resend, no
+  account enumeration, email change disabled (it would change your university).
+- `pip-audit` runs in CI.
+
+## Performance
+
+Measured with 30,000 posts (`EXPLAIN ANALYZE`):
+
+| Query | Before | After |
+| --- | --- | --- |
+| Feed, 500 pages deep | 663 ms | 1.8 ms (cursor pagination) |
+| Unanswered questions | 68 ms | 1.0 ms (`NOT EXISTS`) |
+| Notifications page | 28 ms | 0.15 ms (join instead of `IN` subquery) |
+| Unread badge | 11 ms | 5.7 ms (partial index) |
+
+Every main page runs a fixed number of queries (5-13), asserted in tests as data
+grows. Pages are 2-5 KB gzipped; CSS 7.6 KB, JS 2.6 KB + HTMX 16 KB. A 1.8 MB phone
+photo is stored as a 155 KB WebP and feeds load an 11 KB thumbnail.
+
 ## Run it locally
 
 Requires [uv](https://docs.astral.sh/uv/), Docker, and `gettext` (`brew install gettext`).
@@ -110,7 +150,7 @@ print in the terminal unless you configure SMTP in `.env`.
 ## Quality
 
 ```sh
-uv run pytest                              # 390+ tests, incl. permission and privacy tests
+uv run pytest                              # 520+ tests: permissions, privacy, query counts
 uv run ruff check . && uv run ruff format --check .
 uv run mypy .                              # strict, with django-stubs
 ./scripts/check_translations.sh            # no missing or stale Albanian strings

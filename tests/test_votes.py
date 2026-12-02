@@ -101,8 +101,8 @@ def test_answers_are_sorted_by_score_after_accepted(
     html = client.get(reverse("post_detail", args=[question.pk])).content.decode()
 
     assert html.index("shume-e-dobishme") < html.index("pak-e-dobishme")
-    assert '<span class="min-w-6 text-center font-medium">3</span>' in html
-    assert '<span class="min-w-6 text-center font-medium">-1</span>' in html
+    assert '<span class="min-w-6 text-center font-medium" data-count>3</span>' in html
+    assert '<span class="min-w-6 text-center font-medium" data-count>-1</span>' in html
 
 
 @pytest.mark.django_db

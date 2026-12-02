@@ -5,7 +5,14 @@ from django.urls import reverse
 from accounts.models import User
 from notifications.models import Notification
 from posts.models import Answer, Post
-from tests.factories import CourseFactory, PostFactory, UniversityFactory, UserFactory, professor
+from tests.factories import (
+    CourseFactory,
+    PostFactory,
+    UniversityFactory,
+    UserFactory,
+    professor,
+    teach,
+)
 from universities.models import University
 
 
@@ -53,7 +60,7 @@ def test_answer_accept_endorse_and_follow_notifications(
 ) -> None:
     course = CourseFactory.create(university=uni)
     prof = professor(university=uni, display_name="Prof. Leka")
-    course.professors.add(prof)
+    teach(prof, course)
     question = PostFactory.create(author=ana, kind=Post.Kind.QUESTION, title="?", course=course)
 
     client.force_login(ben)
@@ -161,3 +168,13 @@ def test_badge_endpoint_counts_unread(client: Client, ana: User, ben: User) -> N
 @pytest.mark.django_db
 def test_badge_requires_login(client: Client) -> None:
     assert client.get(reverse("notifications_badge")).status_code == 302
+
+
+@pytest.mark.django_db
+def test_admins_see_notifications_about_posts(client: Client, ben: User) -> None:
+    admin = UserFactory.create(role=User.Role.ADMIN, university=None)
+    post = PostFactory.create(author=ben, body="Postim për adminin")
+    Notification.objects.create(recipient=admin, kind="COMMENT", actor=ben, post=post)
+    Notification.objects.create(recipient=admin, kind="FOLLOW", actor=ben)
+
+    assert Notification.objects.visible_to(admin).count() == 2

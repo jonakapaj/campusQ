@@ -1,12 +1,13 @@
 from django.contrib.staticfiles import finders
-from django.core.paginator import Paginator
 from django.db import connection
 from django.db.models import Q
 from django.http import HttpRequest, HttpResponse
 from django.http.response import HttpResponseBase
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.templatetags.static import static
 
 from core.auth import AuthedRequest, verified_required
+from core.pagination import keyset_page, more_url
 from events.views import upcoming as upcoming_events
 from posts.queries import feed_posts
 from social.models import CourseFollow, UserFollow
@@ -43,12 +44,16 @@ def feed(request: AuthedRequest) -> HttpResponse:
             | Q(course__in=followed_courses)
             | Q(author=user)
         )
-    page = Paginator(posts, PAGE_SIZE).get_page(request.GET.get("page"))
+    page = keyset_page(posts, request.GET.get("cursor"), PAGE_SIZE)
+    next_url = more_url(page, tab=tab)
+    if request.headers.get("HX-Request") == "true":
+        return render(request, "core/_post_items.html", {"items": page.items, "more_url": next_url})
     return render(
         request,
         "core/feed.html",
         {
-            "page": page,
+            "items": page.items,
+            "more_url": next_url,
             "tab": tab,
             "follows_anything": follows_anything,
             "events": upcoming_events(request)[:3],
@@ -74,3 +79,9 @@ def service_worker(request: HttpRequest) -> HttpResponse:
 
 def offline(request: HttpRequest) -> HttpResponse:
     return render(request, "core/offline.html")
+
+
+def favicon(request: HttpRequest) -> HttpResponse:
+    # Resolved per request: at import time the hashed static manifest may not exist
+    # yet (CI runs `manage.py check` without collectstatic).
+    return redirect(static("icons/icon-192.png"))

@@ -81,3 +81,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build the production image
         run: docker build -t campusq:ci .
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Known vulnerabilities in dependencies
+        run: |
+          uv export --no-dev --no-hashes --format requirements-txt > requirements.txt
+          uvx pip-audit --strict -r requirements.txt

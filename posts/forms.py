@@ -7,12 +7,13 @@ from django.utils.translation import gettext_lazy as _
 
 from accounts.models import User
 from core.forms import MultipleFileField
-from core.images import process_image
+from core.images import post_image_variants
 from posts.models import MAX_IMAGES_PER_POST, Answer, Comment, Post, PostImage
 from universities.models import Course
 
 
 class PostForm(forms.ModelForm[Post]):
+    autofocus_field = "body"
     images = MultipleFileField(
         label=_("Pictures (optional)"),
         required=False,
@@ -39,6 +40,8 @@ class PostForm(forms.ModelForm[Post]):
         self.processed_images: list[Any] = []
         if self.instance.pk is not None:
             del self.fields["images"]  # pictures are added when posting, not on edit
+        elif not self.is_bound:
+            self.fields[self.autofocus_field].widget.attrs["autofocus"] = True
         course = self.fields["course"]
         if isinstance(course, forms.ModelChoiceField):
             # Only courses of the author's university; anything else is an invalid choice.
@@ -55,7 +58,7 @@ class PostForm(forms.ModelForm[Post]):
         files: list[Any] = self.cleaned_data.get("images") or []
         if len(files) > MAX_IMAGES_PER_POST:
             raise forms.ValidationError(_("You can add at most 4 pictures."))
-        self.processed_images = [process_image(f) for f in files]
+        self.processed_images = [post_image_variants(f) for f in files]
         return files
 
     def save(self, commit: bool = True) -> Post:
@@ -69,8 +72,8 @@ class PostForm(forms.ModelForm[Post]):
         if commit:
             post.save()
             self.save_m2m()
-            for position, content in enumerate(self.processed_images):
-                PostImage.objects.create(post=post, image=content, position=position)
+            for position, (full, thumb) in enumerate(self.processed_images):
+                PostImage.objects.create(post=post, image=full, thumbnail=thumb, position=position)
         return post
 
 
@@ -91,6 +94,8 @@ class CommentForm(forms.ModelForm[Comment]):
 
 
 class QuestionForm(PostForm):
+    autofocus_field = "title"
+
     class Meta(PostForm.Meta):
         fields = ("title", "course", "body", "is_anonymous")
         labels: ClassVar[dict[str, Promise]] = {
@@ -110,6 +115,7 @@ class QuestionForm(PostForm):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
+        self.fields["title"].required = True  # blank on the model (posts have none)
         if self.instance.pk is None:
             # While typing, HTMX shows similar existing questions under the title.
             self.fields["title"].widget.attrs.update(

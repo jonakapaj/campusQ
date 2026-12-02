@@ -1,0 +1,14 @@
+{% extends "account/_card.html" %}
+{% load i18n %}
+{% block page_title %}{% translate "Confirm it's you" %}{% endblock %}
+{% block heading %}{% translate "Confirm it's you" %}{% endblock %}
+{% block card %}
+  <p class="mt-2 text-sm text-ink-muted">{% translate "We'll email you a code to confirm it's really you." %}</p>
+  <form method="post" action="{% url 'account_request_reauthentication_code' %}" class="form mt-6 space-y-5" novalidate>
+    {% csrf_token %}
+    {% include "account/_fields.html" with form=form %}
+    {{ redirect_field }}
+    <button type="submit" class="btn-primary w-full">{% translate "Send me a code" %}</button>
+  </form>
+  <a href="{% url 'account_reauthenticate' %}" class="btn-ghost mt-3 w-full">{% translate "Use my password instead" %}</a>
+{% endblock %}

@@ -254,7 +254,8 @@ def test_signup_cannot_grant_roles_or_staff(client: Client) -> None:
 
     user = User.objects.get()
     assert user.role == User.Role.STUDENT
-    assert user.professor_status == User.ProfessorStatus.NONE
+    assert not hasattr(user, "professor_profile")
+    assert hasattr(user, "student_profile")
     assert not user.is_staff
     assert not user.is_superuser
 
@@ -378,3 +379,11 @@ def test_cancel_on_the_code_page_drops_the_pending_signup(client: Client) -> Non
 
     assert not EmailAddress.objects.get().verified
     assert "_auth_user_id" not in client.session
+
+
+@pytest.mark.django_db
+def test_password_rules_are_explained_in_albanian(client: Client) -> None:
+    html = signup(client, "ana@unitir.edu.al", password1="ab1", password2="ab1")
+
+    assert "Ky fjalëkalim është shumë i shkurtër" in html
+    assert "This password is too short" not in html

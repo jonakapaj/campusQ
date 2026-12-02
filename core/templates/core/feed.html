@@ -5,9 +5,9 @@
   <div class="grid gap-6 lg:grid-cols-[1fr_16rem]">
     <div class="min-w-0">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <nav class="flex gap-1 whitespace-nowrap rounded-lg bg-stone-100 p-1 text-sm dark:bg-stone-800" aria-label="{% translate 'Feed' %}">
-          <a href="?tab=following" class="rounded-md px-3 py-1.5 font-medium {% if tab == 'following' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}" {% if tab == 'following' %}aria-current="page"{% endif %}>{% translate "For you" %}</a>
-          <a href="?tab=university" class="rounded-md px-3 py-1.5 font-medium {% if tab == 'university' %}bg-white shadow-xs dark:bg-stone-900{% else %}muted{% endif %}" {% if tab == 'university' %}aria-current="page"{% endif %}>{% translate "University" %}</a>
+        <nav class="tabs" aria-label="{% translate 'Feed' %}">
+          <a href="?tab=following" class="tab" {% if tab == 'following' %}aria-current="page"{% endif %}>{% translate "For you" %}</a>
+          <a href="?tab=university" class="tab" {% if tab == 'university' %}aria-current="page"{% endif %}>{% translate "University" %}</a>
         </nav>
         {% if user.university %}
           <div class="flex gap-2 whitespace-nowrap">
@@ -17,38 +17,38 @@
         {% endif %}
       </div>
 
-      <div class="mt-4 space-y-4">
-        {% for post in page %}
-          {% include "posts/_card.html" %}
-        {% empty %}
-          <div class="card text-center text-sm muted">
-            {% if tab == "following" %}
-              {% translate "Nothing here yet. Follow courses and classmates to fill this feed." %}
-              <a href="{% if user.university %}{% url 'university_detail' user.university.pk %}{% else %}{% url 'university_list' %}{% endif %}" class="link">{% translate "Find courses" %}</a>
-            {% else %}
-              {% translate "No posts yet. Be the first!" %}
-            {% endif %}
-          </div>
+      <div class="feed">
+        {% for post in items %}<div class="mt-4">{% include "posts/_card.html" %}</div>{% empty %}
+          {% if tab == "following" %}
+            {% translate "No posts yet. Follow a course or a classmate to fill your feed." as text %}
+            {% translate "Find courses" as label %}
+            {% if user.university %}{% url 'university_detail' user.university.pk as find_url %}{% else %}{% url 'university_list' as find_url %}{% endif %}
+            {% include "core/_empty.html" with icon="🧭" text=text action_url=find_url action_label=label %}
+          {% else %}
+            {% translate "No posts at your university yet. Be the first!" as text %}
+            {% translate "New post" as label %}{% url 'post_create' as new_url %}
+            {% include "core/_empty.html" with icon="📝" text=text action_url=new_url action_label=label %}
+          {% endif %}
         {% endfor %}
+        {% include "core/_load_more.html" %}
       </div>
-
-      {% if page.has_other_pages %}
-        <nav class="mt-6 flex items-center justify-between text-sm" aria-label="{% translate 'Pages' %}">
-          {% if page.has_previous %}<a href="?tab={{ tab }}&page={{ page.previous_page_number }}" class="link">← {% translate "Newer" %}</a>{% else %}<span></span>{% endif %}
-          {% if page.has_next %}<a href="?tab={{ tab }}&page={{ page.next_page_number }}" class="link">{% translate "Older" %} →</a>{% endif %}
-        </nav>
-      {% endif %}
     </div>
 
     <aside class="space-y-4">
+      {% if user.role == "STUDENT" and not user.onboarded_at %}
+        <div class="alert-info">
+          <p class="font-medium">{% translate "Finish setting up your account" %}</p>
+          <a href="{% url 'onboarding' 1 %}" class="link hit mt-1">{% translate "Choose your faculty and courses" %} →</a>
+        </div>
+      {% endif %}
       <div class="card">
         <p class="font-semibold">{% blocktranslate with name=user.display_name %}Hello, {{ name }}!{% endblocktranslate %}</p>
         {% if user.university %}
           <p class="mt-1 text-sm muted">{% blocktranslate with university=user.university.name %}You're a member of {{ university }}.{% endblocktranslate %}</p>
           {% if not user.university.is_active %}
-            <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 ring-1 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/20">{% translate "Your university is new to CampusQ. An admin will confirm it soon." %}</p>
+            <p class="mt-3 alert-warn">{% translate "Your university is new to CampusQ. An admin will confirm it soon." %}</p>
           {% endif %}
-          <a href="{% url 'university_detail' user.university.pk %}" class="link mt-3 inline-block text-sm">{% translate "Faculties and courses" %} →</a>
+          <a href="{% url 'university_detail' user.university.pk %}" class="link hit mt-3 text-sm">{% translate "Faculties and courses" %} →</a>
         {% endif %}
       </div>
       {% if events %}
