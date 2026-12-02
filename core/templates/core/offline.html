@@ -1,0 +1,22 @@
+{% load i18n static %}<!doctype html>
+{% comment %}
+Standalone on purpose: the service worker caches this page, so it must contain
+nothing about the signed-in user (no name, no CSRF token, no notifications).
+{% endcomment %}
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% translate "Offline" %} · CampusQ</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="grid min-h-screen place-items-center bg-stone-50 p-4 font-sans text-stone-900 dark:bg-stone-950 dark:text-stone-100">
+  <div class="card max-w-md text-center">
+    <p class="text-4xl" aria-hidden="true">📡</p>
+    <h1 class="mt-2 text-xl font-bold">{% translate "You're offline" %}</h1>
+    <p class="mt-2 text-sm muted">{% translate "CampusQ needs an internet connection. Check your connection and try again." %}</p>
+    <a href="/" class="btn-primary mt-4">{% translate "Try again" %}</a>
+  </div>
+</body>
+</html>

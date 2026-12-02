@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CampusQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 15:12+0100\n"
+"POT-Creation-Date: 2026-11-25 15:24+0100\n"
 "PO-Revision-Date: 2026-11-24 20:30+0100\n"
 "Last-Translator: CampusQ maintainers\n"
 "Language-Team: Albanian\n"
@@ -458,6 +458,12 @@ msgstr ""
 msgid "Faculties and courses"
 msgstr "Fakultetet dhe lëndët"
 
+msgid "Upcoming events"
+msgstr "Ngjarjet e ardhshme"
+
+msgid "All"
+msgstr "Të gjitha"
+
 msgid "Only with a university email"
 msgstr "Vetëm me email universitar"
 
@@ -592,6 +598,19 @@ msgstr ""
 msgid "Your classmates are already asking."
 msgstr "Shokët e kursit po pyesin tashmë."
 
+msgid "Offline"
+msgstr "Jashtë linje"
+
+msgid "You're offline"
+msgstr "Je jashtë linje"
+
+msgid ""
+"CampusQ needs an internet connection. Check your connection and try again."
+msgstr "CampusQ ka nevojë për internet. Kontrollo lidhjen dhe provo përsëri."
+
+msgid "Try again"
+msgstr "Provo përsëri"
+
 msgid "Search"
 msgstr "Kërko"
 
@@ -610,6 +629,94 @@ msgstr "Postime dhe pyetje"
 #, python-format
 msgid "Nothing found for \"%(q)s\"."
 msgstr "Nuk u gjet asgjë për \"%(q)s\"."
+
+msgid "Events"
+msgstr "Ngjarjet"
+
+msgid "e.g. the Informatics Students' Club"
+msgstr "p.sh. Klubi i Studentëve të Informatikës"
+
+msgid "e.g. Hall 101, Faculty of Natural Sciences"
+msgstr "p.sh. Salla 101, Fakulteti i Shkencave të Natyrës"
+
+msgid "The event must be in the future."
+msgstr "Ngjarja duhet të jetë në të ardhmen."
+
+msgid "Events can be at most a year ahead."
+msgstr "Ngjarjet mund të jenë deri në një vit përpara."
+
+msgid "The end must be after the start."
+msgstr "Mbarimi duhet të jetë pas fillimit."
+
+msgid "student association (optional)"
+msgstr "shoqata studentore (opsionale)"
+
+msgid "title"
+msgstr "titulli"
+
+msgid "description"
+msgstr "përshkrimi"
+
+msgid "place"
+msgstr "vendi"
+
+msgid "starts"
+msgstr "fillon"
+
+msgid "ends (optional)"
+msgstr "mbaron (opsionale)"
+
+msgid "event"
+msgstr "ngjarje"
+
+msgid "events"
+msgstr "ngjarje"
+
+#, python-format
+msgid "%(counter)s going"
+msgid_plural "%(counter)s going"
+msgstr[0] "%(counter)s marrin pjesë"
+msgstr[1] "%(counter)s marrin pjesë"
+
+msgid "I'm going"
+msgstr "Marr pjesë"
+
+msgid "I'll go"
+msgstr "Do të marr pjesë"
+
+msgid "When"
+msgstr "Kur"
+
+msgid "Where"
+msgstr "Ku"
+
+msgid "Organized by"
+msgstr "Organizuar nga"
+
+msgid "Delete this event?"
+msgstr "Ta fshish këtë ngjarje?"
+
+msgid "Delete"
+msgstr "Fshi"
+
+msgid "New event"
+msgstr "Ngjarje e re"
+
+#, python-format
+msgid "Only members of %(university)s can see it."
+msgstr "E shohin vetëm anëtarët e %(university)s."
+
+msgid "Publish"
+msgstr "Publiko"
+
+msgid "Talks, workshops and meetups at your university."
+msgstr "Leksione, punëtori dhe takime në universitetin tënd."
+
+msgid "No upcoming events."
+msgstr "Nuk ka ngjarje të ardhshme."
+
+msgid "Deleted."
+msgstr "U fshi."
 
 msgid "Moderation"
 msgstr "Moderimi"
@@ -850,9 +957,6 @@ msgstr "Pyetje"
 msgid "course"
 msgstr "lënda"
 
-msgid "title"
-msgstr "titulli"
-
 msgid "text"
 msgstr "teksti"
 
@@ -934,9 +1038,6 @@ msgstr "Mirato"
 msgid "Delete this answer?"
 msgstr "Ta fshish këtë përgjigje?"
 
-msgid "Delete"
-msgstr "Fshi"
-
 #, python-format
 msgid "%(counter)s answer"
 msgid_plural "%(counter)s answers"
@@ -976,6 +1077,9 @@ msgstr "Student anonim"
 msgid "edited"
 msgstr "ndryshuar"
 
+msgid "Similar questions already asked:"
+msgstr "Pyetje të ngjashme që janë bërë tashmë:"
+
 msgid "Score"
 msgstr "Pikët"
 
@@ -997,18 +1101,8 @@ msgstr "Ndrysho pyetjen"
 msgid "Edit post"
 msgstr "Ndrysho postimin"
 
-#, python-format
-msgid "Only members of %(university)s can see it."
-msgstr "E shohin vetëm anëtarët e %(university)s."
-
-msgid "Publish"
-msgstr "Publiko"
-
 msgid "Filter"
 msgstr "Filtro"
-
-msgid "All"
-msgstr "Të gjitha"
 
 msgid "Unanswered"
 msgstr "Pa përgjigje"
@@ -1024,9 +1118,6 @@ msgstr "Vetëm anëtarët e një universiteti mund të postojnë."
 
 msgid "Saved."
 msgstr "U ruajt."
-
-msgid "Deleted."
-msgstr "U fshi."
 
 msgid "Social"
 msgstr "Rrjeti"
@@ -1354,9 +1445,6 @@ msgstr "kodi"
 
 msgid "e.g. INF201"
 msgstr "p.sh. INF201"
-
-msgid "description"
-msgstr "përshkrimi"
 
 msgid "professors"
 msgstr "pedagogët"

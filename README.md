@@ -26,7 +26,10 @@ The interface is in **Albanian** first, with English as a second language.
   professors and admins, so anonymity can't be abused.
 - **Trust & safety.** Professor verification, reports, a moderation queue (hide,
   suspend, dismiss), per-user rate limits, account deletion.
-- **Notifications** and **search** that ignores accents (`endrra` finds `ëndrra`).
+- **Notifications** (live badge) and **search** that ignores accents
+  (`endrra` finds `ëndrra`), plus similar-question suggestions while asking.
+- **Events** for student associations, with "going" counts.
+- **Installable** on phones (PWA), with a service worker that never caches pages.
 
 ## Architecture
 
@@ -59,6 +62,7 @@ flowchart TB
     posts["posts<br/>posts, questions, answers, comments, likes, votes"]
     moderation["moderation<br/>reports, queue"]
     notifications["notifications"]
+    events["events<br/>events, attendance"]
     core["core<br/>auth guards, Markdown, images, media, rate limits, search"]
 
     accounts --> universities
@@ -66,6 +70,7 @@ flowchart TB
     posts --> accounts & universities
     moderation --> posts
     notifications --> posts
+    events --> accounts & universities
     core --> posts
 ```
 
@@ -105,7 +110,7 @@ print in the terminal unless you configure SMTP in `.env`.
 ## Quality
 
 ```sh
-uv run pytest                              # 360+ tests, incl. permission and privacy tests
+uv run pytest                              # 390+ tests, incl. permission and privacy tests
 uv run ruff check . && uv run ruff format --check .
 uv run mypy .                              # strict, with django-stubs
 ./scripts/check_translations.sh            # no missing or stale Albanian strings

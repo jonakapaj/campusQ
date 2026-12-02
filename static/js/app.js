@@ -14,3 +14,8 @@ document.addEventListener("submit", (event) => {
     event.preventDefault();
   }
 });
+
+// Installable app (PWA). The worker caches static files only, never pages.
+if ("serviceWorker" in navigator && document.body.dataset.serviceWorker !== undefined) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+}

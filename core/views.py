@@ -1,3 +1,4 @@
+from django.contrib.staticfiles import finders
 from django.core.paginator import Paginator
 from django.db import connection
 from django.db.models import Q
@@ -6,6 +7,7 @@ from django.http.response import HttpResponseBase
 from django.shortcuts import render
 
 from core.auth import AuthedRequest, verified_required
+from events.views import upcoming as upcoming_events
 from posts.queries import feed_posts
 from social.models import CourseFollow, UserFollow
 
@@ -45,7 +47,12 @@ def feed(request: AuthedRequest) -> HttpResponse:
     return render(
         request,
         "core/feed.html",
-        {"page": page, "tab": tab, "follows_anything": follows_anything},
+        {
+            "page": page,
+            "tab": tab,
+            "follows_anything": follows_anything,
+            "events": upcoming_events(request)[:3],
+        },
     )
 
 
@@ -54,3 +61,16 @@ def healthz(request: HttpRequest) -> HttpResponse:
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
     return HttpResponse("ok", content_type="text/plain")
+
+
+def service_worker(request: HttpRequest) -> HttpResponse:
+    """The service worker must be served from / to control the whole site."""
+    path = finders.find("js/sw.js")
+    with open(str(path), encoding="utf-8") as f:
+        response = HttpResponse(f.read(), content_type="text/javascript")
+    response["Cache-Control"] = "no-cache"  # browsers must pick up new versions
+    return response
+
+
+def offline(request: HttpRequest) -> HttpResponse:
+    return render(request, "core/offline.html")

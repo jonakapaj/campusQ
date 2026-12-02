@@ -7,10 +7,14 @@
   <meta name="robots" content="noindex, nofollow">
   <title>{% block title %}CampusQ{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+  <link rel="icon" href="{% static 'icons/icon-192.png' %}" type="image/png">
+  <link rel="apple-touch-icon" href="{% static 'icons/apple-touch-icon.png' %}">
+  <meta name="theme-color" content="#c81e24">
   <script src="{% static 'vendor/htmx-2.0.4.min.js' %}" defer></script>
   <script src="{% static 'js/app.js' %}" defer></script>
 </head>
-<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' class="flex min-h-full flex-col bg-stone-50 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
+<body {% if service_worker_enabled %}data-service-worker {% endif %}hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' class="flex min-h-full flex-col bg-stone-50 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100">
   <header class="sticky top-0 z-10 border-b border-stone-200 bg-white/80 backdrop-blur dark:border-stone-800 dark:bg-stone-900/80">
     <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
       <a href="{% url 'home' %}" class="flex items-center gap-2 font-semibold tracking-tight">
@@ -22,6 +26,7 @@
         <nav class="hidden flex-1 items-center gap-5 pl-8 text-sm font-medium sm:flex" aria-label="{% translate 'Main' %}">
           <a href="{% url 'home' %}" class="hover:text-brand-600">{% translate "Home" %}</a>
           <a href="{% url 'question_list' %}" class="hover:text-brand-600">{% translate "Questions" %}</a>
+          <a href="{% url 'event_list' %}" class="hover:text-brand-600">{% translate "Events" %}</a>
           <a href="{% url 'university_list' %}" class="hover:text-brand-600">{% translate "Universities" %}</a>
           <form method="get" action="{% url 'search' %}" role="search" class="ml-auto">
             <label for="header-q" class="sr-only">{% translate "Search" %}</label>
@@ -51,7 +56,7 @@
       {% if user.is_authenticated %}
         <a href="{% url 'notification_list' %}" class="relative rounded-lg p-1.5 hover:bg-stone-100 dark:hover:bg-stone-800" aria-label="{% translate 'Notifications' %}{% if unread_notifications %} ({{ unread_notifications }}){% endif %}">
           <span aria-hidden="true">🔔</span>
-          <span id="unread-badge">{% if unread_notifications %}<span class="absolute -top-0.5 -right-0.5 grid min-w-4 place-items-center rounded-full bg-brand-600 px-1 text-[10px] font-semibold text-white">{{ unread_notifications }}</span>{% endif %}</span>
+          {% include "notifications/_badge.html" %}
         </a>
         <a href="{% url 'profile' user.pk %}" class="hidden items-center gap-2 text-sm font-medium hover:text-brand-600 sm:flex">
           {% include "core/_avatar.html" with person=user size="size-8 text-xs" %}

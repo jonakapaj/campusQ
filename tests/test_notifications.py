@@ -142,3 +142,22 @@ def test_deleting_the_post_deletes_its_notifications(ana: User, ben: User) -> No
     post.delete()
 
     assert not Notification.objects.exists()
+
+
+@pytest.mark.django_db
+def test_badge_endpoint_counts_unread(client: Client, ana: User, ben: User) -> None:
+    client.force_login(ana)
+    empty = client.get(reverse("notifications_badge"))
+    Notification.objects.create(recipient=ana, kind="FOLLOW", actor=ben)
+
+    response = client.get(reverse("notifications_badge"))
+
+    assert ">1<" not in empty.content.decode()
+    assert ">1<" in response.content.decode()
+    assert 'hx-trigger="every 30s' in response.content.decode()  # keeps polling
+    assert response["Cache-Control"] == "no-store"
+
+
+@pytest.mark.django_db
+def test_badge_requires_login(client: Client) -> None:
+    assert client.get(reverse("notifications_badge")).status_code == 302

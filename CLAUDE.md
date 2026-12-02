@@ -246,6 +246,22 @@ Milestone 6 (2026-11-25):
 - Phones get a bottom navigation bar (the header nav is desktop-only).
 - Screenshots are taken with Playwright against `seed_demo` data.
 
+Milestone 7 (2026-11-25):
+- PWA: manifest + icons + a service worker that caches static files and one
+  offline page only, never HTML pages (shared lab computers). The offline page
+  is standalone and fetched without cookies. Registered only with DEBUG off.
+- Similar questions: pg_trgm word similarity on unaccented titles (>= 0.35),
+  scoped by `visible_to`, shown under the title via HTMX while typing.
+- Events: same university scoping as posts, organizer auto-attends, "going"
+  toggle, 5 new events per user per day. Explicit `order_by` (Meta.ordering is
+  dropped by GROUP BY queries).
+- Real-time: the unread badge polls every 30 s while the tab is visible.
+  WebSockets (Channels + Redis + ASGI) are not worth the infrastructure yet.
+- Background tasks: not yet. Email already runs on commit with a 10 s timeout.
+  Revisit with Django 6's built-in tasks framework at the next LTS upgrade.
+- Events can't be reported yet (only posts, comments, answers); admins can
+  delete them. Extend `Report` if events get abused.
+
 Known email domains (researched 2026-11-24; verify before seeding):
 - University of Tirana: students get `name_surname.<faculty>student@unitir.edu.al`
   (faculty code is in the local part, not a subdomain). Confirmed on unitir.edu.al.
@@ -295,7 +311,12 @@ Known email domains (researched 2026-11-24; verify before seeding):
 6. [x] **Growth**: notifications, Postgres full-text search (with Albanian
        characters), seed/demo data, landing page in Albanian, README with
        screenshots + architecture diagram
-7. [ ] **Stretch**: background tasks for email/notifications, real-time
+7. [x] **Stretch**: background tasks for email/notifications, real-time
        updates, "similar questions" when asking, events for student
        associations, a PWA so it feels like an app on phones
+       - [x] 7a PWA (installable, privacy-safe service worker)
+       - [x] 7b similar questions while asking
+       - [x] 7c events for student associations
+       - [x] 7d live notification badge (polling)
+       - [ ] 7e background tasks: deliberately deferred (see decisions)
 </roadmap>

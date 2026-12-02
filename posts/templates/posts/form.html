@@ -9,6 +9,7 @@
       <form method="post" enctype="multipart/form-data" class="form mt-6 space-y-5" novalidate>
         {% csrf_token %}
         {% include "account/_fields.html" with form=form %}
+        {% if is_question and not editing %}<div id="similar-questions" aria-live="polite"></div>{% endif %}
         <div class="flex items-center justify-between gap-4">
           <button type="submit" class="btn-primary">{% if editing %}{% translate "Save" %}{% else %}{% translate "Publish" %}{% endif %}</button>
           <a href="{% if editing %}{% url 'post_detail' post.pk %}{% else %}{% url 'home' %}{% endif %}" class="link text-sm">{% translate "Cancel" %}</a>

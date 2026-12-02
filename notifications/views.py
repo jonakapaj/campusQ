@@ -22,3 +22,12 @@ def notification_list(request: AuthedRequest) -> HttpResponse:
 def mark_all_read(request: AuthedRequest) -> HttpResponse:
     Notification.objects.filter(recipient=request.user, is_read=False).update(is_read=True)
     return redirect("notification_list")
+
+
+@verified_required
+def badge(request: AuthedRequest) -> HttpResponse:
+    """Polled by the header bell (HTMX, every 30 s while the tab is visible)."""
+    unread = Notification.objects.visible_to(request.user).filter(is_read=False).count()
+    response = render(request, "notifications/_badge.html", {"unread_notifications": unread})
+    response["Cache-Control"] = "no-store"
+    return response
